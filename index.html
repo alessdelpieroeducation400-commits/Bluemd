@@ -2609,6 +2609,7 @@ html.dark .crumb.cur{color:#0E121A}
       <button class="abtn prl" id="prlBtn"><svg class="ic"><use href="#i-pearl"/></svg><span>Perlas</span></button>
       <button class="abtn fsb" data-focus="topic" title="Modo enfoque: estudiar este tema con temporizador y tu música"><svg class="ic"><use href="#i-target"/></svg><span>Enfoque</span></button>
     </div>
+    <button class="icon-btn" id="tMore" data-menu="" title="Más opciones del tema (vaciar, renombrar, mover…)"><svg class="ic"><use href="#i-dots"/></svg></button>
     <div class="vsep"></div>
     <button class="toggle on" id="fcToggle" title="Mostrar u ocultar el panel de flashcards"><span class="sw"></span>Panel</button>
   </div>
@@ -3311,6 +3312,7 @@ function openMenu(id, anchor) {
   if (n.type === 'curso') items.push(['look', 'img', 'Personalizar (color, foto, ícono)'], ['pan', 'grid', 'Ver en el panel del curso']);
   if (n.type !== 'ciclo') items.push(['mov', 'folder', 'Mover a…']);
   if (n.type === 'tema' && upOf(n.id, 'curso')) items.push(['plan', 'cal', 'Fecha de estudio']);
+  if (n.type === 'tema') items.push(['rst', 'reset', 'Vaciar o reiniciar…']);
   if (n.type === 'tema') items.push(['-'], ['st0', 'book', 'Marcar: Por estudiar'], ['st1', 'bolt', 'Marcar: En progreso'], ['st2', 'check', 'Marcar: Cumplido']);
   items.push(['-'], ['arc', 'archive', n.archived ? 'Desarchivar' : 'Archivar'], ['del', 'x', 'Eliminar']);
   menu.innerHTML = `<div class="mh">${esc(n.name)}</div>` + items.map(([k, i, t]) => k === '-' ? '<hr>' : `<button data-act="${k}" class="${k === 'del' ? 'danger' : ''} ${k === 'st' + n.status ? 'on' : ''}">${ic(i, 'sm')}${t}</button>`).join('');
@@ -3327,6 +3329,7 @@ menu.addEventListener('click', e => {
   if (a === 'pan') go('curso', { course: n.id });
   if (a === 'plan') openPlan(upOf(n.id, 'curso').id, n.id);
   if (a === 'mov') moveForm(n);
+  if (a === 'rst') openReset(n.id);
   if (a.startsWith('st')) { n.status = +a[2]; n.autoDone = 0; if (n.status === 2) n.doneAt = n.doneAt || Date.now(); saveNodes(); renderLib(); refreshAll(); toast('Estado actualizado.'); }
   if (a === 'arc') { n.archived = !n.archived; saveNodes(); renderLib(); refreshAll(); toast(n.archived ? 'Archivado. Sigue en la Biblioteca para repasar; no se pierde nada.' : 'Desarchivado.'); }
   if (a === 'del') { const nt = temasUnder(n.id).length; confirmBox('Eliminar ' + TNAME[n.type], `Vas a eliminar <b>${esc(n.name)}</b>${n.type !== 'tema' ? ` y todo lo que tiene dentro (${nt} temas)` : ''}, con su teoría, flashcards, perlas y preguntas.<br><br>Esto no se puede deshacer. Si solo quieres sacarlo de la vista, mejor usa <b>Archivar</b>.`, 'Eliminar para siempre', () => delNode(n.id)); }
@@ -8323,6 +8326,59 @@ libCard = function (n) {
   if (n.type === 'unidad' || n.type === 'carpeta') { const ts = temasUnder(n.id); if (ts.length) h = h.replace('<div class="foot">', `<div class="utrack" title="Verde: cumplido · amarillo: en progreso · gris: por estudiar">${ts.map(t => `<i class="s${t.status || 0}"></i>`).join('')}</div><div class="foot">`); }
   return h;
 };
+
+/* ---------- V5.9 Vaciar o reiniciar un tema ---------- */
+const rstM = mkModal('rstModal', 'rst', 'Vaciar o reiniciar tema', 'reset');
+const RST = { id: null };
+const RST_OPTS = [
+  ['teoria', 'Teoría', 'Borra el texto importado o escrito. El tema queda en blanco, listo para importar otra vez.'],
+  ['preg', 'Cuestionario y banqueo', 'Borra las preguntas, tus respuestas, errores y datos guardados.'],
+  ['cards', 'Flashcards', 'Borra todas sus flashcards, también las de imagen y huecos.'],
+  ['perlas', 'Perlas', 'Borra las perlas de este tema.'],
+  ['prog', 'Progreso', 'Vuelve a “Por estudiar”: quita el cumplido y el conteo de repasos.']
+];
+function rstCounts(id) {
+  const d = topic && topic.id === id ? topic : TD(id), hasDoc = KV.has('doc:' + id) ? !/Este tema todavía no tiene teoría/.test(KV.get('doc:' + id) || '') : !!N[id].tpl;
+  return { teoria: hasDoc ? 'tiene teoría' : 'vacía', preg: (d.quiz.preguntas || []).length + ' preguntas', cards: (d.cards || []).length + ' flashcards', perlas: (d.perlas || []).length + ' perlas', prog: ['Por estudiar', 'En progreso', 'Cumplido'][N[id].status || 0] };
+}
+function openReset(id) {
+  const n = N[id]; if (!n || n.type !== 'tema') return; RST.id = id; if (topic && topic.id === id) flushDoc();
+  const c = rstCounts(id);
+  rstM.querySelector('.modal-b').innerHTML = `<p class="muted" style="margin:0 0 12px">Elige qué quieres borrar de <b>${esc(n.name)}</b>. El tema se queda en su lugar; solo se vacía lo que marques.</p>
+    <div class="rst-list">${RST_OPTS.map(([k, t, s]) => `<label class="ap-sw"><input type="checkbox" data-rk="${k}" ${k === 'prog' ? '' : 'checked'}><span><b>${t} <em class="chip gray" style="font-style:normal;margin-left:4px">${esc(c[k])}</em></b><small>${s}</small></span></label>`).join('')}</div>
+    <div class="imp-help" style="margin-top:12px">${ic('alert', 'sm')}Esto no se puede deshacer. Si te equivocaste de tema al importar, vacía este y vuelve a importar en el correcto.</div>
+    <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri danger" id="rstGo">${ic('reset', 'sm')}Vaciar lo marcado</button></div>`;
+  closeAll(); rstM.classList.add('on');
+}
+function resetTema(id, o) {
+  const n = N[id]; if (!n) return;
+  const open = topic && topic.id === id;
+  if (open) { if (editing) setEditing(false, true); flushDoc(); }
+  const d = open ? topic : TD(id);
+  if (o.preg) { d.quiz = { tema: '', preguntas: [] }; d.qmap = {}; d.datos = {}; d.bank = { i: 0, ans: {}, doubt: {} }; }
+  if (o.cards) { d.cards = []; if (open) topic.io = {}; else delete d.io; }
+  if (o.perlas) d.perlas = [];
+  if (o.prog) { n.status = 0; n.autoDone = 0; delete n.doneAt; d.reviews = 0; delete d.rdays; }
+  if (o.teoria) { KV.del('doc:' + id); if (n.tpl) delete n.tpl; }
+  if (open) {
+    if (o.teoria) { docLoading = true; doc.innerHTML = EMPTY_DOC; topic.toc = buildToc(); mo.takeRecords(); docLoading = false; docDirty = false; docVer++; renderSB(); $('#theory').scrollTop = 0; }
+    if (o.cards || o.preg) { fcIdx = 0; fcFlip = false; }
+    saveTD(id); renderFC(); syncProg();
+    if (o.prog) { n.status = 0; n.autoDone = 0; delete n.doneAt; syncProg(); }
+  } else KV.put('td:' + id, d);
+  saveNodes();
+  if ($('#v-banqueo') && $('#v-banqueo').classList.contains('on') && typeof renderBank === 'function') renderBank();
+  renderLib(); refreshAll();
+}
+rstM.addEventListener('click', e => {
+  if (!e.target.closest('#rstGo')) return;
+  const o = {}; rstM.querySelectorAll('[data-rk]').forEach(x => { if (x.checked) o[x.dataset.rk] = 1; });
+  if (!Object.keys(o).length) { toast('Marca al menos una cosa para vaciar.'); return; }
+  resetTema(RST.id, o); closeAll();
+  toast('Listo: ' + RST_OPTS.filter(([k]) => o[k]).map(([, t]) => t.toLowerCase()).join(', ') + ' borrado.');
+});
+/* botón ⋯ en la barra del tema */
+$('#tMore').addEventListener('click', e => { e.stopPropagation(); if (!topic) return; if (menu.classList.contains('on') && menu.dataset.id === topic.id) { closeMenu(); return; } openMenu(topic.id, e.currentTarget); });
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
