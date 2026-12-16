@@ -6397,19 +6397,22 @@ function promptText(kind) {
     }
   ]
 }`;
-  if (kind === 'theory') return `Explícame el tema [ESCRIBE AQUÍ EL TEMA] del curso [CURSO] para estudiante de medicina.
-[OPCIONAL: Te adjunto el capítulo de mi libro (PDF o fotos). Basa la explicación en él y cita la página en cada sección.]
+  if (kind === 'theory') return `Te adjunto el capítulo de mi libro [NOMBRE DEL LIBRO] en PDF. Quiero que me escribas la clase completa del tema [TEMA] para estudiante de medicina, como si fuera mi libro de lectura principal.
+(Si no te adjunto libro, escribe la clase igual con bibliografía médica estándar y omite las marcas de figura del libro.)
 
-Reglas:
-- Explicación COMPLETA, no un resumen. No omitas mecanismos, valores normales, clasificaciones ni excepciones.
-- Ordénalo en secciones numeradas con títulos claros (1., 1.1, 2.…): concepto, fisiología/mecanismo, clínica, diagnóstico, tratamiento, según corresponda.
-- Usa tablas para comparar, cuadros para lo importante, y tus propios gráficos, esquemas e imágenes (generadas o con código) cuando ayuden a entender. Sigue poniéndolos siempre.
-- Figuras de mi libro: si te adjunté el libro, en cada lugar donde convenga una figura o tabla DEL LIBRO escribe en una línea aparte esta marca (yo pegaré la imagen ahí):
-  [FIGURA: libro, número de figura y página | qué muestra]
-  Ejemplo: [FIGURA: Guyton 14.ª ed., fig. 9-5, p. 116 | Presiones y volúmenes durante el ciclo cardiaco]
-  Usa solo figuras que existan en el capítulo que te pasé; no inventes números de figura.
-- Si es largo, divídelo en partes. No me preguntes si continúas ni escribas "escribe SIGUE": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
-- Al final agrega "Perlas" (lo que más preguntan en exámenes) y "Errores frecuentes".
+Cómo quiero la clase:
+- Usa la información del libro como base. A partir de ahí puedes explicar más, completar lo que falte y agregar lo que ayude a entender mejor.
+- Explicación COMPLETA, no un resumen: mecanismos, fisiopatología, valores normales, clasificaciones, excepciones y detalles que suelen preguntar.
+- Explica con ejemplos, casos clínicos cortos, aplicaciones clínicas y analogías cuando sirvan para entender o recordar.
+- Ordénala en secciones numeradas con títulos claros (1., 1.1, 2.…).
+- Usa tablas para comparar y cuadros para lo importante.
+- Tus propias figuras: crea tú también imágenes, esquemas, diagramas y gráficos (generados o con código) siempre que ayuden a entender. No los dejes de poner: complementan a las figuras del libro.
+- Figuras del libro: además, donde convenga una figura o tabla del PDF, escribe en una línea aparte esta marca, sin nada más en esa línea (yo pegaré la imagen ahí):
+  [FIGURA: libro y número de figura | qué muestra]
+  Ejemplo: [FIGURA: Guyton fig. 9-5 | Presiones y volúmenes durante el ciclo cardiaco]
+  Usa solo figuras que existan en el PDF; no inventes números.
+- NO pongas preguntas, cuestionarios ni ejercicios al final. Solo la clase.
+- Si es larga, divídela en partes. No me preguntes si continúo ni escribas "escribe sigue": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
 - Escribe en español.`;
   if (kind === 'quiz') return `Hazme [NÚMERO] preguntas tipo examen de medicina sobre el tema [ESCRIBE AQUÍ EL TEMA] del curso [CURSO].
 
