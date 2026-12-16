@@ -2562,8 +2562,9 @@ html.dark .mtr-need{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.3
 .gar-s.done .gar-n{background:#16A34A;color:#fff}
 .gar-s input[type=checkbox]{width:20px;height:20px}
 /* V7.5 prompt de la unidad */
-.lnk.add.up{border-style:solid;border-color:#93B4F5;color:#1D4ED8;background:#EEF4FF;font-weight:600}
-html.dark .lnk.add.up{background:rgba(96,165,250,.14);color:#93C5FD;border-color:rgba(96,165,250,.4)}
+.lnk.add.up{border-style:solid;border-color:#3B6FE0;color:#fff;background:#2F5BD3;font-weight:600}
+.lnk.add.up:hover{background:#244BB8}
+html.dark .lnk.add.up{background:#3B6FE0;color:#fff;border-color:#5B8AF0}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -8907,13 +8908,12 @@ function unitGuide(id) {
   const html = KV.get('doc:' + id) || ''; const d = document.createElement('div'); d.innerHTML = html.split(/<hr\b/i)[0];
   const out = []; let stop = false;
   d.querySelectorAll('h2,h3,li,p').forEach(e => {
-    if (stop || e.closest('li') && e.tagName !== 'LI') return;
+    if (stop || e.closest('.callout') || e.closest('li') && e.tagName !== 'LI') return;
     const t = e.textContent.replace(/\s+/g, ' ').trim(); if (!t) return;
     if (/^Debajo de esta guía/i.test(t)) { stop = true; return; }
     if (/^Gu[ií]a de estudio$/i.test(t)) return;
     if (e.tagName === 'H2' || e.tagName === 'H3') out.push('\n' + t.toUpperCase());
     else if (e.tagName === 'LI') out.push('- ' + t);
-    else if (e.closest('.callout')) out.push('\n' + t.toUpperCase());
     else out.push(t);
   });
   return out.join('\n').trim();
@@ -8921,26 +8921,27 @@ function unitGuide(id) {
 function unitPrompt(id) {
   const n = N[id], km = MK(), links = (n.links || []).map(k => N[km[k]]).filter(Boolean);
   const enc = links.map(x => { const ar = upOf(x.id, 'curso'); return `- ${(ar && MOD_TAG[ar.name]) || (ar ? ar.name : '')} · ${x.name}`; }).join('\n');
-  return `Te adjunto [el capítulo de mi libro en PDF / mis libros]. Escríbeme la clase completa de la unidad "${n.name}" para estudiante de medicina. Es un curso integrado: ciencias básicas + clínica, como si fuera mi libro de lectura principal.
+  return `Te adjunto [el capítulo de mi libro en PDF / mis libros]. Escríbeme la clase completa de la unidad "${n.name}" para estudiante de medicina, como si fuera mi libro de lectura principal. Es la parte CLÍNICA de la unidad.
 (Si no te adjunto libro, escríbela igual con bibliografía médica estándar y omite las marcas de figura del libro.)
 
 ESTA ES LA GUÍA OFICIAL DE LA UNIDAD. Cubre TODOS sus puntos, sin saltarte ninguno:
 ${unitGuide(id)}
-${enc ? `
-CIENCIAS BÁSICAS: estos temas YA LOS ESTUDIO APARTE (antes de esta unidad), así que NO los expliques desde cero. Solo recuérdalos en 1 o 2 líneas y conéctalos con la clínica de esta unidad:
-${enc}
-` : ''}
+
+MUY IMPORTANTE — CIENCIAS BÁSICAS: las estudio en otras clases aparte, ANTES de esta unidad${enc ? ` (estos temas:
+${enc})` : ''}.
+- NO hagas una sección de ciencias básicas y NO repitas ni resumas la teoría de esos temas (tampoco la base de patología o farmacología que ya está en ellos): ve directo a lo clínico de esta unidad.
+- Como mucho, dentro de la explicación clínica, menciona en media línea el dato básico que haga falta para entender (por ejemplo: "como la renina sale del aparato yuxtaglomerular…") y sigue con la clínica.
+
 ESTRUCTURA DE LA CLASE (secciones numeradas 1., 1.1, 2.…):
-1. Ciencias básicas aplicadas (corto): cada tema de la guía en pocas líneas y para qué sirve en esta unidad (la "finalidad"). El peso de la clase va en las secciones 2 a 4.
-2. Patología y fisiopatología.
-3. Semiología, semiotecnia y diagnóstico: cómo se explora y con qué técnica, qué hallazgos buscar, qué exámenes pedir y cómo interpretarlos.
-4. Farmacología integrada: fármacos, mecanismo, indicaciones, efectos adversos, contraindicaciones y comparaciones.
-5. Problemas clínicos resueltos: 3 a 5 casos cortos con el razonamiento paso a paso y la respuesta explicada (para aprender a resolver, no para que yo conteste).
-6. Repaso rápido: lo esencial en puntos y una tabla resumen.
+1. Patología y fisiopatología.
+2. Semiología, semiotecnia y diagnóstico: cómo se explora y con qué técnica, qué hallazgos buscar, qué exámenes pedir y cómo interpretarlos.
+3. Farmacología integrada: fármacos, mecanismo, indicaciones, efectos adversos, contraindicaciones y comparaciones.
+4. Problemas clínicos resueltos: 3 a 5 casos cortos con el razonamiento paso a paso y la respuesta explicada (para aprender a resolver, no para que yo conteste).
+5. Repaso rápido: lo esencial en puntos y una tabla resumen.
 
 CÓMO QUIERO QUE ESCRIBAS:
 - Usa la información del libro como base. A partir de ahí explica más, completa lo que falte y agrega lo que ayude a entender.
-- Explicación COMPLETA, no un resumen: mecanismos, valores normales, clasificaciones, excepciones y detalles que suelen preguntar.
+- Explicación COMPLETA, no un resumen: mecanismos de enfermedad, criterios, valores normales, clasificaciones, excepciones y detalles que suelen preguntar.
 - Explica con ejemplos, casos clínicos, aplicaciones y analogías cuando sirvan para entender o recordar.
 - Usa tablas para comparar y cuadros para lo importante.
 - Tus propias figuras: crea imágenes, esquemas, diagramas y gráficos (generados o con código) siempre que ayuden. No los dejes de poner: complementan a las del libro.
