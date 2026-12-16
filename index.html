@@ -2561,6 +2561,9 @@ html.dark .mtr-need{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.3
 .gar-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line,#E2E8F0);font-weight:700;flex:none}
 .gar-s.done .gar-n{background:#16A34A;color:#fff}
 .gar-s input[type=checkbox]{width:20px;height:20px}
+/* V7.5 prompt de la unidad */
+.lnk.add.up{border-style:solid;border-color:#93B4F5;color:#1D4ED8;background:#EEF4FF;font-weight:600}
+html.dark .lnk.add.up{background:rgba(96,165,250,.14);color:#93C5FD;border-color:rgba(96,165,250,.4)}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -8898,6 +8901,96 @@ renderLnk = function () {
   try { const cy = topic && upOf(topic.id, 'ciclo'); if (cy && cy.mod === 'encib' && !lnkBar.querySelector('[data-encibpanel]')) lnkBar.insertAdjacentHTML('beforeend', `<button class="lnk add" data-encibpanel>${ic('target', 'sm')}Panel ENCIB</button>`); } catch (_) { }
   return r;
 };
+
+/* ---------- V7.5 Prompt de la unidad: copia un pedido para ChatGPT ya lleno con la guía del tema y sus temas ENCIB ---------- */
+function unitGuide(id) {
+  const html = KV.get('doc:' + id) || ''; const d = document.createElement('div'); d.innerHTML = html.split(/<hr\b/i)[0];
+  const out = []; let stop = false;
+  d.querySelectorAll('h2,h3,li,p').forEach(e => {
+    if (stop || e.closest('li') && e.tagName !== 'LI') return;
+    const t = e.textContent.replace(/\s+/g, ' ').trim(); if (!t) return;
+    if (/^Debajo de esta guía/i.test(t)) { stop = true; return; }
+    if (/^Gu[ií]a de estudio$/i.test(t)) return;
+    if (e.tagName === 'H2' || e.tagName === 'H3') out.push('\n' + t.toUpperCase());
+    else if (e.tagName === 'LI') out.push('- ' + t);
+    else if (e.closest('.callout')) out.push('\n' + t.toUpperCase());
+    else out.push(t);
+  });
+  return out.join('\n').trim();
+}
+function unitPrompt(id) {
+  const n = N[id], km = MK(), links = (n.links || []).map(k => N[km[k]]).filter(Boolean);
+  const enc = links.map(x => { const ar = upOf(x.id, 'curso'); return `- ${(ar && MOD_TAG[ar.name]) || (ar ? ar.name : '')} · ${x.name}`; }).join('\n');
+  return `Te adjunto [el capítulo de mi libro en PDF / mis libros]. Escríbeme la clase completa de la unidad "${n.name}" para estudiante de medicina. Es un curso integrado: ciencias básicas + clínica, como si fuera mi libro de lectura principal.
+(Si no te adjunto libro, escríbela igual con bibliografía médica estándar y omite las marcas de figura del libro.)
+
+ESTA ES LA GUÍA OFICIAL DE LA UNIDAD. Cubre TODOS sus puntos, sin saltarte ninguno:
+${unitGuide(id)}
+${enc ? `
+CIENCIAS BÁSICAS: estos temas YA LOS ESTUDIO APARTE (antes de esta unidad), así que NO los expliques desde cero. Solo recuérdalos en 1 o 2 líneas y conéctalos con la clínica de esta unidad:
+${enc}
+` : ''}
+ESTRUCTURA DE LA CLASE (secciones numeradas 1., 1.1, 2.…):
+1. Ciencias básicas aplicadas (corto): cada tema de la guía en pocas líneas y para qué sirve en esta unidad (la "finalidad"). El peso de la clase va en las secciones 2 a 4.
+2. Patología y fisiopatología.
+3. Semiología, semiotecnia y diagnóstico: cómo se explora y con qué técnica, qué hallazgos buscar, qué exámenes pedir y cómo interpretarlos.
+4. Farmacología integrada: fármacos, mecanismo, indicaciones, efectos adversos, contraindicaciones y comparaciones.
+5. Problemas clínicos resueltos: 3 a 5 casos cortos con el razonamiento paso a paso y la respuesta explicada (para aprender a resolver, no para que yo conteste).
+6. Repaso rápido: lo esencial en puntos y una tabla resumen.
+
+CÓMO QUIERO QUE ESCRIBAS:
+- Usa la información del libro como base. A partir de ahí explica más, completa lo que falte y agrega lo que ayude a entender.
+- Explicación COMPLETA, no un resumen: mecanismos, valores normales, clasificaciones, excepciones y detalles que suelen preguntar.
+- Explica con ejemplos, casos clínicos, aplicaciones y analogías cuando sirvan para entender o recordar.
+- Usa tablas para comparar y cuadros para lo importante.
+- Tus propias figuras: crea imágenes, esquemas, diagramas y gráficos (generados o con código) siempre que ayuden. No los dejes de poner: complementan a las del libro.
+- Figuras del libro: donde convenga una figura o tabla del PDF, escribe en una línea aparte esta marca, sin nada más en esa línea:
+  [FIGURA: libro y número de figura | qué muestra]
+  Ejemplo: [FIGURA: Guyton fig. 9-5 | Presiones y volúmenes durante el ciclo cardiaco]
+  Usa solo figuras que existan en el PDF; no inventes números.
+- NO pongas preguntas para responder ni cuestionarios al final.
+- Si es larga, divídela en partes. No me preguntes si continúo ni escribas "escribe sigue": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
+- Escribe en español.`;
+}
+/* prompt para un tema ENCIB (ciencias básicas, nivel examen) */
+function encibPrompt(id) {
+  const n = N[id], ar = upOf(id, 'curso'), un = N[n.parent] && N[n.parent].type === 'unidad' ? N[n.parent] : null;
+  const used = Object.values(N).filter(x => x.type === 'tema' && x.id !== id && (x.links || []).includes(n.mk) && !pathOf(x.id).some(p => p.archived)).map(x => '- ' + x.name).slice(0, 25).join('\n');
+  return `Te adjunto [el capítulo de mi libro en PDF / mis libros]. Escríbeme la clase completa de ${ar ? ar.name : 'ciencias básicas'} sobre el tema "${n.name}"${un ? ` (subárea ${un.name.replace(/^\d+\s*·\s*/, '')})` : ''}, para estudiante de medicina que prepara el ENCIB (Examen Nacional de Ciencias Básicas, Perú), como si fuera mi libro de lectura principal.
+(Si no te adjunto libro, escríbela igual con bibliografía médica estándar y omite las marcas de figura del libro.)
+${used ? `
+Este tema lo voy a usar después en estas unidades clínicas; cierra con una sección corta "Conexión clínica" que diga para qué sirve en ellas:
+${used}
+` : ''}
+CÓMO QUIERO LA CLASE:
+- Secciones numeradas con títulos claros (1., 1.1, 2.…), desde lo básico hasta el nivel que pide el ENCIB.
+- Usa la información del libro como base. A partir de ahí explica más, completa lo que falte y agrega lo que ayude a entender.
+- Explicación COMPLETA, no un resumen: estructuras, mecanismos, valores normales, clasificaciones, excepciones y los detalles que más suelen preguntar.
+- Explica con ejemplos, aplicaciones clínicas y analogías cuando sirvan para entender o recordar.
+- Usa tablas para comparar y cuadros para lo importante.
+- Tus propias figuras: crea imágenes, esquemas, diagramas y gráficos (generados o con código) siempre que ayuden. No los dejes de poner: complementan a las del libro.
+- Figuras del libro: donde convenga una figura o tabla del PDF, escribe en una línea aparte esta marca, sin nada más en esa línea:
+  [FIGURA: libro y número de figura | qué muestra]
+  Ejemplo: [FIGURA: Netter lámina 216 | Válvulas cardiacas vistas desde arriba]
+  Usa solo figuras que existan en el PDF; no inventes números.
+- Al final: "Repaso rápido" con lo esencial en puntos y "Lo que más preguntan" (perlas de examen).
+- NO pongas preguntas para responder ni cuestionarios al final.
+- Si es larga, divídela en partes. No me preguntes si continúo ni escribas "escribe sigue": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
+- Escribe en español.`;
+}
+const _renderLnkUp = renderLnk;
+renderLnk = function () {
+  const r = _renderLnkUp.apply(this, arguments);
+  try { const cy = topic && upOf(topic.id, 'ciclo'); if (cy && (cy.mod === 'veranito' || cy.mod === 'encib') && !lnkBar.querySelector('[data-uprompt]')) lnkBar.insertAdjacentHTML('beforeend', `<button class="lnk add up" data-uprompt title="Copia un pedido para ChatGPT con la guía de esta unidad y sus temas ENCIB">${ic('msg', 'sm')}${cy.mod === 'encib' ? 'Copiar prompt de este tema' : 'Copiar prompt de esta unidad'}</button>`); } catch (_) { }
+  return r;
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-uprompt]'); if (!b || !topic) return;
+  const isE = (upOf(topic.id, 'ciclo') || {}).mod === 'encib', lbl = isE ? 'Copiar prompt de este tema' : 'Copiar prompt de esta unidad';
+  const ok = await copyText(isE ? encibPrompt(topic.id) : unitPrompt(topic.id));
+  toast(ok ? 'Prompt copiado. Pégalo en ChatGPT junto con el PDF de tu libro.' : 'No pude copiar; inténtalo otra vez.');
+  if (ok) { b.innerHTML = ic('check', 'sm') + '¡Copiado!'; setTimeout(() => { b.innerHTML = ic('msg', 'sm') + lbl; }, 1800); }
+});
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
