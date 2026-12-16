@@ -2476,6 +2476,91 @@ html.dark .plank{background:linear-gradient(#3A3328,#2A251D);box-shadow:0 10px 1
 html.dark .book{box-shadow:inset -1px 0 0 rgba(255,255,255,.12),0 14px 24px -10px rgba(0,0,0,.7),4px 0 0 -1px #2B3242,5px 1px 0 -1px #222836}
 html.dark .hm-fire.on{background:#3A2A12}html.dark .hm-grid i.hm-t{outline-color:#EDF0F5}
 html.dark .crumb.cur{color:#0E121A}
+/* V7.0 vínculos entre temas */
+.lnk-bar{display:none;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;padding:10px 18px 12px;margin:0 0 6px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--blue) 4%,var(--card))}
+.lnk-bar.on{display:flex}
+.lnk-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lnk-t{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.lnk{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 10px 5px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,var(--blue)) 35%,var(--line));background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.lnk:hover{background:color-mix(in srgb,var(--c,var(--blue)) 10%,var(--card))}
+.lnk em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--c,var(--blue));text-transform:uppercase;letter-spacing:.03em}
+.lnk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk i{width:8px;height:8px;border-radius:50%;flex:none;background:#CBD5E1}
+.lnk i.d2{background:#16A34A}.lnk i.d1{background:#EAB308}.lnk i.d0{background:#DC2626}
+.lnk.back{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.lnk.add{border-style:dashed;color:var(--muted)}
+.lp-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:52vh;overflow:auto}
+.lp-i{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--bg);cursor:pointer}
+.lp-i input{margin-top:3px;width:16px;height:16px}.lp-i b{display:block;font-size:13.5px}.lp-i small{color:var(--muted);font-size:12px}
+.reading .lnk-bar{padding-left:max(18px,calc(50% - 400px));padding-right:max(18px,calc(50% - 400px))}
+/* ===== V7.1 Cargar banco ENCIB ===== */
+.eb-now{background:var(--blue-50,#EEF4FF);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13.5px}
+html.dark .eb-now{background:rgba(96,165,250,.12)}
+.eb-now b{font-size:15px}
+.eb .pbox{margin:0 0 6px}
+.eb-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0}
+.eb-a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#e5e7eb);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;font-size:13px}
+.eb-a i{display:none}.eb-a span{color:var(--muted,#64748b);font-size:12px}
+.eb-miss{margin:10px 0;border:1px solid #F5C2C2;border-radius:10px;padding:8px 12px;font-size:13px}
+.eb-miss summary{cursor:pointer;display:flex;gap:6px;align-items:center;font-weight:600}
+.eb-miss ul{margin:8px 0 0;padding-left:18px;max-height:220px;overflow:auto}
+.eb-miss li{margin:0 0 6px}.eb-miss small{display:block;color:var(--muted,#64748b)}
+/* ===== V7.2 Figuras del libro ===== */
+.figslot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:2px dashed #93B4F5;border-radius:14px;background:#F4F8FF;font-family:inherit;user-select:none}
+.figslot.act{border-color:var(--blue,#2563EB);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.figslot .fs-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#DCE8FF;color:#1D4ED8;flex:none}
+.figslot .fs-t{flex:1;min-width:200px;display:flex;flex-direction:column;gap:1px;line-height:1.35}
+.figslot .fs-t b{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#1D4ED8}
+.figslot .fs-ref{font-weight:600;font-size:14.5px;color:#0F172A}
+.figslot small{color:#475569;font-size:13px}
+.figslot .fs-b{display:flex;gap:6px;align-items:center}
+@media print{.figslot{display:none}}
+/* ===== V7.3 Panel ENCIB ===== */
+.ep-hero{display:flex;gap:26px;align-items:center;padding:22px 26px;margin-bottom:16px}
+.ep-ring{--p:0;width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card,#fff) 78%,transparent 79% 100%),conic-gradient(var(--acc,#2563EB) calc(var(--p)*1%),var(--line,#E2E8F0) 0)}
+.ep-ring b{font-size:30px;line-height:1}.ep-ring span{font-size:12px;color:var(--muted,#64748b)}
+.ep-hk{flex:1;min-width:0}.ep-lead{margin:0 0 12px;font-size:15px;line-height:1.5}
+.ep-cnt{display:flex;gap:10px;flex-wrap:wrap}
+.ep-cnt div{display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line,#E2E8F0);border-radius:10px;font-size:13px}
+.ep-cnt b{font-size:16px}.ep-cnt span{color:var(--muted,#64748b)}
+.ep-how{font-size:12px;margin:10px 0 0}
+.ep-cnt i,.ep-bar i{display:block}
+.ep-cnt i{width:10px;height:10px;border-radius:3px}
+.ek2{--k:#16A34A}.ek1{--k:#EAB308}.ek0{--k:#DC2626}.ekn{--k:#CBD5E1}
+html.dark .ekn{--k:#475569}
+.ep-cnt i,.ep-bar i{background:var(--k)}
+.ep-bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--line,#E2E8F0);margin:10px 0 8px}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:16px}
+.ep-a{padding:16px 18px;border-top:4px solid var(--c)}
+.ep-ah{display:flex;align-items:center;gap:10px}.ep-ah b{font-size:15.5px;display:block}.ep-ah small{color:var(--muted,#64748b);font-size:12.5px}
+.ep-ah strong{font-size:22px}.ep-em{font-size:22px}
+.ep-am{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted,#64748b);flex-wrap:wrap}
+.ep-sub{margin-top:10px;font-size:13px}.ep-sub summary{cursor:pointer;color:var(--blue,#2563EB);font-weight:600}
+.ep-su{display:grid;grid-template-columns:1fr auto;gap:0 8px;width:100%;text-align:left;background:none;border:0;padding:6px 4px;border-radius:8px;cursor:pointer;color:inherit;font:inherit}
+.ep-su:hover{background:var(--hover,#F1F5F9)}.ep-su small{color:var(--muted,#64748b)}.ep-su .ep-bar{grid-column:1/-1;height:6px;margin:4px 0 0}
+.ep-pri{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.ep-pri{grid-template-columns:1fr}.ep-hero{flex-direction:column;text-align:center}.ep-cnt{justify-content:center}}
+.ep-sm{font-size:12.5px;margin:0 0 8px}
+.ep-t{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--c);padding:8px 10px;margin:0 0 6px;border-radius:8px;cursor:pointer;color:inherit;font:inherit}
+.ep-t:hover{background:var(--hover,#F1F5F9)}
+.ep-t>i{width:9px;height:9px;border-radius:50%;flex:none;background:#CBD5E1}.ep-t>i.d2{background:#16A34A}.ep-t>i.d1{background:#EAB308}.ep-t>i.d0{background:#DC2626}
+.ep-t span{flex:1;min-width:0}.ep-t b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ep-t small{color:var(--muted,#64748b);font-size:12px}
+/* ===== V7.4 Espacio en la nube + guardar y liberar ===== */
+.mtr{margin-top:14px;padding-top:14px;border-top:1px solid var(--line,#E2E8F0)}
+.mtr-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.mtr-h b{display:flex;align-items:center;gap:6px}
+.mtr-r{margin:8px 0 10px}.mtr-l{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}.mtr-l span{color:var(--muted,#64748b)}
+.mtr-b{height:10px;border-radius:5px;background:var(--line,#E2E8F0);overflow:hidden}.mtr-b i{display:block;height:100%;background:#2563EB;border-radius:5px}
+.mtr-b.warm i{background:#EAB308}.mtr-b.hot i{background:#DC2626}
+.mtr-r small{font-size:11.5px;color:var(--muted,#64748b)}
+.mtr-need{display:flex;gap:10px;background:#FFF7E6;border:1px solid #F5D08A;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:8px}
+html.dark .mtr-need{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.35)}
+.mtr-need ol{margin:6px 0 10px;padding-left:18px}
+.gar-s{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#E2E8F0);border-radius:12px;padding:12px 14px;margin:10px 0;cursor:default}
+.gar-s>div{flex:1}.gar-s small{display:block;color:var(--muted,#64748b);font-size:12.5px}
+.gar-s.done{border-color:#86EFAC;background:rgba(22,163,74,.06)}.gar-s.off{opacity:.55}
+.gar-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line,#E2E8F0);font-weight:700;flex:none}
+.gar-s.done .gar-n{background:#16A34A;color:#fff}
+.gar-s input[type=checkbox]{width:20px;height:20px}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -6313,11 +6398,17 @@ function promptText(kind) {
   ]
 }`;
   if (kind === 'theory') return `Explícame el tema [ESCRIBE AQUÍ EL TEMA] del curso [CURSO] para estudiante de medicina.
+[OPCIONAL: Te adjunto el capítulo de mi libro (PDF o fotos). Basa la explicación en él y cita la página en cada sección.]
 
 Reglas:
 - Explicación COMPLETA, no un resumen. No omitas mecanismos, valores normales, clasificaciones ni excepciones.
-- Ordénalo en secciones con títulos claros (concepto, fisiología/mecanismo, clínica, diagnóstico, tratamiento, según corresponda).
-- Usa tablas para comparar, cuadros para lo importante y esquemas o imágenes cuando ayuden a entender.
+- Ordénalo en secciones numeradas con títulos claros (1., 1.1, 2.…): concepto, fisiología/mecanismo, clínica, diagnóstico, tratamiento, según corresponda.
+- Usa tablas para comparar, cuadros para lo importante, y tus propios gráficos, esquemas e imágenes (generadas o con código) cuando ayuden a entender. Sigue poniéndolos siempre.
+- Figuras de mi libro: si te adjunté el libro, en cada lugar donde convenga una figura o tabla DEL LIBRO escribe en una línea aparte esta marca (yo pegaré la imagen ahí):
+  [FIGURA: libro, número de figura y página | qué muestra]
+  Ejemplo: [FIGURA: Guyton 14.ª ed., fig. 9-5, p. 116 | Presiones y volúmenes durante el ciclo cardiaco]
+  Usa solo figuras que existan en el capítulo que te pasé; no inventes números de figura.
+- Si es largo, divídelo en partes. No me preguntes si continúas ni escribas "escribe SIGUE": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
 - Al final agrega "Perlas" (lo que más preguntan en exámenes) y "Errores frecuentes".
 - Escribe en español.`;
   if (kind === 'quiz') return `Hazme [NÚMERO] preguntas tipo examen de medicina sobre el tema [ESCRIBE AQUÍ EL TEMA] del curso [CURSO].
@@ -8380,6 +8471,431 @@ rstM.addEventListener('click', e => {
 /* botón ⋯ en la barra del tema */
 $('#tMore').addEventListener('click', e => { e.stopPropagation(); if (!topic) return; if (menu.classList.contains('on') && menu.dataset.id === topic.id) { closeMenu(); return; } openMenu(topic.id, e.currentTarget); });
 
+/* ---------- V7.0 Módulos de estudio (Veranito, ENCIB) + vínculos entre temas ---------- */
+/* Nodos: ciclo con mod:'veranito'|'encib'; temas con mk (clave estable, p. ej. V01.05 o E-A6.3) y links:[mk]. */
+const MK = () => { const m = {}; Object.values(N).forEach(n => { if (n.mk) m[n.mk] = n.id; }); return m; };
+const MOD_TAG = { 'Anatomía': 'Anato', 'Histología': 'Histo', 'Embriología': 'Embrio', 'Patología': 'Pato', 'Farmacología': 'Farmaco', 'Bioquímica': 'Bioq', 'Fisiología': 'Fisio', 'Microbiología y Parasitología': 'Micro' };
+const isMod = n => n && n.type === 'ciclo' && n.mod;
+/* dominio de un tema según su banqueo: 2 dominado, 1 a medias, 0 por reforzar, -1 sin datos */
+function domOf(id) {
+  const d = tdOf(id), qs = (d.quiz && d.quiz.preguntas) || [], B = d.bank || {}, ans = B.ans || {}, ks = Object.keys(ans).filter(k => qs[k]);
+  if (ks.length < 5) return N[id] && N[id].status === 2 ? 2 : -1;
+  const ok = ks.filter(k => ans[k] === qs[k].correcta || (B.fixed && B.fixed[k])).length, p = ok / ks.length;
+  return ks.length >= 8 && p >= .8 ? 2 : p >= .6 ? 1 : 0;
+}
+const DOM_TXT = { 2: 'Dominado', 1: 'A medias', 0: 'Por reforzar', '-1': 'Sin preguntas aún' };
+
+/* ---- importar un módulo (JSON) ---- */
+const mdM = mkModal('modImpModal', 'imp ci', 'Cargar módulo de estudio', 'lib');
+const MD = { data: null, err: '', file: '' };
+function mdCheck(d) {
+  if (!d || d.formato !== 'bluemd-modulo' || !d.modulo || !Array.isArray(d.cursos)) return 'Este archivo no es un módulo de BlueMD.';
+  return '';
+}
+function mdCount(d) { let t = 0, l = 0; d.cursos.forEach(c => { (c.temas || []).forEach(x => { t++; l += (x.vinculos || []).length; }); (c.unidades || []).forEach(u => (u.temas || []).forEach(x => { t++; l += (x.vinculos || []).length; })); }); return { c: d.cursos.length, t, l }; }
+function renderMD() {
+  const B = mdM.querySelector('.modal-b');
+  if (!MD.data) {
+    B.innerHTML = `<p class="muted" style="margin:0 0 12px">Un módulo es un espacio de estudio aparte de tus ciclos, como <b>Veranito 2026</b> o <b>ENCIB 2027</b>. Sube el archivo <b>.json</b> del módulo.</p>
+      <label class="drop slim" id="mdDrop">${ic('up')}<b>Elige o arrastra aquí el archivo del módulo</b><span class="btn ghost sm" style="margin-top:6px">${ic('folder', 'sm')}Elegir archivo</span><input type="file" accept=".json,.txt" id="mdFile" hidden></label>
+      ${MD.err ? `<div class="imp-err">${ic('alert', 'sm')}${esc(MD.err)}</div>` : ''}
+      <div class="imp-help">${ic('check', 'sm')}Si ya cargaste ese módulo, se actualiza sin duplicar nada: tus teorías, preguntas y flashcards se quedan.</div>
+      <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button></div>`;
+    return;
+  }
+  const d = MD.data, k = mdCount(d), ex = Object.values(N).find(n => isMod(n) && n.name === d.modulo.nombre);
+  B.innerHTML = `<div class="imp-file">${ic('lib', 'sm')}<b>${esc(MD.file)}</b><button class="link" id="mdAgain">Elegir otro</button></div>
+    <div class="ci-head"><div><div class="eyebrow">Módulo</div><h3>${esc(d.modulo.nombre)}</h3><span class="muted">${esc(d.modulo.sub || '')}</span></div></div>
+    <div class="imp-stats">${[[k.c, d.modulo.tipo === 'encib' ? 'áreas' : 'bloques'], [k.t, 'temas'], [k.l, 'vínculos']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="ci-courses">${d.cursos.map(c => `<article class="ci-c" style="--c:${c.color || '#2563EB'}"><div class="ci-ch"><i></i><b>${esc((c.emoji ? c.emoji + ' ' : '') + c.nombre)}</b></div><div class="ci-meta"><span>${(c.temas || []).length + (c.unidades || []).reduce((s, u) => s + u.temas.length, 0)} temas</span>${c.sub ? `<span>${esc(c.sub.slice(0, 80))}</span>` : ''}</div></article>`).join('')}</div>
+    <div class="imp-help">${ic('check', 'sm')}${ex ? 'Ya tienes este módulo: se actualiza y no se duplica nada.' : 'Se crea como un espacio aparte en tu Biblioteca. Tus ciclos no se tocan.'}</div>
+    <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri" id="mdSave">${ic('check', 'sm')}Cargar módulo</button></div>`;
+}
+function mdRead(txt, name) {
+  const r = looseJSON(txt); MD.err = r.error ? 'No pude leer el archivo: ' + r.error : mdCheck(r.data); MD.data = MD.err ? null : r.data; MD.file = name || 'módulo'; renderMD();
+}
+function openModImport() { Object.assign(MD, { data: null, err: '', file: '' }); closeAll(); renderMD(); mdM.classList.add('on'); }
+function mdSave() {
+  const d = MD.data, km = MK(); let cy = Object.values(N).find(n => isMod(n) && n.name === d.modulo.nombre), nT = 0, nU = 0;
+  if (!cy) cy = N[addNode('ciclo', null, d.modulo.nombre, { sub: d.modulo.sub || '', mod: d.modulo.tipo || 'mod' })];
+  cy.archived = false; cy.mod = d.modulo.tipo || cy.mod || 'mod'; cy.sub = d.modulo.sub || cy.sub;
+  const course = c => { let n = kids(cy.id).find(k => k.type === 'curso' && k.name === c.nombre); if (!n) n = N[addNode('curso', cy.id, c.nombre, { color: c.color || PALETTE[0], emoji: c.emoji || '', prof: c.sub || '' })]; else { n.color = c.color || n.color; if (c.emoji) n.emoji = c.emoji; if (c.sub) n.prof = c.sub; } if (c.preguntas) n.encibQ = c.preguntas; return n; };
+  const tema = (x, parent) => {
+    let n = km[x.clave] && N[km[x.clave]];
+    if (!n) { n = N[addNode('tema', parent, x.nombre, { mk: x.clave })]; nT++; } else { nU++; if (n.parent !== parent && !N[n.parent]) n.parent = parent; }
+    n.links = (x.vinculos || []).slice();
+    if (x.guia && !KV.has('doc:' + n.id)) KV.put('doc:' + n.id, x.guia);
+  };
+  d.cursos.forEach(c => {
+    const cn = course(c);
+    (c.temas || []).forEach(x => tema(x, cn.id));
+    (c.unidades || []).forEach(u => { let un = kids(cn.id).find(k => k.type === 'unidad' && k.name === u.nombre); if (!un) un = N[addNode('unidad', cn.id, u.nombre)]; (u.temas || []).forEach(x => tema(x, un.id)); });
+  });
+  saveNodes(); closeAll(); lib.at = cy.id; go('biblioteca'); renderLib(); refreshAll();
+  toast(`Módulo “${d.modulo.nombre}” listo: ${nT} temas nuevos${nU ? `, ${nU} actualizados` : ''}.`);
+}
+mdM.addEventListener('click', e => {
+  if (e.target.closest('#mdAgain')) { MD.data = null; renderMD(); }
+  if (e.target.closest('#mdSave')) mdSave();
+});
+mdM.addEventListener('change', e => { if (e.target.id === 'mdFile' && e.target.files[0]) { const f = e.target.files[0]; f.text().then(t => mdRead(t, f.name)); } });
+mdM.addEventListener('dragover', e => { if (e.target.closest('#mdDrop')) e.preventDefault(); });
+mdM.addEventListener('drop', e => { const z = e.target.closest('#mdDrop'); if (!z) return; e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) f.text().then(t => mdRead(t, f.name)); });
+document.addEventListener('click', e => { if (e.target.closest('[data-modimp]')) openModImport(); });
+
+/* ---- barra de vínculos dentro del tema ---- */
+const lnkBar = document.createElement('div'); lnkBar.className = 'lnk-bar'; lnkBar.id = 'lnkBar'; $('#etools').after(lnkBar);
+let lnkBack = [];
+function lnkChip(n, from) {
+  const ar = upOf(n.id, 'curso'), cy = upOf(n.id, 'ciclo'), dm = domOf(n.id), tag = cy && cy.mod === 'encib' ? (MOD_TAG[ar && ar.name] || (ar ? ar.name.slice(0, 6) : '')) : (n.mk || '').replace(/^V/, '');
+  const name = n.name.replace(/^\d\d\.\d\d · /, '');
+  return `<button class="lnk" data-lnk="${n.id}" style="--c:${(ar && ar.color) || 'var(--blue)'}" title="${esc(n.name)} · ${DOM_TXT[dm]}"><i class="d${dm}"></i>${tag ? `<em>${esc(tag)}</em>` : ''}<span>${esc(name.length > 46 ? name.slice(0, 44) + '…' : name)}</span></button>`;
+}
+function renderLnk() {
+  if (!topic || !N[topic.id]) { lnkBar.innerHTML = ''; return; }
+  const n = N[topic.id], km = MK(), fwd = (n.links || []).map(k => N[km[k]]).filter(Boolean);
+  const back = n.mk ? Object.values(N).filter(x => x.type === 'tema' && x.id !== n.id && (x.links || []).includes(n.mk) && !pathOf(x.id).some(p => p.archived)) : [];
+  const cy = upOf(n.id, 'ciclo'), mine = cy && cy.mod;
+  if (!fwd.length && !back.length && !mine && !lnkBack.length) { lnkBar.innerHTML = ''; lnkBar.classList.remove('on'); return; }
+  lnkBar.classList.add('on');
+  const bk = lnkBack.length && N[lnkBack[lnkBack.length - 1]] ? `<button class="lnk back" data-lnkback>${ic('left', 'sm')}Volver a ${esc(N[lnkBack[lnkBack.length - 1]].name.replace(/^\d\d\.\d\d · /, '').slice(0, 40))}</button>` : '';
+  const grp = (title, list) => list.length ? `<div class="lnk-g"><span class="lnk-t">${title}</span>${list.map(x => lnkChip(x)).join('')}</div>` : '';
+  const order = l => l.sort((a, b) => ((upOf(a.id, 'curso') || {}).order || 0) - ((upOf(b.id, 'curso') || {}).order || 0));
+  const fwdB = fwd.filter(x => { const a = upOf(x.id, 'curso'); return !a || !/Patolog|Farmaco|Microbio/.test(a.name); }), fwdC = fwd.filter(x => !fwdB.includes(x));
+  lnkBar.innerHTML = `${bk}${grp(mine === 'encib' ? 'Vinculado a' : 'Ciencias básicas ENCIB', order(fwdB))}${grp('Pato, farmaco y micro ENCIB', order(fwdC))}${grp('Se usa en', order(back))}
+    <button class="lnk add" data-lnkadd title="Vincular este tema con otro">${ic('plus', 'sm')}Vincular</button>`;
+}
+lnkBar.addEventListener('click', e => {
+  const b = e.target.closest('[data-lnkback]'); if (b) { const id = lnkBack.pop(); if (N[id]) { lnkNav = true; go('tema', { topic: id }); } return; }
+  const c = e.target.closest('[data-lnk]'); if (c) { if (topic) lnkBack.push(topic.id); if (lnkBack.length > 20) lnkBack.shift(); lnkNav = true; go('tema', { topic: c.dataset.lnk }); return; }
+  if (e.target.closest('[data-lnkadd]')) openLnkPick();
+});
+let lnkNav = false;
+const _openTopicLk = openTopic;
+openTopic = function (id) { const r = _openTopicLk(id); if (!lnkNav) lnkBack = []; lnkNav = false; try { renderLnk(); } catch (_) { } return r; };
+
+/* ---- elegir vínculos a mano ---- */
+const lpM = mkModal('lnkPickModal', 'lpk', 'Vincular con otros temas', 'lib');
+let lpQ = '';
+function ensureMk(n) { if (!n.mk) { n.mk = 'T-' + n.id; } return n.mk; }
+function renderLp() {
+  const me = N[topic.id], km = MK(), f = fold(lpQ.trim());
+  const linked = new Set((me.links || []).map(k => km[k]).filter(Boolean));
+  const all = Object.values(N).filter(n => n.type === 'tema' && n.id !== me.id && !pathOf(n.id).some(p => p.archived));
+  const hits = (f ? all.filter(n => fold(pathOf(n.id).map(x => x.name).join(' ')).includes(f)) : all.filter(n => linked.has(n.id))).slice(0, 60);
+  lpM.querySelector('.modal-b').innerHTML = `<input class="inp" id="lpQ" placeholder="Busca un tema: corazón, ciclo cardiaco, válvulas…" value="${esc(lpQ)}" autocomplete="off">
+    <div class="lp-list">${hits.length ? hits.map(n => { const p = pathOf(n.id).slice(0, -1).map(x => x.name).join(' › '); return `<label class="lp-i"><input type="checkbox" data-lp="${n.id}" ${linked.has(n.id) ? 'checked' : ''}><span><b>${esc(n.name)}</b><small>${esc(p)}</small></span></label>`; }).join('') : `<p class="muted" style="font-size:13px">${f ? 'No encontré temas con ese nombre.' : 'Escribe arriba para buscar el tema que quieres vincular.'}</p>`}</div>
+    <div class="look-foot"><span class="muted" style="font-size:12.5px;flex:1">El vínculo aparece en los dos temas.</span><button class="btn pri" data-close>Listo</button></div>`;
+  const q = $('#lpQ'); q.focus(); q.setSelectionRange(q.value.length, q.value.length);
+}
+function openLnkPick() { if (!topic) return; lpQ = ''; closeAll(); renderLp(); lpM.classList.add('on'); }
+lpM.addEventListener('input', e => { if (e.target.id === 'lpQ') { lpQ = e.target.value; renderLp(); } });
+lpM.addEventListener('change', e => {
+  const c = e.target.closest('[data-lp]'); if (!c) return; const me = N[topic.id], o = N[c.dataset.lp]; if (!o) return;
+  const k = ensureMk(o); me.links = me.links || [];
+  if (c.checked) { if (!me.links.includes(k)) me.links.push(k); }
+  else { me.links = me.links.filter(x => x !== k); const mk = me.mk; if (mk && o.links) o.links = o.links.filter(x => x !== mk); }
+  saveNodes(); renderLnk();
+});
+const _closeAllLk = closeAll;
+closeAll = function () { const r = _closeAllLk.apply(this, arguments); try { if (topic && $('#v-tema').classList.contains('on')) renderLnk(); } catch (_) { } return r; };
+
+/* ---- Biblioteca: botón para cargar módulos y etiqueta de módulo ---- */
+const _renderLibMd = renderLib;
+renderLib = function () {
+  const r = _renderLibMd.apply(this, arguments);
+  try {
+    const here = lib.at ? N[lib.at] : null;
+    if (!libQ.value.trim() && (!here || here.type === 'ciclo')) {
+      const b = $('#libBody .lsec-b'); if (b && !b.querySelector('[data-modimp]')) b.insertAdjacentHTML('beforeend', `<button class="btn sm ghost" data-modimp title="Carga un módulo de estudio aparte de tus ciclos (Veranito, ENCIB…)">${ic('lib', 'sm')}Cargar módulo</button>`);
+      const ey = $('#libBody .lib-hero .eyebrow'), cy = here || activeCycle(); if (ey && isMod(cy)) ey.textContent = 'Módulo de estudio';
+    }
+    $$('#libBody .lcard[data-nav]').forEach(c => { const n = N[c.dataset.nav]; if (isMod(n)) { const ch = c.querySelector('.chip'); if (ch) ch.textContent = 'Módulo'; } });
+  } catch (_) { }
+  return r;
+};
+
+/* ---------- V7.1 Cargar banco ENCIB: reparte preguntas por tema según su código (E-A6.3) ---------- */
+const EB_P = ["Eres experto en el ENCIB (Examen Nacional de Ciencias Básicas, ASPEFAM, Perú).\nTe adjunto:\n1) temas-encib.txt: la lista oficial de 337 temas, cada uno con su código (ej. E-G2.3).\n2) Un examen pasado del ENCIB: [NOMBRE, ej. ENCIB 2023].\n\nTarea: copia TODAS las preguntas del examen, sin saltarte ninguna, y a cada una asígnale el tema de la lista al que mejor corresponde.\n\nReglas:\n- \"clave\": el código EXACTO de temas-encib.txt (ej. \"E-A6.3\"). Nunca inventes códigos. Si una pregunta toca dos temas, elige el principal.\n- \"tema\": el nombre de ese tema, tal como está en la lista.\n- Copia el enunciado y las alternativas TAL CUAL vienen en el examen (no los resumas ni los cambies).\n- \"correcta\": la letra. Si el examen trae solucionario, usa esa. Si no trae, resuélvela tú y empieza la explicación con \"(Clave no oficial)\".\n- \"explicacion\": por qué la correcta es correcta y por qué cada una de las otras no.\n- \"pepa\": la idea clave en una línea.\n- \"datos\": 2 a 4 datos que debería saber para preguntas parecidas.\n- \"fuente\": nombre del examen y número de pregunta, ej. \"ENCIB 2023 · P45\".\n- \"tipo\": \"caso\" si empieza con un caso clínico, \"problema\" si es directa.\n- Si el examen es largo, divide tu respuesta en partes de 25 preguntas. Al terminar cada parte escribe \"Escribe SIGUE para continuar\" y espera.\n\nResponde SOLO con un bloque de código JSON (sin texto antes ni después) con este formato exacto:\n{\n  \"formato\": \"bluemd-banco-encib\",\n  \"origen\": \"ENCIB 2023\",\n  \"parte\": 1,\n  \"preguntas\": [\n    {\n      \"clave\": \"E-G2.3\",\n      \"tema\": \"Nombre del tema según la lista\",\n      \"pregunta\": \"Texto completo de la pregunta\",\n      \"alternativas\": [\"A) ...\", \"B) ...\", \"C) ...\", \"D) ...\", \"E) ...\"],\n      \"correcta\": \"B\",\n      \"explicacion\": \"...\",\n      \"pepa\": \"...\",\n      \"datos\": [\"...\", \"...\"],\n      \"fuente\": \"ENCIB 2023 · P1\",\n      \"tipo\": \"caso\"\n    }\n  ]\n}", "Con todas las preguntas que ordenaste en esta conversación, hazme una tabla con los 337 temas de temas-encib.txt:\ncódigo | tema | cuántas preguntas tiene | de qué exámenes vienen.\n\nDespués dime:\n1) Los temas con 0 preguntas.\n2) Los temas con 1 o 2 preguntas.\n3) Los 20 temas que más se repiten (los más preguntados).\nNo generes preguntas todavía.", "Ahora genera preguntas nuevas para los temas de [ÁREA, ej. Fisiología] que tienen 0 a 2 preguntas.\nHaz [NÚMERO, ej. 5] preguntas por tema.\n\nTienen que parecer del ENCIB real. Imita lo que viste en los exámenes pasados:\n- Mismo tipo de enunciado: cerca de 7 de cada 10 con un caso clínico corto, el resto preguntas directas.\n- Mismo nivel de dificultad y mismo largo.\n- Mismo modelo de alternativas: 5 alternativas (A a E) del mismo tipo entre sí, distractores creíbles que sean errores típicos del estudiante, y nada de \"todas las anteriores\" ni \"ninguna\".\n- La misma forma de razonar que se usa en el examen (mecanismo → consecuencia clínica).\n- Que no se repitan entre sí ni copien una pregunta que ya existe.\n- Verifica bien cada respuesta con bibliografía estándar (Guyton, Ross, Langman, Moore, Robbins, Goodman, Lehninger/Harper, Murray). En \"explicacion\" cita el libro y el capítulo.\n\nUsa el mismo formato JSON de antes, con:\n- \"origen\": \"Generadas · [ÁREA]\"\n- \"fuente\": \"Generada estilo ENCIB\"\n- La \"clave\" exacta de temas-encib.txt.\n\nResponde SOLO con el bloque JSON. Si es largo, divide en partes de 25 y espera \"SIGUE\".", "Genera [NÚMERO] preguntas estilo ENCIB del tema [CÓDIGO · NOMBRE, ej. E-G2.3 · ...].\nMismas reglas y mismo formato JSON del Prompt 3 (con \"clave\": \"[CÓDIGO]\")."];
+const EB_KIND = { eb1: 0, eb2: 1, eb3: 2, eb4: 3 };
+const _promptTextEb = promptText;
+promptText = function (k) { return k in EB_KIND ? EB_P[EB_KIND[k]] : _promptTextEb(k); };
+const encibCy = () => Object.values(N).find(n => isMod(n) && n.mod === 'encib' && !n.archived);
+const ebM = mkModal('encibBankModal', 'imp ci eb', 'Cargar banco ENCIB', 'list');
+const EB = { res: null, err: '' };
+const ebKey = s => { const m = String(s || '').match(/(?:^|[^A-Za-z])(?:E\s*-\s*)?([A-H])\s*(\d{1,2})\s*\.\s*(\d{1,2})(?!\d)/i); return m ? 'E-' + m[1].toUpperCase() + (+m[2]) + '.' + (+m[3]) : ''; };
+const ebFold = s => fold(String(s || '').replace(/^\s*\d+\s*[.)-]\s*/, '')).replace(/\s+/g, ' ').slice(0, 160);
+function ebTemasTxt() {
+  const cy = encibCy(); if (!cy) return '';
+  const L = ['LISTA OFICIAL DE TEMAS ENCIB (tabla de especificaciones ASPEFAM)', 'Formato: CÓDIGO · tema. Usa SIEMPRE el código exacto en el campo "clave".', ''];
+  kids(cy.id).filter(c => c.type === 'curso').forEach(c => {
+    L.push(`=== ÁREA: ${c.name}${c.encibQ ? ` (${c.encibQ} preguntas en el examen)` : ''} ===`);
+    kids(c.id).forEach(u => { if (u.type === 'tema') { if (u.mk) L.push(`${u.mk} · ${u.name}`); return; } L.push('-- Subárea ' + u.name); temasUnder(u.id).forEach(t => { if (t.mk) L.push(`${t.mk} · ${t.name}`); }); });
+    L.push('');
+  });
+  return L.join('\n');
+}
+function ebDownload() {
+  const t = ebTemasTxt(); if (!t) return toast('Primero carga el módulo ENCIB.');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = 'temas-encib.txt'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Lista de temas descargada. Adjúntala en ChatGPT.');
+}
+/* un texto puede traer varios bloques JSON (ChatGPT en partes) */
+function ebChunks(text) {
+  const t = String(text || ''), f = [...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(m => m[1]);
+  if (f.length > 1) return f;
+  const r = looseJSON(t); if (!r.error) return [t];
+  const parts = t.split(/(?=\{\s*"formato"\s*:)/).filter(s => s.trim().startsWith('{'));
+  return parts.length > 1 ? parts : [t];
+}
+function ebParse(text, name, acc) {
+  for (const ch of ebChunks(text)) {
+    const r = looseJSON(ch); if (r.error) { acc.bad.push((name || 'Código pegado') + ': ' + r.error); continue; }
+    const d = r.data, list = Array.isArray(d) ? d : d.preguntas || d.questions || d.items;
+    if (!Array.isArray(list)) { acc.bad.push((name || 'Código pegado') + ': no encontré la lista "preguntas".'); continue; }
+    const origen = (!Array.isArray(d) && (d.origen || d.fuente || d.examen)) || (name || '').replace(/\.(json|txt)$/i, '') || 'Banco ENCIB';
+    acc.origins[origen] = (acc.origins[origen] || 0) + list.length;
+    list.forEach((raw, i) => {
+      const k = ebKey(raw && (raw.clave || raw.codigo || raw.código || raw.code)) || ebKey(raw && raw.tema), c = checkQuestion(raw, i);
+      const q = c.q; if (!q.fuente) q.fuente = origen; if (raw && raw.tipo) q.tipo = String(raw.tipo);
+      if (raw && raw.tema) q.tema = String(raw.tema);
+      acc.items.push({ q, k, issues: c.issues, origen, n: i + 1 });
+    });
+  }
+}
+function ebAnalyze(acc) {
+  const km = MK(), seen = {}, res = { ...acc, ok: [], dup: 0, noKey: [], probs: [], byArea: {} };
+  const have = id => seen[id] || (seen[id] = new Set(tdOf(id).quiz.preguntas.map(q => ebFold(q.pregunta))));
+  acc.items.forEach(it => {
+    const id = it.k && km[it.k];
+    if (it.issues.length) return res.probs.push({ it, why: it.issues.join(', ') });
+    if (!id) return res.noKey.push({ it, why: it.k ? `el código ${it.k} no existe en tu módulo` : 'no trae código de tema' });
+    const f = ebFold(it.q.pregunta), s = have(id); if (s.has(f)) { res.dup++; return; }
+    s.add(f); it.id = id; res.ok.push(it);
+    const ar = upOf(id, 'curso'), an = ar ? ar.name : '—'; const b = res.byArea[an] || (res.byArea[an] = { n: 0, t: new Set(), c: ar && ar.color, o: ar ? ar.order || 0 : 99 }); b.n++; b.t.add(id);
+  });
+  return res;
+}
+function ebState() {
+  const cy = encibCy(); if (!cy) return { q: 0, t: 0, all: 0 };
+  const ts = temasUnder(cy.id); let q = 0, t = 0; ts.forEach(x => { const n = tdOf(x.id).quiz.preguntas.length; q += n; if (n) t++; }); return { q, t, all: ts.length };
+}
+function renderEB() {
+  const B = ebM.querySelector('.modal-b'), cy = encibCy();
+  if (!cy) { B.innerHTML = `<p class="muted">Primero carga el módulo <b>ENCIB 2027</b> desde Biblioteca → Cargar módulo. El banco se reparte en sus temas.</p><div class="look-foot"><button class="btn ghost" data-close>Cerrar</button></div>`; return; }
+  const st = ebState();
+  if (!EB.res) {
+    const pb = (k, t, s) => `<details class="pbox"><summary>${ic('msg', 'sm')}<b>${t}</b><span>${s}</span><button type="button" class="btn pri sm" data-copyprompt="${k}">Copiar prompt</button></summary><pre>${esc(promptText(k))}</pre></details>`;
+    B.innerHTML = `<div class="eb-now"><b>${st.q.toLocaleString('es-PE')}</b> preguntas en tu banco ENCIB · <b>${st.t}</b> de ${st.all} temas con preguntas</div>
+      <p class="muted" style="margin:0 0 10px;font-size:13.5px">Sube todos tus exámenes y bancos de una vez. Cada pregunta va sola a su tema según su código (por ejemplo <b>E-G2.3</b>). Las repetidas no se duplican.</p>
+      <div class="imp-lbl">${ic('msg', 'sm')}<b>Prompts para ChatGPT</b><span style="flex:1"></span><button type="button" class="btn sm ghost" id="ebTxt">${ic('book', 'sm')}Lista de temas (.txt)</button></div>
+      <p class="muted" style="margin:0 0 8px;font-size:12.5px">Adjunta siempre la lista de temas en ChatGPT. Usa los prompts en orden, en la misma conversación.</p>
+      ${pb('eb1', '1 · Ordenar un examen pasado', 'Un examen por mensaje. Le pone a cada pregunta su tema.')}
+      ${pb('eb2', '2 · Ver qué temas faltan', 'Tabla de cuántas preguntas tiene cada tema.')}
+      ${pb('eb3', '3 · Generar preguntas que faltan', 'Mismo estilo y alternativas del ENCIB, por área.')}
+      ${pb('eb4', 'Extra · Un tema puntual', 'Más preguntas de un solo tema.')}
+      <div class="imp-lbl" style="margin-top:14px">${ic('list', 'sm')}<b>Pega aquí el código que te dio ChatGPT</b><span class="muted" style="font-size:12px">(puedes pegar varias partes juntas)</span></div>
+      <textarea class="inp imp-paste" id="ebPaste" placeholder='{ "formato": "bluemd-banco-encib", "preguntas": [ … ] }'></textarea>
+      ${EB.err ? `<div class="imp-err">${ic('alert', 'sm')}${esc(EB.err)}</div>` : ''}
+      <div class="imp-or"><span>o sube los archivos (puedes elegir varios)</span></div>
+      <label class="drop slim" id="ebDrop">${ic('up')}<b>Elegir o arrastrar archivos .json</b><input type="file" accept=".json,.txt" id="ebFile" multiple hidden></label>
+      <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri" id="ebRead">${ic('check', 'sm')}Leer el código pegado</button></div>`;
+    return;
+  }
+  const r = EB.res, areas = Object.entries(r.byArea).sort((a, b) => a[1].o - b[1].o), miss = r.noKey.concat(r.probs);
+  B.innerHTML = `<div class="imp-file">${ic('list', 'sm')}<b>${Object.keys(r.origins).map(esc).join(' · ') || 'Banco'}</b><button class="link" id="ebAgain">Elegir otro</button></div>
+    <div class="imp-stats">${[[r.items.length, 'leídas'], [r.ok.length, 'nuevas'], [r.dup, 'repetidas (no se suben)'], [miss.length, 'sin tema o con fallas']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    ${areas.length ? `<div class="eb-areas">${areas.map(([a, b]) => `<div class="eb-a" style="--c:${b.c || 'var(--blue)'}"><i></i><b>${esc(a)}</b><span>${b.n} preguntas · ${b.t.size} temas</span></div>`).join('')}</div>` : ''}
+    ${r.bad.length ? `<div class="imp-err">${ic('alert', 'sm')}${r.bad.map(esc).join('<br>')}</div>` : ''}
+    ${miss.length ? `<details class="eb-miss"><summary>${ic('alert', 'sm')}${miss.length} preguntas no se subirán (toca para ver por qué)</summary><ul>${miss.slice(0, 40).map(x => `<li><b>${esc(x.it.origen)} #${x.it.n}</b> · ${esc(x.why)}<small>${esc(String(x.it.q.pregunta).slice(0, 110))}</small></li>`).join('')}${miss.length > 40 ? `<li class="muted">…y ${miss.length - 40} más</li>` : ''}</ul><p class="muted" style="font-size:12.5px;margin:6px 0 0">Pídele a ChatGPT que corrija el código de tema de esas preguntas y vuelve a subirlas.</p></details>` : ''}
+    <div class="imp-help">${ic('check', 'sm')}Cada pregunta se suma al banqueo de su tema, con su fuente (examen y número). Lo que ya tenías se queda.</div>
+    <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri" id="ebSave" ${r.ok.length ? '' : 'disabled'}>${ic('check', 'sm')}Subir ${r.ok.length} preguntas</button></div>`;
+}
+function ebRun(sources) {
+  const acc = { items: [], bad: [], origins: {} }; sources.forEach(([t, n]) => ebParse(t, n, acc));
+  if (!acc.items.length) { EB.err = acc.bad[0] || 'No encontré preguntas.'; EB.res = null; return renderEB(); }
+  EB.err = ''; EB.res = ebAnalyze(acc); renderEB();
+}
+function openEB() { Object.assign(EB, { res: null, err: '' }); closeAll(); renderEB(); ebM.classList.add('on'); }
+function ebSave() {
+  const r = EB.res, by = {}; r.ok.forEach(it => (by[it.id] = by[it.id] || []).push(it.q));
+  Object.entries(by).forEach(([id, qs]) => {
+    if (topic && topic.id === id) { topic.quiz.preguntas.push(...qs); if (!topic.quiz.tema) topic.quiz.tema = N[id].name; saveTD(id); }
+    else { const d = TD(id); d.quiz.preguntas.push(...qs); if (!d.quiz.tema) d.quiz.tema = N[id].name; KV.put('td:' + id, d); }
+  });
+  closeAll(); try { refreshAll(); } catch (_) { }
+  try { if (topic && by[topic.id] && $('#v-tema').classList.contains('on')) openTopic(topic.id); } catch (_) { }
+  toast(`Listo: ${r.ok.length} preguntas repartidas en ${Object.keys(by).length} temas del ENCIB.`);
+}
+ebM.addEventListener('click', e => {
+  if (e.target.closest('#ebTxt')) return ebDownload();
+  if (e.target.closest('#ebAgain')) { EB.res = null; return renderEB(); }
+  if (e.target.closest('#ebSave')) return ebSave();
+  if (e.target.closest('#ebRead')) { const v = $('#ebPaste').value; if (!v.trim()) return toast('Pega primero el código JSON.'); return ebRun([[v, '']]); }
+});
+const ebFiles = fs => Promise.all([...fs].map(f => f.text().then(t => [t, f.name]))).then(ebRun);
+ebM.addEventListener('change', e => { if (e.target.id === 'ebFile' && e.target.files.length) ebFiles(e.target.files); });
+ebM.addEventListener('dragover', e => { if (e.target.closest('#ebDrop')) e.preventDefault(); });
+ebM.addEventListener('drop', e => { if (!e.target.closest('#ebDrop')) return; e.preventDefault(); if (e.dataTransfer.files.length) ebFiles(e.dataTransfer.files); });
+document.addEventListener('click', e => { if (e.target.closest('[data-encibimp]')) openEB(); });
+
+/* entradas: Biblioteca (junto a Cargar módulo) y barra de vínculos de los temas ENCIB */
+const _renderLibEb = renderLib;
+renderLib = function () {
+  const r = _renderLibEb.apply(this, arguments);
+  try { const b = $('#libBody .lsec-b'); if (b && encibCy() && b.querySelector('[data-modimp]') && !b.querySelector('[data-encibimp]')) b.querySelector('[data-modimp]').insertAdjacentHTML('afterend', `<button class="btn sm ghost" data-encibimp title="Sube todos tus exámenes y bancos del ENCIB; cada pregunta va a su tema">${ic('list', 'sm')}Cargar banco ENCIB</button>`); } catch (_) { }
+  return r;
+};
+const _renderLnkEb = renderLnk;
+renderLnk = function () {
+  const r = _renderLnkEb.apply(this, arguments);
+  try { const cy = topic && upOf(topic.id, 'ciclo'); if (cy && cy.mod === 'encib' && !lnkBar.querySelector('[data-encibimp]')) lnkBar.insertAdjacentHTML('beforeend', `<button class="lnk add" data-encibimp title="Subir exámenes y bancos del ENCIB">${ic('list', 'sm')}Cargar banco ENCIB</button>`); } catch (_) { }
+  return r;
+};
+
+/* ---------- V7.2 Figuras del libro: la marca [FIGURA: libro, fig., pág. | qué muestra] se vuelve un recuadro para pegar la captura ---------- */
+const FIG_RE = /\[\s*(?:FIGURA|FIG\.?|IMAGEN DEL LIBRO)\s*:\s*([^\]]{2,300})\]/i;
+const FSL = { act: null };
+function figSlotHtml(txt) {
+  const [ref, ...rest] = txt.split('|'), desc = rest.join('|').trim();
+  return `<span class="fs-ic">${ic('book')}</span><span class="fs-t"><b>Figura del libro</b><span class="fs-ref">${esc(ref.trim())}</span>${desc ? `<small>${esc(desc)}</small>` : ''}</span><span class="fs-b"><button type="button" class="btn sm pri" data-fspaste>${ic('img', 'sm')}Pegar captura</button><button type="button" class="btn sm ghost" data-fsfile>Elegir imagen</button><button type="button" class="icon-btn" data-fsdel title="Quitar este recuadro">${ic('x', 'sm')}</button></span>`;
+}
+function mkSlot(txt) { const d = document.createElement('div'); d.className = 'figslot'; d.contentEditable = 'false'; d.dataset.fig = txt.trim(); d.innerHTML = figSlotHtml(txt.trim()); return d; }
+/* convierte las marcas de texto en recuadros; devuelve cuántas */
+function figSlots(root) {
+  let n = 0; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => FIG_RE.test(t.nodeValue) && !t.parentElement.closest('.figslot,pre,code') ? 1 : 3 }), list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(t => {
+    let m; while ((m = t.nodeValue.match(FIG_RE))) {
+      const slot = mkSlot(m[1]); let blk = t.parentElement; while (blk && blk !== root && !/^(P|LI|DIV|H[1-6]|BLOCKQUOTE|TD|TH)$/.test(blk.tagName)) blk = blk.parentElement;
+      const rest = t.splitText(m.index); const after = rest.splitText(m[0].length); rest.remove(); n++;
+      if (blk && blk !== root && /^(P|H[1-6]|BLOCKQUOTE)$/.test(blk.tagName)) { if (!blk.textContent.trim() && !blk.querySelector('img,svg')) blk.replaceWith(slot); else blk.after(slot); }
+      else if (blk && blk !== root) blk.append(slot); else t.parentNode.insertBefore(slot, after);
+      t = after;
+    }
+  });
+  return n;
+}
+/* convertir al abrir el tema (queda guardado) */
+const _openTopicFs = openTopic;
+openTopic = function () { const r = _openTopicFs.apply(this, arguments); try { if (topic && figSlots(doc)) { const k = $$('.figslot', doc).length; toast(`Este tema tiene ${k} figura${k > 1 ? 's' : ''} del libro por pegar.`); } } catch (_) { } return r; };
+async function fsFill(slot, blob) {
+  if (!slot || !slot.isConnected) return;
+  let src; try { src = await shrinkImg(blob, 1800, .88); } catch (_) { return toast('Eso no es una imagen.'); }
+  const [ref, ...rest] = slot.dataset.fig.split('|'), fig = makeFigure(src, ref.trim());
+  const d = fig.querySelector('.desc'); if (d) d.textContent = ref.trim() + (rest.length ? ' — ' + rest.join('|').trim() : '');
+  slot.replaceWith(fig); FSL.act = null; toast('Figura del libro colocada.');
+}
+function fsArm(slot) { $$('.figslot.act', doc).forEach(x => x.classList.remove('act')); FSL.act = slot; slot.classList.add('act'); }
+const fsInput = document.createElement('input'); fsInput.type = 'file'; fsInput.id = 'fsFile'; fsInput.accept = 'image/*'; fsInput.hidden = true; document.body.append(fsInput);
+fsInput.onchange = () => { const f = fsInput.files[0]; fsInput.value = ''; if (f) fsFill(FSL.act, f); };
+doc.addEventListener('click', async e => {
+  const slot = e.target.closest('.figslot'); if (!slot) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.target.closest('[data-fsdel]')) { slot.remove(); FSL.act = null; return; }
+  fsArm(slot);
+  if (e.target.closest('[data-fsfile]')) return fsInput.click();
+  if (e.target.closest('[data-fspaste]')) {
+    try {
+      const items = await navigator.clipboard.read();
+      for (const it of items) { const ty = it.types.find(t => t.startsWith('image/')); if (ty) return fsFill(slot, await it.getType(ty)); }
+      toast('No hay una imagen copiada. Haz la captura (Win + Shift + S) y vuelve a tocar “Pegar captura”.');
+    } catch (_) { toast('Ahora presiona Ctrl + V para pegar la captura aquí.'); }
+  }
+}, true);
+document.addEventListener('paste', e => {
+  if (!FSL.act || !FSL.act.isConnected || !$('#v-tema').classList.contains('on')) return;
+  const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (!it) return;
+  e.preventDefault(); e.stopImmediatePropagation(); fsFill(FSL.act, it.getAsFile());
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && FSL.act) { FSL.act.classList.remove('act'); FSL.act = null; } });
+/* también al importar teoría y al volver a la vista del tema */
+const _saveImportFs = saveImport;
+saveImport = function () { try { if (imp.tab === 'theory' && imp.clean && FIG_RE.test(imp.clean.html)) { const d = document.createElement('div'); d.innerHTML = imp.clean.html; figSlots(d); imp.clean.html = d.innerHTML; } } catch (_) { } return _saveImportFs.apply(this, arguments); };
+const _goFs = go;
+go = function (view) { const r = _goFs.apply(this, arguments); try { if (view === 'tema' && topic && !editing && FIG_RE.test(doc.textContent)) figSlots(doc); } catch (_) { } return r; };
+
+/* ---------- V7.3 Panel ENCIB: avance por área ponderado por el peso del examen + prioridades ---------- */
+const epView = document.createElement('main'); epView.className = 'view'; epView.id = 'v-encib'; epView.innerHTML = '<div class="wrap" id="encibView"></div>';
+($('#v-semana') || $('main.view:last-of-type')).after(epView);
+const EP_VAL = { 2: 1, 1: .6, 0: .25, '-1': 0 };
+const EP_W = { 'Anatomía': 16, 'Fisiología': 16, 'Patología': 16, 'Farmacología': 16, 'Microbiología y Parasitología': 11, 'Histología': 9, 'Bioquímica': 9, 'Embriología': 7 };
+const EP = { open: {} };
+function epStats(temas) {
+  const s = { n: temas.length, c: { 2: 0, 1: 0, 0: 0, '-1': 0 }, v: 0, ans: 0, ok: 0, q: 0 };
+  temas.forEach(t => {
+    const dm = domOf(t.id); s.c[dm]++; s.v += EP_VAL[dm];
+    const d = tdOf(t.id), qs = d.quiz.preguntas, B = d.bank || {}, a = B.ans || {};
+    s.q += qs.length; Object.keys(a).forEach(k => { if (!qs[k]) return; s.ans++; if (a[k] === qs[k].correcta || (B.fixed && B.fixed[k])) s.ok++; });
+  });
+  s.pct = s.n ? Math.round(s.v / s.n * 100) : 0; s.acc = s.ans ? Math.round(s.ok / s.ans * 100) : null; return s;
+}
+function epBar(s) {
+  const seg = (k, cls) => s.c[k] ? `<i class="${cls}" style="flex:${s.c[k]}" title="${s.c[k]} ${DOM_TXT[k].toLowerCase()}"></i>` : '';
+  return `<div class="ep-bar">${seg(2, 'ek2')}${seg(1, 'ek1')}${seg(0, 'ek0')}${seg(-1, 'ekn')}</div>`;
+}
+function epUsedBy() { const m = {}; Object.values(N).forEach(n => { if (n.type === 'tema' && n.links) n.links.forEach(k => { m[k] = (m[k] || 0) + 1; }); }); return m; }
+function renderEncib() {
+  const el = $('#encibView'), cy = encibCy();
+  if (!cy) { el.innerHTML = `<section class="card" style="padding:40px;text-align:center"><h2>Aún no tienes el módulo ENCIB</h2><p class="muted">Cárgalo en Biblioteca → Cargar módulo (archivo encib-2027.json).</p><button class="btn pri" data-go="biblioteca">Ir a la Biblioteca</button></section>`; return; }
+  const areas = kids(cy.id).filter(c => c.type === 'curso').map(c => { const ts = temasUnder(c.id); return { c, ts, w: c.encibQ || EP_W[c.name] || 0, s: epStats(ts) }; });
+  const W = areas.reduce((a, x) => a + x.w, 0) || 1, tot = epStats(areas.flatMap(a => a.ts));
+  const wraw = areas.reduce((a, x) => a + x.w * (x.s.n ? x.s.v / x.s.n * 100 : 0), 0) / W, wpct = wraw > 0 && wraw < 10 ? Math.round(wraw * 10) / 10 : Math.round(wraw);
+  const used = epUsedBy(), wOf = {}; areas.forEach(a => a.ts.forEach(t => { wOf[t.id] = a; }));
+  const all = areas.flatMap(a => a.ts.map(t => ({ t, a, dm: domOf(t.id) })));
+  const weak = all.filter(x => x.dm === 0 || x.dm === 1).map(x => { const s = epStats([x.t]); return { ...x, acc: s.acc, sc: x.a.w * (x.dm === 0 ? 2 : 1) * (1.2 - (s.acc || 0) / 100) }; }).sort((p, q) => q.sc - p.sc).slice(0, 8);
+  const fresh = all.filter(x => x.dm === -1 && x.t.status !== 2).map(x => ({ ...x, u: used[x.t.mk] || 0, sc: x.a.w * (1 + Math.min(used[x.t.mk] || 0, 8) / 4) })).sort((p, q) => q.sc - p.sc).slice(0, 8);
+  const row = (x, extra) => `<button class="ep-t" data-go="tema" data-topic="${x.t.id}" style="--c:${x.a.c.color}"><i class="d${x.dm}"></i><span><b>${esc(x.t.name)}</b><small>${esc(MOD_TAG[x.a.c.name] || x.a.c.name)} · ${x.a.w} preg. en el examen${extra ? ' · ' + extra : ''}</small></span>${ic('right', 'sm')}</button>`;
+  const top = areas.slice().sort((p, q) => q.w * (100 - q.s.pct) - p.w * (100 - p.s.pct))[0];
+  el.innerHTML = `<div class="cal-top"><div><div class="eyebrow">Módulo ${esc(cy.name)}</div><h1>Panel ENCIB</h1></div><span style="flex:1"></span><button class="btn ghost" data-encibimp>${ic('list', 'sm')}Cargar banco ENCIB</button><button class="btn ghost" data-nav-encib="${cy.id}">${ic('lib', 'sm')}Ver temas</button></div>
+  <section class="card ep-hero">
+    <div class="ep-ring" style="--p:${wpct}"><b>${String(wpct).replace(".", ",")}%</b><span>preparación</span></div>
+    <div class="ep-hk">
+      <p class="ep-lead">${tot.ans ? `Llevas <b>${tot.ans.toLocaleString('es-PE')}</b> preguntas respondidas con <b>${tot.acc}%</b> de acierto.` : 'Aún no respondes preguntas del banco ENCIB. Empieza por un tema de las áreas que más pesan.'}${top && top.s.pct < 100 ? ` Donde más puedes subir ahora: <b>${esc(top.c.name)}</b> (${top.w} preguntas).` : ''}</p>
+      <div class="ep-cnt">${[[2, 'ek2', 'Dominados'], [1, 'ek1', 'A medias'], [0, 'ek0', 'Por reforzar'], [-1, 'ekn', 'Sin preguntas aún']].map(([k, c, l]) => `<div><i class="${c}"></i><b>${tot.c[k]}</b><span>${l}</span></div>`).join('')}</div>
+      <p class="muted ep-how">La preparación pesa cada área según cuántas preguntas trae el examen (de 100). Dominado = 8 o más respondidas con 80% o más de acierto.</p>
+    </div>
+  </section>
+  <div class="ep-grid">${areas.slice().sort((p, q) => q.w - p.w || p.c.order - q.c.order).map(a => {
+    const subs = kids(a.c.id).filter(u => u.type !== 'tema');
+    return `<article class="card ep-a" style="--c:${a.c.color}">
+      <div class="ep-ah"><span class="ep-em">${esc(a.c.emoji || '')}</span><div><b>${esc(a.c.name)}</b><small>${a.w} preguntas · ${a.s.n} temas</small></div><span style="flex:1"></span><strong>${a.s.pct}%</strong></div>
+      ${epBar(a.s)}
+      <div class="ep-am"><span>${a.s.c[2]} dominados · ${a.s.c[1] + a.s.c[0]} por mejorar</span><span>${a.s.acc != null ? `Acierto ${a.s.acc}% (${a.s.ans})` : `${a.s.q} preguntas cargadas`}</span></div>
+      <details class="ep-sub" data-epa="${a.c.id}" ${EP.open[a.c.id] ? 'open' : ''}><summary>Ver ${subs.length} subáreas</summary>${subs.map(u => { const s = epStats(temasUnder(u.id)); return `<button class="ep-su" data-nav-encib="${u.id}"><span>${esc(u.name)}</span><small>${s.c[2]}/${s.n}</small>${epBar(s)}</button>`; }).join('')}</details>
+    </article>`; }).join('')}</div>
+  <div class="ep-pri">
+    <section class="card"><div class="card-h"><h3>${ic('alert')}Refuerza ya</h3></div><p class="muted ep-sm">Temas que ya practicaste pero fallas. Primero los de áreas que pesan más.</p>
+      ${weak.length ? weak.map(x => row(x, x.acc != null ? `acierto ${x.acc}%` : '')).join('') : '<p class="muted ep-sm">Nada por ahora. Cuando falles preguntas de un tema, aparecerá aquí.</p>'}</section>
+    <section class="card"><div class="card-h"><h3>${ic('target')}Empieza por estos</h3></div><p class="muted ep-sm">Temas sin practicar de las áreas que más pesan y que más usan tus unidades del Veranito.</p>
+      ${fresh.length ? fresh.map(x => row(x, x.u ? `se usa en ${x.u} unidad${x.u > 1 ? 'es' : ''}` : '')).join('') : '<p class="muted ep-sm">¡Ya practicaste todos los temas!</p>'}</section>
+  </div>`;
+}
+$('#encibView').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-epa]'); if (d) EP.open[d.dataset.epa] = d.open; }, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-nav-encib]'); if (!b) return; e.preventDefault();
+  lib.at = b.dataset.navEncib; libQ.value = ''; go('biblioteca'); renderLib();
+});
+const _goEp = go;
+go = function (view) { const r = _goEp.apply(this, arguments); if (view === 'encib') try { renderEncib(); } catch (err) { console.error(err); } return r; };
+document.addEventListener('click', e => { if (e.target.closest('[data-encibpanel]')) go('encib'); });
+/* entradas: menú Más, Biblioteca (dentro del módulo) y barra de los temas ENCIB */
+MORE.push(['encib', 'target', 'Panel ENCIB']);
+const _moreSubEp = moreSub;
+moreSub = function (v) { if (v === 'encib') { try { const cy = encibCy(); if (!cy) return 'Carga el módulo ENCIB'; const ar = kids(cy.id).filter(c => c.type === 'curso'); let W = 0, S = 0; ar.forEach(c => { const w = c.encibQ || EP_W[c.name] || 0; W += w; S += w * epStats(temasUnder(c.id)).pct; }); return 'Preparación ' + Math.round(S / (W || 1)) + '%'; } catch (_) { return ''; } } return _moreSubEp(v); };
+const _renderLibEp = renderLib;
+renderLib = function () {
+  const r = _renderLibEp.apply(this, arguments);
+  try { const here = lib.at ? N[lib.at] : null, cy = here && upOf(here.id, 'ciclo'); const b = $('#libBody .lsec-b'); if (b && cy && cy.mod === 'encib' && !b.querySelector('[data-encibpanel]')) b.insertAdjacentHTML('afterbegin', `<button class="btn sm pri" data-encibpanel>${ic('target', 'sm')}Panel ENCIB</button>`); } catch (_) { }
+  return r;
+};
+const _renderLnkEp = renderLnk;
+renderLnk = function () {
+  const r = _renderLnkEp.apply(this, arguments);
+  try { const cy = topic && upOf(topic.id, 'ciclo'); if (cy && cy.mod === 'encib' && !lnkBar.querySelector('[data-encibpanel]')) lnkBar.insertAdjacentHTML('beforeend', `<button class="lnk add" data-encibpanel>${ic('target', 'sm')}Panel ENCIB</button>`); } catch (_) { }
+  return r;
+};
+
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
    y restaurarlo, con vista previa. Nada sale del equipo.
@@ -8408,8 +8924,13 @@ function bkSummary(b) {
     teorias: Object.keys(b.kv || {}).filter(k => k.startsWith('doc:')).length, preguntas: td.reduce((s, d) => s + ((d.quiz && d.quiz.preguntas) || []).length, 0),
     cards: td.reduce((s, d) => s + (d.cards || []).length, 0), perlas: td.reduce((s, d) => s + (d.perlas || []).length, 0) };
 }
+function bkBlob(b) { // en partes: una copia con mucha teoría puede pesar cientos de MB
+  const { kv, ...head } = b, parts = [JSON.stringify(head).slice(0, -1) + ',"kv":{'];
+  Object.entries(kv).forEach(([k, v], i) => parts.push((i ? ',' : '') + JSON.stringify(k) + ':' + JSON.stringify(v)));
+  parts.push('}}'); return new Blob(parts, { type: 'application/json' });
+}
 function downloadBackup(courseId, quiet) {
-  const b = makeBackup(courseId), txt = JSON.stringify(b), blob = new Blob([txt], { type: 'application/json' });
+  const b = makeBackup(courseId), blob = bkBlob(b);
   const name = `BlueMD-copia-${courseId ? N[courseId].name.replace(/[^\wáéíóúñÁÉÍÓÚÑ -]+/g, '').trim().replace(/\s+/g, '-') + '-' : ''}${dayKey()}.json`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -8574,6 +9095,7 @@ async function syncNow(manual) {
   SY.busy = true; SY.status = 'sync'; syncUI();
   try {
     flushDoc(); if (topic) saveTD();
+    try { await imgPrep(manual); } catch (_) { }
     const first = !smeta().cursor;
     const changed = await pull(first);
     await push(first, changed);
@@ -8593,6 +9115,7 @@ async function pull(first) {
     const got = await sbFetch(q); rows = rows.concat(got); if (got.length < 100) break; page++;
   }
   if (!rows.length) return null;
+  for (const r of rows) if (r.value && !r.deleted && !r.key.startsWith('node:')) { try { r.value = await imgIn(r.value); } catch (_) { } } // V7.4: trae las imágenes del espacio de archivos
   SY.applying = true;
   try {
     if (first && isFresh()) { // a new device: take the cloud as it is
@@ -8628,6 +9151,7 @@ async function push(first, pulled) {
   }
   Object.entries(m.dirty).forEach(([k, t]) => { if (k === 'nodes') return; rows.push(KV.has(k) ? { key: k, value: KV.get(k), deleted: false, updated_at: t } : { key: k, value: null, deleted: true, updated_at: t }); });
   if (!rows.length) return;
+  for (const r of rows) if (!r._n && r.value) { try { r.value = await imgOut(r.value); } catch (_) { } } // V7.4: imágenes al espacio de archivos
   // send in batches of ~3 MB (theory with images can be big)
   let batch = [], size = 0;
   const send = async () => {
@@ -8697,5 +9221,205 @@ bkModal.addEventListener('click', async e => {
   }
 });
 bkModal.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'cPass' || e.target.id === 'cEmail')) { e.preventDefault(); const b = $('#cGo'); if (b) b.click(); } });
+
+/* =====================================================================
+   V7.4 · Guardar todo sin llenar la nube
+   - Las imágenes (teoría, flashcards, fotos) se suben achicadas al espacio
+     de archivos de Supabase (1 GB aparte) y en la tabla queda solo una
+     referencia "bmimg:…". En cada equipo la imagen vuelve a su lugar.
+   - Medidor de espacio usado.
+   - Guardar y liberar espacio (ciclo o módulo a un archivo) y Recuperar.
+   ===================================================================== */
+const IMG_BUCKET = 'bluemd';
+const IMG_RE = /data:image\/(?:png|jpe?g|webp|gif|bmp|avif);base64,[A-Za-z0-9+/=]{8000,}/g;
+const REF_RE = /bmimg:([a-f0-9]{64})\.(webp|jpg|png|gif)/g;
+const IMG_MIME = { webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', gif: 'image/gif' };
+const IMG = { avail: null, checked: 0, err: '', mem: {} };
+const IMG_SQL = `-- BlueMD · espacio para imágenes (pegar completo en Supabase > SQL Editor > Run)
+insert into storage.buckets (id, name, public) values ('bluemd', 'bluemd', false) on conflict (id) do nothing;
+drop policy if exists "bluemd img ver" on storage.objects;
+drop policy if exists "bluemd img subir" on storage.objects;
+drop policy if exists "bluemd img cambiar" on storage.objects;
+drop policy if exists "bluemd img borrar" on storage.objects;
+create policy "bluemd img ver" on storage.objects for select to authenticated using (bucket_id = 'bluemd' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "bluemd img subir" on storage.objects for insert to authenticated with check (bucket_id = 'bluemd' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "bluemd img cambiar" on storage.objects for update to authenticated using (bucket_id = 'bluemd' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "bluemd img borrar" on storage.objects for delete to authenticated using (bucket_id = 'bluemd' and (storage.foldername(name))[1] = (select auth.uid())::text);`;
+const imgUp = () => KV.get('img:up') || {}, imgAl = () => KV.get('img:alias') || {};
+function imgKeep(up, al) { SY.applying = true; if (up) KV.put('img:up', up); if (al) KV.put('img:alias', al); SY.applying = false; }
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function dataToBlob(du) { const i = du.indexOf(','), mt = du.slice(5, du.indexOf(';')), bin = atob(du.slice(i + 1)), a = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k); return new Blob([a], { type: mt }); }
+const blobToData = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+/* achica: máx. 1600 px y WebP; si no gana, queda la original */
+async function imgShrink(du) {
+  const blob = dataToBlob(du), mt = blob.type, ext0 = /png/.test(mt) ? 'png' : /webp/.test(mt) ? 'webp' : /gif/.test(mt) ? 'gif' : 'jpg';
+  if (ext0 === 'gif') return { blob, ext: 'gif' };
+  try {
+    const bm = await createImageBitmap(blob), k = Math.min(1, 1600 / Math.max(bm.width, bm.height)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(bm.width * k)); cv.height = Math.max(1, Math.round(bm.height * k)); cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height);
+    const out = await new Promise(r => cv.toBlob(r, 'image/webp', .82));
+    if (out && out.type === 'image/webp' && out.size < blob.size * .95) return { blob: out, ext: 'webp' };
+  } catch (_) { }
+  return { blob: ext0 === 'jpg' && !/jpe?g/.test(mt) ? new Blob([blob], { type: 'image/jpeg' }) : blob, ext: ext0 };
+}
+async function stFetch(path, opt = {}) {
+  const s = await freshSession(); if (!s) throw new Error('auth');
+  const r = await fetch(sbBase() + '/storage/v1/' + path, { ...opt, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token, ...(opt.headers || {}) } });
+  if (!r.ok) { let t = ''; try { t = await r.text(); } catch (_) { } const e = new Error(t || 'HTTP ' + r.status); e.status = r.status; throw e; }
+  return r;
+}
+const imgPath = ref => `${sess().uid}/${ref}`;
+/* ¿existe el espacio de archivos? (se revisa cada 10 min como máximo) */
+async function imgCheck(force) {
+  if (!sess() || !sess().uid || !(window.crypto && crypto.subtle)) return IMG.avail = false;
+  if (!force && IMG.avail !== null && Date.now() - IMG.checked < (IMG.avail ? 600000 : 60000)) return IMG.avail;
+  IMG.checked = Date.now();
+  try { await stFetch(`object/list/${IMG_BUCKET}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefix: sess().uid, limit: 1, offset: 0 }) }); IMG.avail = true; IMG.err = ''; }
+  catch (e) { IMG.avail = false; IMG.err = /bucket/i.test(e.message) ? 'nobucket' : 'net'; }
+  return IMG.avail;
+}
+/* antes de sincronizar: si recién se activó el espacio, vuelve a subir lo que tenía imágenes dentro de la tabla */
+async function imgPrep(force) {
+  if (!(await imgCheck(force))) return;
+  if (KV.get('img:mig')) return;
+  const m = smeta(), now = Date.now(); let n = 0;
+  KV.keys().forEach(k => { if (!SYNCABLE.test(k)) return; const v = KV.get(k), s = v && JSON.stringify(v); if (s && s.length > 8000 && s.includes('data:image/')) { m.dirty[k] = m.dirty[k] || now; n++; } });
+  setMeta(m); SY.applying = true; KV.put('img:mig', 1); SY.applying = false;
+}
+async function imgOut(v) {
+  if (!IMG.avail) return v;
+  let s = JSON.stringify(v); if (s.length < 8000 || !s.includes('data:image/')) return v;
+  const found = [...new Set(s.match(IMG_RE) || [])]; if (!found.length) return v;
+  const up = imgUp(), al = imgAl();
+  for (const du of found) {
+    try {
+      const d = await sha(du); let ref = al[d];
+      if (!ref || !up[ref]) {
+        const sh = await imgShrink(du); ref = ref || d + '.' + sh.ext;
+        await stFetch(`object/${IMG_BUCKET}/${imgPath(ref)}`, { method: 'POST', headers: { 'Content-Type': IMG_MIME[ref.split('.')[1]], 'x-upsert': 'true', 'cache-control': '31536000' }, body: sh.blob });
+        up[ref] = sh.blob.size; al[d] = ref; IMG.mem[ref] = du;
+      }
+      s = s.split(du).join('bmimg:' + ref);
+    } catch (e) { IMG.avail = false; IMG.err = /bucket/i.test(e.message) ? 'nobucket' : 'net'; break; }
+  }
+  imgKeep(up, al);
+  return JSON.parse(s);
+}
+async function imgGet(ref) {
+  if (IMG.mem[ref]) return IMG.mem[ref];
+  const r = await stFetch(`object/authenticated/${IMG_BUCKET}/${imgPath(ref)}`);
+  const b = new Blob([await r.blob()], { type: IMG_MIME[ref.split('.')[1]] || 'image/webp' }), du = await blobToData(b);
+  const al = imgAl(), up = imgUp(); al[await sha(du)] = ref; up[ref] = b.size; imgKeep(up, al); IMG.mem[ref] = du;
+  return du;
+}
+async function imgIn(v) {
+  let s = JSON.stringify(v); if (!s.includes('bmimg:')) return v;
+  const refs = [...new Set([...s.matchAll(REF_RE)].map(m => m[1] + '.' + m[2]))];
+  for (const ref of refs) { try { s = s.split('bmimg:' + ref).join(await imgGet(ref)); } catch (_) { } }
+  return JSON.parse(s);
+}
+/* si una imagen no llegó al sincronizar, se trae al abrir el tema */
+const _openTopicIm = openTopic;
+openTopic = function () {
+  const r = _openTopicIm.apply(this, arguments);
+  try { const ims = $$('img[src^="bmimg:"]', doc); if (ims.length && sess()) ims.forEach(async im => { try { im.src = await imgGet(im.getAttribute('src').slice(6)); } catch (_) { } }); } catch (_) { }
+  return r;
+};
+
+/* ---------- medidor ---------- */
+const MTR = { busy: false, db: null, img: null, at: 0 };
+async function meterCalc() {
+  if (MTR.busy) return; MTR.busy = true; syncUI();
+  try {
+    let db = 0; const ref = IMG.avail;
+    Object.values(N).forEach(n => { db += JSON.stringify(n).length + 120; });
+    KV.keys().forEach(k => { if (!SYNCABLE.test(k)) return; let s = JSON.stringify(KV.get(k)) || ''; if (ref && s.length > 8000) s = s.replace(IMG_RE, 'bmimg:' + 'x'.repeat(69)); db += s.length + 120; });
+    MTR.db = db;
+    if (await imgCheck(true)) {
+      let off = 0, tot = 0; while (true) { const r = await stFetch(`object/list/${IMG_BUCKET}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefix: sess().uid, limit: 1000, offset: off }) }); const L = await r.json(); L.forEach(o => { tot += (o.metadata && o.metadata.size) || 0; }); if (L.length < 1000) break; off += 1000; }
+      MTR.img = tot;
+    } else MTR.img = null;
+    MTR.at = Date.now();
+  } catch (_) { }
+  MTR.busy = false; syncUI();
+}
+const mb = b => b >= 1073741824 ? (b / 1073741824).toFixed(2).replace('.', ',') + ' GB' : (b / 1048576).toFixed(b < 10485760 ? 1 : 0).replace('.', ',') + ' MB';
+function meterBar(lbl, used, max, note) { const p = Math.min(100, used / max * 100); return `<div class="mtr-r"><div class="mtr-l"><b>${lbl}</b><span>${mb(used)} de ${mb(max)}</span></div><div class="mtr-b ${p > 85 ? 'hot' : p > 65 ? 'warm' : ''}"><i style="width:${Math.max(1, p)}%"></i></div>${note ? `<small>${note}</small>` : ''}</div>`; }
+function meterHTML() {
+  const need = IMG.avail === false && IMG.err === 'nobucket';
+  return `<div class="mtr"><div class="mtr-h"><b>${ic('archive', 'sm')}Espacio en la nube</b><span style="flex:1"></span><button class="btn sm ghost" id="mtrGo" ${MTR.busy ? 'disabled' : ''}>${MTR.busy ? 'Calculando…' : MTR.at ? 'Volver a calcular' : 'Calcular'}</button></div>
+    ${MTR.db != null ? meterBar('Texto, preguntas y flashcards', MTR.db, 500 * 1048576, 'Plan gratis de Supabase: 500 MB.') + (MTR.img != null ? meterBar('Imágenes', MTR.img, 1024 * 1048576, 'Se guardan achicadas en un espacio aparte de 1 GB.') : '') : '<p class="muted cloud-p">Toca “Calcular” para ver cuánto usas.</p>'}
+    ${need ? `<div class="mtr-need">${ic('alert', 'sm')}<div><b>Falta activar el espacio para imágenes (1 minuto, una sola vez)</b><ol><li>Copia el código con el botón de abajo.</li><li>Abre tu proyecto en supabase.com → <b>SQL Editor</b> → <b>New query</b>.</li><li>Pégalo y toca <b>Run</b>. Luego vuelve aquí y toca “Sincronizar ahora”.</li></ol><button class="btn sm pri" id="mtrSql">Copiar código</button><span class="muted" style="font-size:12px;margin-left:8px">Mientras tanto, las imágenes se siguen guardando dentro de la tabla.</span></div></div>` : IMG.avail ? `<p class="muted cloud-p">${ic('check', 'sm')} Espacio para imágenes activo: se suben achicadas y no ocupan la tabla.</p>` : ''}
+  </div>`;
+}
+const _cloudHTMLIm = cloudHTML;
+cloudHTML = function () { return _cloudHTMLIm() + (sess() ? meterHTML() : ''); };
+bkModal.addEventListener('click', async e => {
+  if (e.target.closest('#mtrGo')) return meterCalc();
+  if (e.target.closest('#mtrSql')) { const ok = await copyText(IMG_SQL); toast(ok ? 'Código copiado. Pégalo en Supabase → SQL Editor → Run.' : 'No pude copiar; inténtalo otra vez.'); }
+});
+const _syncNowIm = syncNow;
+syncNow = async function () { const r = await _syncNowIm.apply(this, arguments); try { if (bkModal.classList.contains('on')) syncUI(); } catch (_) { } return r; };
+const _renderBkIm = renderBk;
+renderBk = function () { _renderBkIm(); if (sess() && IMG.avail === null) imgCheck().then(() => syncUI()); };
+
+/* ---------- guardar y liberar espacio / recuperar ---------- */
+const garM = mkModal('garModal', 'imp gar', 'Guardar en un archivo y liberar espacio', 'archive');
+const GAR = { id: null, saved: false, ok: false };
+function garRender() {
+  const n = N[GAR.id], B = garM.querySelector('.modal-b'); if (!n) return;
+  const b = makeBackup(n.id), s = bkSummary(b), sz = Object.values(b.kv).reduce((a, v) => a + (JSON.stringify(v) || '').length, 0);
+  B.innerHTML = `<p style="margin:0 0 12px">Guarda <b>${esc(n.name)}</b> completo en un archivo (en OneDrive o tu computadora) y sácalo de la app y de la nube. Cuando lo necesites, lo recuperas entero con <b>Recuperar ciclo o módulo</b> en la Biblioteca.</p>
+    <div class="imp-stats">${[[s.temas, 'temas'], [s.teorias, 'teorías'], [s.preguntas, 'preguntas'], [s.cards, 'flashcards'], [mb(sz), 'aprox.']].map(([a, l]) => `<div><b>${a}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="gar-s ${GAR.saved ? 'done' : ''}"><span class="gar-n">1</span><div><b>Descargar el archivo</b><small>Incluye teoría con imágenes, preguntas, flashcards, perlas y tu avance.</small></div><button class="btn ${GAR.saved ? 'ghost' : 'pri'} sm" id="garDl">${ic('archive', 'sm')}${GAR.saved ? 'Descargar otra vez' : 'Descargar'}</button></div>
+    <label class="gar-s ${GAR.saved ? '' : 'off'}"><span class="gar-n">2</span><div><b>Confirmo que guardé el archivo</b><small>Por ejemplo en OneDrive → BlueMD → Archivos. Sin ese archivo no se puede recuperar.</small></div><input type="checkbox" id="garOk" ${GAR.ok ? 'checked' : ''} ${GAR.saved ? '' : 'disabled'}></label>
+    <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button><button class="btn danger" id="garGo" ${GAR.saved && GAR.ok ? '' : 'disabled'}>${ic('x', 'sm')}Liberar espacio</button></div>`;
+}
+function openGar(id) { Object.assign(GAR, { id, saved: false, ok: false }); closeAll(); garRender(); garM.classList.add('on'); }
+async function garDownload() {
+  const n = N[GAR.id]; flushDoc(); if (topic) saveTD();
+  const b = makeBackup(n.id); b.scope = { curso: n.id, name: n.name, archivo: true };
+  if (sess()) for (const k of Object.keys(b.kv)) { try { b.kv[k] = await imgIn(b.kv[k]); } catch (_) { } }
+  const blob = bkBlob(b), a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `BlueMD-archivo-${n.name.replace(/[^\wáéíóúñÁÉÍÓÚÑ -]+/g, '').trim().replace(/\s+/g, '-')}-${dayKey()}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  GAR.saved = true; GAR.b = b; garRender(); toast(`Archivo descargado (${fmtSize(blob.size)}). Guárdalo en OneDrive.`);
+}
+async function refsOf(vals) { const al = imgAl(), out = new Set(); for (const v of vals) { const s = JSON.stringify(v) || ''; for (const m of s.matchAll(REF_RE)) out.add(m[1] + '.' + m[2]); for (const du of new Set(s.match(IMG_RE) || [])) { const r = al[await sha(du)]; if (r) out.add(r); } } return out; }
+async function garFree() {
+  const n = N[GAR.id]; if (!n) return; const name = n.name, b = GAR.b || makeBackup(n.id);
+  const ids = new Set(subtree(n.id)), gone = Object.values(b.kv);
+  delNode(n.id);
+  KV.keys().forEach(k => { if (/^(bank|qh):/.test(k)) { const v = KV.get(k); if (v && ids.has(v.course)) KV.del(k); } });
+  closeAll(); toast(`“${name}” quedó guardado en tu archivo y se liberó su espacio.`);
+  try {
+    if (sess() && await imgCheck()) {
+      const rm = await refsOf(gone), keep = await refsOf(KV.keys().filter(k => SYNCABLE.test(k)).map(k => KV.get(k)));
+      const del = [...rm].filter(r => !keep.has(r));
+      for (let i = 0; i < del.length; i += 100) await stFetch(`object/${IMG_BUCKET}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: del.slice(i, i + 100).map(imgPath) }) });
+      const up = imgUp(); del.forEach(r => delete up[r]); imgKeep(up);
+    }
+  } catch (_) { }
+}
+garM.addEventListener('click', e => {
+  if (e.target.closest('#garDl')) return garDownload();
+  if (e.target.closest('#garGo')) { garM.classList.remove('on'); } if (e.target.closest('#garGo')) return confirmBox('Liberar espacio', `Se quita <b>${esc((N[GAR.id] || {}).name || '')}</b> de la app, de la nube y de tus otros equipos. Lo recuperas cuando quieras con tu archivo.`, 'Liberar espacio', garFree);
+});
+garM.addEventListener('change', e => { if (e.target.id === 'garOk') { GAR.ok = e.target.checked; garRender(); } });
+/* entrada: menú ⋯ de cada ciclo o módulo */
+const _openMenuIm = openMenu;
+openMenu = function (id) {
+  const r = _openMenuIm.apply(this, arguments);
+  try { const n = N[id]; if (n && n.type === 'ciclo' && !menu.querySelector('[data-act=gar]')) { const ar = menu.querySelector('[data-act=arc]'); ar && ar.insertAdjacentHTML('afterend', `<button data-act="gar">${ic('archive', 'sm')}Guardar en archivo y liberar espacio…</button>`); } } catch (_) { }
+  return r;
+};
+menu.addEventListener('click', e => { const b = e.target.closest('[data-act=gar]'); if (b) { const id = menu.dataset.id; setTimeout(() => openGar(id), 0); } }, true);
+/* Recuperar: botón en la Biblioteca */
+const _renderLibIm = renderLib;
+renderLib = function () {
+  const r = _renderLibIm.apply(this, arguments);
+  try { const here = lib.at ? N[lib.at] : null, b = $('#libBody .lsec-b'); if (b && !libQ.value.trim() && (!here || here.type === 'ciclo') && !b.querySelector('[data-recover]')) b.insertAdjacentHTML('beforeend', `<button class="btn sm ghost" data-recover title="Vuelve a cargar un ciclo o módulo que guardaste en un archivo">${ic('reset', 'sm')}Recuperar ciclo o módulo</button>`); } catch (_) { }
+  return r;
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-recover]')) { openBk(); bkFile.click(); } });
 
 }</script></body></html>
