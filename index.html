@@ -1986,6 +1986,8 @@ body.editing .phl-t{display:none}
 .doc .chart-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .doc svg.ico-in{width:1em;height:1em;flex:none!important;display:inline-block;vertical-align:-.15em}
 .doc [data-d-component=row]>svg{flex:none}
+.doc [data-d-component=box] [data-d-component=caption]{margin:0}
+.doc [data-d-component=box][data-d-has-height]>[data-d-component=title]{line-height:1.15}
 
 html.dark .top{background:rgba(22,27,38,.92)}
 html.dark .pills{background:#22252C}
@@ -2565,6 +2567,64 @@ html.dark .mtr-need{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.3
 .lnk.add.up{border-style:solid;border-color:#3B6FE0;color:#fff;background:#2F5BD3;font-weight:600}
 .lnk.add.up:hover{background:#244BB8}
 html.dark .lnk.add.up{background:#3B6FE0;color:#fff;border-color:#5B8AF0}
+.cmore{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--muted);opacity:.55;flex:none}
+.cmore:hover{opacity:1;background:rgba(127,127,127,.15)}
+.trow.tadd{color:var(--muted);font-weight:600;font-size:13.5px;border:1.5px dashed rgba(127,127,127,.3);margin-top:6px;justify-content:center;gap:6px}
+.trow.tadd:hover{color:var(--blue);border-color:var(--blue)}
+.simblk{margin:16px 0;border:1px solid #D6DEEA;border-radius:14px;overflow:hidden;background:#fff;user-select:none}
+.simblk .sim-h{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:#F3F6FB;border-bottom:1px solid #E3E8F0;font-size:13.5px;color:#1D2433}
+.simblk .sim-h b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simblk .sim-h .btn,html.dark .simblk .sim-h .btn{padding:4px 6px;min-height:0;height:28px;background:transparent;color:#475569;border:0;box-shadow:none}
+.simblk .sim-h .btn:hover{background:#E3E8F0;color:#1D2433}
+.simblk iframe{display:block;width:100%;border:0;background:#fff;height:420px}
+.simblk:empty{min-height:60px}
+@media print{.simblk .sim-h .btn{display:none}}
+.tst-undo{margin-left:10px;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.18);color:inherit;font-weight:700;border:1px solid rgba(255,255,255,.35);cursor:pointer}
+.tst-undo:hover{background:rgba(255,255,255,.3)}
+#toast{pointer-events:auto}
+.tr-list{display:flex;flex-direction:column;gap:8px}
+.tr-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(127,127,127,.22);border-radius:12px}
+.tr-row small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+#huUndo:disabled,#huRedo:disabled{opacity:.35}
+/* V7.9 intensidad de letra y líneas */
+html[data-tink=osc] .doc{color:#0F1520!important;--color-text-secondary:#3B4352;--muted:#454E5E;--ink2:#1F2633;--faint:#5B6474}
+html[data-tink=neg] .doc{color:#000!important;--color-text-secondary:#1F2633;--muted:#252C38;--ink2:#0B0F17;--faint:#3B4352}
+html[data-tink] .doc [data-d-component=caption],html[data-tink] .doc .muted{color:var(--muted)}
+html[data-tink] .doc table th{color:inherit}
+html[data-twt=b] .doc{font-weight:500;-webkit-font-smoothing:auto}
+html[data-twt=b] .doc [data-d-component=caption],html[data-twt=b] .doc td,html[data-twt=b] .doc th{font-weight:500}
+html[data-tline=m] .doc{--color-border:#A9B2C0;--line:#A9B2C0;--line2:#B9C1CD;--color-border-subtle:#C3CAD5}
+html[data-tline=m] .doc table{border-color:#8E98A8}html[data-tline=m] .doc table th,html[data-tline=m] .doc table td{border-color:#AAB3C1}
+html[data-tline=m] .doc .callout,html[data-tline=m] .doc [data-d-component=card]{border-color:#A9B2C0!important}
+html[data-tline=f] .doc{--color-border:#5E6878;--line:#5E6878;--line2:#7A8394;--color-border-subtle:#8C95A4}
+html[data-tline=f] .doc table{border:1.5px solid #4B5565}html[data-tline=f] .doc table th,html[data-tline=f] .doc table td{border-color:#6B7484}
+html[data-tline=f] .doc .callout,html[data-tline=f] .doc [data-d-component=card]{border-color:#5E6878!important}
+/* bordes elegidos a mano */
+.doc .bx{border:var(--bxw,1px) solid var(--bxc,#9AA4B5)!important}
+.doc table.bx th,.doc table.bx td{border-color:var(--bxc,#9AA4B5)!important}
+.doc .ti-sel{outline:2px dashed var(--blue);outline-offset:3px}
+.ti-wrap{display:inline-flex;gap:2px}
+.ti-a{font-size:15px;line-height:1}.ti-bar{display:block;height:3px;width:14px;border-radius:2px;background:linear-gradient(90deg,#1E3A8A 50%,#C62828 50%);margin-top:1px}
+#tiColBtn{flex-direction:column;justify-content:center;gap:0}
+.ti-pop{position:fixed;z-index:120;display:none;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:12px;min-width:250px;font-size:13.5px}
+.ti-pop.on{display:block}.ti-pop>b{display:block;margin-bottom:8px}
+.ti-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ti-cols button{display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:10px;border:1px solid var(--line)}
+.ti-cols button span{font-weight:800;font-size:18px;color:var(--c)}.ti-cols button small{font-size:11.5px;color:var(--muted)}
+.ti-cols button:hover,.ti-row button:hover{background:rgba(127,127,127,.12)}
+.ti-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}.ti-row>span{width:52px;color:var(--muted)}
+.ti-row button{padding:4px 8px;border-radius:8px;border:1px solid var(--line);font-size:12.5px}
+.ti-row .ti-dot{width:24px;height:24px;padding:0;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.ti-x{margin-top:8px;font-size:12.5px;color:var(--muted);text-decoration:underline}
+html.dark .ti-pop{background:#1B2230;border-color:#2C3546;color:#E6EAF2}
+html.dark .ti-cols button span{filter:brightness(1.6)}
+.uacts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.unit-b>.uacts{margin:4px 10px 10px}
+.ua{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:650;background:var(--blue-soft,#EEF4FF);color:var(--blue,#1D4ED8);cursor:pointer;border:1px solid transparent}
+.ua small{font-weight:600;opacity:.75}
+.ua:hover{border-color:currentColor}
+.ua.sim{background:#FFF1E6;color:#C2410C}
+html.dark .ua{background:rgba(96,165,250,.14);color:#93C5FD}html.dark .ua.sim{background:rgba(251,146,60,.14);color:#FDBA74}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -3421,7 +3481,7 @@ menu.addEventListener('click', e => {
   if (a === 'rst') openReset(n.id);
   if (a.startsWith('st')) { n.status = +a[2]; n.autoDone = 0; if (n.status === 2) n.doneAt = n.doneAt || Date.now(); saveNodes(); renderLib(); refreshAll(); toast('Estado actualizado.'); }
   if (a === 'arc') { n.archived = !n.archived; saveNodes(); renderLib(); refreshAll(); toast(n.archived ? 'Archivado. Sigue en la Biblioteca para repasar; no se pierde nada.' : 'Desarchivado.'); }
-  if (a === 'del') { const nt = temasUnder(n.id).length; confirmBox('Eliminar ' + TNAME[n.type], `Vas a eliminar <b>${esc(n.name)}</b>${n.type !== 'tema' ? ` y todo lo que tiene dentro (${nt} temas)` : ''}, con su teoría, flashcards, perlas y preguntas.<br><br>Esto no se puede deshacer. Si solo quieres sacarlo de la vista, mejor usa <b>Archivar</b>.`, 'Eliminar para siempre', () => delNode(n.id)); }
+  if (a === 'del') { const nt = temasUnder(n.id).length; confirmBox('Eliminar ' + TNAME[n.type], `Vas a eliminar <b>${esc(n.name)}</b>${n.type !== 'tema' ? ` y todo lo que tiene dentro (${nt} temas)` : ''}, con su teoría, flashcards, perlas y preguntas.<br><br>Quedará 30 días en la <b>Papelera</b> por si te arrepientes. Si solo quieres sacarlo de la vista, mejor usa <b>Archivar</b>.`, 'Eliminar', () => delNode(n.id)); }
 });
 function delNode(id) {
   const ids = subtree(id);
@@ -3483,11 +3543,11 @@ function renderCourse() {
       <div class="card-h"><h3>${ic('folder')}Unidades y temas</h3><button class="btn sm ghost" data-hjnode="${c.id}" title="Hoja de repaso de todo el curso">${ic('book', 'sm')}Hoja</button><span class="muted hide-sm" style="font-size:12.5px">Barras: teoría · flashcards · cuestionario</span><button class="btn sm ghost" data-plan="${c.id}:">${ic('cal', 'sm')}Planificar</button></div>
       ${groups.length ? groups.map(g => { const ts = g.temas, p = ts.length ? Math.round(ts.reduce((s, t) => s + (t.status || 0), 0) / (ts.length * 2) * 100) : 0; const [tag, title] = g.node ? (g.node.type === 'unidad' ? splitTag(g.node.name) : ['Carpeta', g.node.name]) : ['', 'Temas sueltos']; return `
       <div class="unit ${g === openG ? 'open' : ''}">
-        <button class="unit-h" data-toggle-unit><div style="min-width:0"><div class="eyebrow">${esc(tag || 'Unidad')}</div><div class="un">${esc(title)}</div></div><div class="bar" style="margin-left:auto"><i style="width:${p}%;background:${p === 100 ? 'var(--green)' : c.color}"></i></div><b style="font-size:12.5px;min-width:34px">${p}%</b><svg class="ic chev"><use href="#i-right"/></svg></button>
-        <div class="unit-b">${ts.length ? ts.map(t => { const m = mini(t), sub = pathOf(t.id).slice(pathOf(g.node ? g.node.id : c.id).length, -1).map(x => x.name).join(' › '); return `<button class="trow" data-go="tema" data-topic="${t.id}">
+        <button class="unit-h" data-toggle-unit><div style="min-width:0"><div class="eyebrow">${esc(tag || 'Unidad')}</div><div class="un">${esc(title)}</div></div><div class="bar" style="margin-left:auto"><i style="width:${p}%;background:${p === 100 ? 'var(--green)' : c.color}"></i></div><b style="font-size:12.5px;min-width:34px">${p}%</b>${g.node ? `<span class="more cmore" data-menu="${g.node.id}" role="button" aria-label="Opciones">${ic('dots', 'sm')}</span>` : ''}<svg class="ic chev"><use href="#i-right"/></svg></button>
+        <div class="unit-b">${g.node && typeof uactsHtml === 'function' ? uactsHtml(g.node.id) : ''}${ts.length ? ts.map(t => { const m = mini(t), sub = pathOf(t.id).slice(pathOf(g.node ? g.node.id : c.id).length, -1).map(x => x.name).join(' › '); return `<button class="trow" data-go="tema" data-topic="${t.id}">
           <span class="st ${t.status === 2 ? 'ok' : t.status === 1 ? 'mid' : 'no'}">${t.status === 2 ? ic('check', 'sm') : t.status === 1 ? ic('bolt', 'sm') : ic('book', 'sm')}</span>
           <span class="tn">${sub ? `<span class="muted" style="font-weight:500">${esc(sub)} › </span>` : ''}${esc(t.name)}</span>
-          ${planChip(t)}<span class="minis">${m.map(f => `<i class="${f || t.status === 2 ? 'f' : ''}"></i>`).join('')}</span>${ic('right', 'sm')}</button>`; }).join('') : '<div class="muted" style="padding:10px 14px;font-size:13px">Sin temas todavía.</div>'}</div>
+          ${planChip(t)}<span class="minis">${m.map(f => `<i class="${f || t.status === 2 ? 'f' : ''}"></i>`).join('')}</span><span class="more cmore" data-menu="${t.id}" role="button" aria-label="Opciones">${ic('dots', 'sm')}</span>${ic('right', 'sm')}</button>`; }).join('') : '<div class="muted" style="padding:10px 14px;font-size:13px">Sin temas todavía.</div>'}<button class="trow tadd" data-addtema="${g.node ? g.node.id : c.id}">${ic('plus', 'sm')}Agregar tema</button></div>
       </div>`; }).join('') : `<div class="muted" style="padding:6px 2px 10px;font-size:13.5px">Este curso está vacío. Ábrelo en la Biblioteca para crear unidades y temas.</div>`}
     </section>
     <div class="side-col">
@@ -3660,7 +3720,6 @@ function openTopic(id) {
   doc.innerHTML = KV.get('doc:' + id) ?? (tpl ? tpl.innerHTML : EMPTY_DOC);
   topic.toc = buildToc(); mo.takeRecords(); docLoading = false; docDirty = false; docVer++;
   tdSnap[id] = JSON.stringify(topicData());
-  if (!n.status) { n.status = 1; saveNodes(); }
   const l = KV.get('last'); if (!l || l.t !== id) KV.put('last', { t: id, s: topic.toc[0] && topic.toc[0][0], at: Date.now() });
   $('#tCrumb').textContent = pathOf(id).slice(0, -1).map(x => x.name).join(' › ');
   $('#tTitle').textContent = n.name;
@@ -6415,6 +6474,7 @@ Cómo quiero la clase:
   [FIGURA: libro y número de figura | qué muestra]
   Ejemplo: [FIGURA: Guyton fig. 9-5 | Presiones y volúmenes durante el ciclo cardiaco]
   Usa solo figuras que existan en el PDF; no inventes números.
+- Simuladores interactivos (deslizadores, botones, gráficos que se mueven): cuando hagas uno, ADEMÁS dámelo justo debajo como UN solo bloque de código \`\`\`html completo (HTML, CSS y JavaScript en un mismo archivo, sin librerías de internet), para que mi app lo pueda usar.
 - NO pongas preguntas, cuestionarios ni ejercicios al final. Solo la clase.
 - Si es larga, divídela en partes. No me preguntes si continúo ni escribas "escribe sigue": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
 - Escribe en español.`;
@@ -6524,6 +6584,24 @@ function cleanTheory(roots) {
       if (leg.length) { const lg = d0('div', 'chart-leg'); leg.forEach(([c, t]) => { const it = document.createElement('span'), i = document.createElement('i'); i.style.background = c; it.append(i, t); lg.append(it); }); box.append(lg); }
       ch.replaceWith(box);
     });
+    // diagramas con estilos propios (Mermaid y parecidos: cajas con texto HTML adentro) → imagen fija, igual que se ven
+    root.querySelectorAll('svg').forEach(sv => {
+      if (!root.contains(sv) || sv.closest('.chart') || sv.parentElement && sv.parentElement.closest('svg')) return;
+      if (!sv.querySelector('foreignObject, style')) return;
+      const c = sv.cloneNode(true);
+      c.querySelectorAll('script, iframe, object, embed, audio, video, a').forEach(x => x.replaceWith(...x.childNodes));
+      c.querySelectorAll('*').forEach(x => [...x.attributes].forEach(at => { const nn = at.name.toLowerCase(); if (nn.startsWith('on') || ((nn === 'href' || nn === 'xlink:href' || nn === 'src') && !/^(#|data:image\/)/.test(at.value))) x.removeAttribute(at.name); }));
+      let vb = c.getAttribute('viewBox'); const bw = parseFloat(c.getAttribute('width')), bh = parseFloat(c.getAttribute('height'));
+      if (!vb && bw && bh) { vb = `0 0 ${bw} ${bh}`; c.setAttribute('viewBox', vb); }
+      const vw = vb ? +vb.split(/[\s,]+/)[2] : bw || 600;
+      c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', vw); if (vb) c.setAttribute('height', +vb.split(/[\s,]+/)[3]); c.removeAttribute('style');
+      c.querySelectorAll('foreignObject *').forEach(x => { if (!x.namespaceURI || x.namespaceURI === 'http://www.w3.org/1999/xhtml') x.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml'); });
+      const xml = new XMLSerializer().serializeToString(c);
+      const im = document.createElement('img'); im.setAttribute('data-d-component', 'svg'); im.alt = 'Esquema'; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+      im.setAttribute('style', `width:100%;max-width:${Math.round(Math.min(vw || 600, 900))}px;display:block;margin:10px auto;background:#fff;border-radius:10px`);
+      const w = d0('div', 'zoomable'); w.dataset.title = 'Esquema'; w.append(im);
+      const pre = sv.closest('pre'); (pre && !pre.querySelector('svg ~ svg') ? pre : sv).replaceWith(w);
+    });
     root.querySelectorAll(DANGER).forEach(e => e.remove());
     // real images → BlueMD figures (resizable, with description)
     root.querySelectorAll('[data-d-component=image] img, img:not([data-d-component=svg])').forEach(img => {
@@ -6540,6 +6618,7 @@ function cleanTheory(roots) {
     });
     // SVG diagrams saved as <img data-d-component=svg>: light text for dark theme → dark text
     root.querySelectorAll('img[data-d-component=svg]').forEach(im => {
+      if (im.parentElement && im.parentElement.classList.contains('zoomable')) return;
       const s = im.getAttribute('src') || '';
       if (s.startsWith('data:image/svg+xml')) {
         const k = s.indexOf(','), head = s.slice(0, k + 1); let body = s.slice(k + 1);
@@ -6871,7 +6950,7 @@ function saveImport() {
   let id = imp.dest;
   if (!id) {
     const name = (imp.newName || '').trim(); if (!imp.newIn) return toast('Elige una carpeta.'); if (!name) return toast('Escribe el nombre del tema.');
-    id = addNode('tema', imp.newIn, name, { status: 1 }); saveNodes();
+    id = addNode('tema', imp.newIn, name, { status: 0 }); saveNodes();
   }
   if (imp.tab === 'theory') {
     const prev = KV.get('doc:' + id) ?? (N[id].tpl && $('#t-' + N[id].tpl) ? $('#t-' + N[id].tpl).innerHTML : '');
@@ -8949,6 +9028,7 @@ CÓMO QUIERO QUE ESCRIBAS:
   [FIGURA: libro y número de figura | qué muestra]
   Ejemplo: [FIGURA: Guyton fig. 9-5 | Presiones y volúmenes durante el ciclo cardiaco]
   Usa solo figuras que existan en el PDF; no inventes números.
+- Simuladores interactivos (deslizadores, botones, gráficos que se mueven): cuando hagas uno, ADEMÁS dámelo justo debajo como UN solo bloque de código \`\`\`html completo (HTML, CSS y JavaScript en un mismo archivo, sin librerías de internet), para que mi app lo pueda usar.
 - NO pongas preguntas para responder ni cuestionarios al final.
 - Si es larga, divídela en partes. No me preguntes si continúo ni escribas "escribe sigue": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
 - Escribe en español.`;
@@ -8975,6 +9055,7 @@ CÓMO QUIERO LA CLASE:
   Ejemplo: [FIGURA: Netter lámina 216 | Válvulas cardiacas vistas desde arriba]
   Usa solo figuras que existan en el PDF; no inventes números.
 - Al final: "Repaso rápido" con lo esencial en puntos y "Lo que más preguntan" (perlas de examen).
+- Simuladores interactivos (deslizadores, botones, gráficos que se mueven): cuando hagas uno, ADEMÁS dámelo justo debajo como UN solo bloque de código \`\`\`html completo (HTML, CSS y JavaScript en un mismo archivo, sin librerías de internet), para que mi app lo pueda usar.
 - NO pongas preguntas para responder ni cuestionarios al final.
 - Si es larga, divídela en partes. No me preguntes si continúo ni escribas "escribe sigue": cuando yo escriba "sigue", continúa con la numeración donde te quedaste.
 - Escribe en español.`;
@@ -8992,6 +9073,348 @@ document.addEventListener('click', async e => {
   toast(ok ? 'Prompt copiado. Pégalo en ChatGPT junto con el PDF de tu libro.' : 'No pude copiar; inténtalo otra vez.');
   if (ok) { b.innerHTML = ic('check', 'sm') + '¡Copiado!'; setTimeout(() => { b.innerHTML = ic('msg', 'sm') + lbl; }, 1800); }
 });
+
+/* ---------- V7.6 Estado real del tema + menú y "Agregar tema" en el panel del curso ---------- */
+/* Un tema pasa a "En progreso" solo cuando estudias: respondes preguntas o repasas flashcards (no por entrar a subir teoría). */
+function temaAct(id) {
+  const d = tdOf(id) || {}, B = d.bank || {};
+  return Object.keys(B.ans || {}).length > 0 || (d.reviews || 0) > 0 || (d.cards || []).some(c => c.reps || c.last || c.s);
+}
+const _syncProgSt = syncProg;
+syncProg = function () {
+  const r = _syncProgSt.apply(this, arguments);
+  try { const n = topic && N[topic.id]; if (n && !n.status && temaAct(topic.id)) { n.status = 1; saveNodes(); } } catch (_) { }
+  return r;
+};
+/* una sola vez: los temas que quedaron amarillos solo por abrirlos vuelven a "Por estudiar" */
+setTimeout(function () {
+  try {
+    if (KV.get('st:fix76')) return; let ch = 0;
+    Object.values(N).forEach(n => { if (n.type === 'tema' && n.status === 1 && !n.autoDone && !temaAct(n.id)) { n.status = 0; ch++; } });
+    if (ch) saveNodes(); KV.put('st:fix76', 1);
+  } catch (_) { }
+}, 15000);
+/* panel del curso: ⋯ (renombrar, mover, estado…) y Agregar tema */
+$('#courseView').addEventListener('click', e => {
+  const m = e.target.closest('[data-menu]'); if (m) { e.stopPropagation(); e.preventDefault(); openMenu(m.dataset.menu, m); return; }
+  const a = e.target.closest('[data-addtema]'); if (!a) return; e.stopPropagation();
+  const p = N[a.dataset.addtema]; if (!p) return;
+  form('Nuevo tema en ' + p.name, [['Nombre', '', 'text', { ph: 'Ej.: Clase 3 · Absorción de fármacos' }]], 'Crear', ([v]) => {
+    v = (v || '').trim(); if (!v) return toast('Escribe un nombre.');
+    addNode('tema', p.id, v); saveNodes(); refreshAll(); toast('Tema creado.');
+  });
+}, true);
+
+/* ---------- V7.7 Simuladores interactivos: código HTML de ChatGPT que corre dentro del tema, aislado de la app ---------- */
+const simEnc = s => btoa(unescape(encodeURIComponent(s)));
+const simDec = s => { try { return decodeURIComponent(escape(atob(s || ''))); } catch (_) { return ''; } };
+const looksSim = c => /<script[\s>]/i.test(c) && /<(input|button|canvas|svg|div|select)\b/i.test(c);
+function simTitle(c) { const m = c.match(/<title>([^<]{1,90})<\/title>/i) || c.match(/<h[1-3][^>]*>([^<]{1,90})</i); return m ? m[1].trim() : 'Simulador'; }
+function mkSim(code, title) {
+  const b = document.createElement('div'); b.className = 'simblk'; b.setAttribute('contenteditable', 'false');
+  b.dataset.dSim = simEnc(code); b.dataset.title = title || simTitle(code); b.textContent = 'Simulador interactivo';
+  return b;
+}
+/* el aviso de altura que se agrega al simulador: así el marco crece con su contenido */
+const SIM_TAIL = '<script>(function(){function s(){try{var b=document.body,m=b?parseFloat(getComputedStyle(b).marginBottom)||0:0;parent.postMessage({bmSimH:Math.ceil(b?b.getBoundingClientRect().bottom+m+window.scrollY:document.documentElement.scrollHeight)},"*")}catch(e){}}addEventListener("load",s);addEventListener("resize",s);new MutationObserver(s).observe(document.documentElement,{subtree:true,childList:true,attributes:true});setTimeout(s,300);})();<\/script>';
+function simMount(root) {
+  (root || doc).querySelectorAll('.simblk').forEach(b => {
+    if (b.querySelector('iframe')) return;
+    b.setAttribute('contenteditable', 'false'); b.innerHTML = '';
+    const h = document.createElement('div'); h.className = 'sim-h';
+    h.innerHTML = `${ic('bolt', 'sm')}<b>${esc(b.dataset.title || 'Simulador')}</b><span style="flex:1"></span><button type="button" class="btn sm ghost" data-simfull title="Ver en grande">${ic('expand', 'sm')}</button><button type="button" class="btn sm ghost" data-simedit title="Ver o cambiar el código">${ic('edit', 'sm')}</button><button type="button" class="btn sm ghost" data-simdel title="Quitar simulador">${ic('x', 'sm')}</button>`;
+    const f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('loading', 'lazy'); f.title = b.dataset.title || 'Simulador';
+    f.style.height = (+b.dataset.h || 420) + 'px';
+    const code = simDec(b.dataset.dSim); f.srcdoc = (/<\/body>/i.test(code) ? code.replace(/<\/body>/i, SIM_TAIL + '</body>') : code + SIM_TAIL);
+    b.append(h, f);
+  });
+}
+addEventListener('message', e => {
+  const v = e.data && e.data.bmSimH; if (!v) return;
+  document.querySelectorAll('.simblk iframe').forEach(f => { if (f.contentWindow === e.source) { const hh = Math.max(160, Math.min(1600, v + 4)); if (Math.abs(hh - (parseFloat(f.style.height) || 0)) <= 8) return; f.style.height = hh + 'px'; f.parentElement.dataset.h = hh; } });
+});
+/* al guardar, el marco no se guarda (solo el código) */
+const _cleanDocSim = cleanDoc; cleanDoc = function () { const h = _cleanDocSim(); if (!h.includes('simblk')) return h; const t = document.createElement('div'); t.innerHTML = h; t.querySelectorAll('.simblk').forEach(b => { b.innerHTML = ''; }); return t.innerHTML; };
+const _openTopicSim = openTopic; openTopic = function () { const r = _openTopicSim.apply(this, arguments); try { simMount(doc); } catch (_) { } return r; };
+const _goSim = go; go = function (view) { const r = _goSim.apply(this, arguments); try { if (view === 'tema' && topic) simMount(doc); } catch (_) { } return r; };
+/* al importar teoría: bloques de código HTML con script → simulador */
+const _cleanTheorySim = cleanTheory; cleanTheory = function (roots) {
+  try {
+    roots = roots.map(r => {
+      const c = r.cloneNode(true); let n = 0;
+      c.querySelectorAll('[data-client-defined-widget=code_block], pre').forEach(blk => {
+        if (!blk.isConnected && !c.contains(blk)) return; if (blk.querySelector('svg[id*=mermaid]') || blk.closest('[data-chatgpt-mermaid-preview]')) return;
+        const lines = blk.querySelectorAll('.cm-line'); let code = lines.length ? [...lines].map(l => l.textContent).join('\n') : ((blk.querySelector('code') || blk).textContent || '');
+        code = code.replace(/\u200b/g, '').trim(); if (!looksSim(code)) return;
+        const top = blk.closest('[data-client-defined-widget=code_block]') || blk; top.replaceWith(mkSim(code)); n++;
+      });
+      return c;
+    });
+  } catch (_) { }
+  const out = _cleanTheorySim(roots);
+  try { const k = (out.html.match(/class="simblk"/g) || []).length; out.stats.sims = k; } catch (_) { }
+  return out;
+};
+/* insertar a mano: "/" → Simulador */
+KEEP_CLASS.push('simblk');
+const simM = mkModal('simModal', 'imp', 'Simulador interactivo', 'bolt');
+let simEditing = null;
+function openSimBlk(blk) {
+  simEditing = blk || null; closeAll();
+  simM.querySelector('.modal-b').innerHTML = `<p class="muted" style="margin:0 0 8px;font-size:13.5px">Pega aquí el código HTML que te dio ChatGPT (el bloque que empieza con &lt;!DOCTYPE html&gt; o &lt;html&gt;). Corre aislado: no puede tocar tus datos.</p>
+    <textarea class="inp imp-paste" id="simCode" style="min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px" placeholder="<!DOCTYPE html> …"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px"><span style="flex:1"></span><button class="btn pri" id="simOk">${ic('check', 'sm')}${blk ? 'Guardar cambios' : 'Insertar simulador'}</button></div>`;
+  if (blk) simM.querySelector('#simCode').value = simDec(blk.dataset.dSim);
+  simM.classList.add('on'); setTimeout(() => simM.querySelector('#simCode').focus(), 50);
+}
+simM.addEventListener('click', e => {
+  if (!e.target.closest('#simOk')) return; const code = simM.querySelector('#simCode').value.trim();
+  if (!code) return toast('Pega primero el código.');
+  if (!/<[a-z]/i.test(code)) return toast('Eso no parece código HTML.');
+  if (simEditing) { simEditing.dataset.dSim = simEnc(code); simEditing.dataset.title = simTitle(code); simEditing.innerHTML = ''; simMount(doc); }
+  else { const b = mkSim(code); const s = getSelection(), at = s.rangeCount && doc.contains(s.anchorNode) ? s.anchorNode : doc.lastChild; newBlockAfter(at, b); const p = document.createElement('p'); p.innerHTML = '<br>'; b.after(p); simMount(doc); }
+  closeAll(); edDirty(); toast('Simulador listo.');
+});
+doc.addEventListener('click', e => {
+  const b = e.target.closest('.simblk'); if (!b) return;
+  if (e.target.closest('[data-simfull]')) { const f = b.querySelector('iframe'); if (f && f.requestFullscreen) f.requestFullscreen(); return; }
+  if (e.target.closest('[data-simedit]')) { openSimBlk(b); return; }
+  if (e.target.closest('[data-simdel]')) { confirmBox('Quitar simulador', 'Se quita este simulador del tema.', 'Quitar', () => { b.remove(); edDirty(); }); }
+});
+SLASH.splice(SLASH.findIndex(x => x[0] === 'tbl'), 0, ['sim', 'Simulador', 'Pega el código HTML de ChatGPT', 'simulador interactivo html codigo grafico movible']);
+SI.sim = 'bolt';
+const _slashPickSim = slashPick; slashPick = function (i) {
+  const it = SL2.list[i]; if (!it || it[0] !== 'sim') return _slashPickSim(i);
+  try { const s = getSelection(), r = document.createRange(); r.setStart(SL2.node, Math.max(0, SL2.off - 1)); const end = s.getRangeAt(0); r.setEnd(end.endContainer, end.endOffset); r.deleteContents(); } catch (_) { }
+  slashClose(); openSimBlk();
+};
+window.simDbg = { clean: r => cleanTheory(r), cleanDoc: () => cleanDoc() };
+
+/* ---------- V7.8 Deshacer: papelera para lo que borras, deshacer cambios de nombre/lugar/estado, y deshacer/rehacer dentro del tema ---------- */
+(function () { const sp = document.querySelector('svg symbol') && document.querySelector('svg symbol').parentNode; if (sp && !document.getElementById('i-undo')) sp.insertAdjacentHTML('beforeend', '<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>'); })();
+let UNDO_FN = null, TRASH_SKIP = false;
+document.addEventListener('click', e => { if (!e.target.closest('[data-tundo]')) return; const f = UNDO_FN; UNDO_FN = null; $('#toast').classList.remove('on'); if (f) f(); });
+
+/* ---- Papelera ---- */
+const TRASH_MAX = 25, TRASH_DAYS = 30;
+const trashAll = () => (KV.get('trash') || []).filter(x => Date.now() - x.at < TRASH_DAYS * DAY);
+function trashPut(it) { const L = trashAll(); L.unshift(it); KV.put('trash', L.slice(0, TRASH_MAX)); }
+const _delNodeTr = delNode;
+delNode = function (id) {
+  if (TRASH_SKIP || !N[id]) return _delNodeTr.apply(this, arguments);
+  const ids = subtree(id), it = { tid: uid(), at: Date.now(), root: id, name: N[id].name, type: N[id].type, path: pathOf(id).slice(0, -1).map(x => x.name).join(' › '), nodes: ids.map(i => JSON.parse(JSON.stringify(N[i]))), kv: {} };
+  ids.forEach(i => { ['td:', 'doc:'].forEach(p => { const v = KV.get(p + i); if (v != null) it.kv[p + i] = v; }); KV.keys().forEach(k => { if (k.startsWith('pic:' + i + ':')) it.kv[k] = KV.get(k); }); });
+  try { trashPut(it); } catch (_) { }
+  const r = _delNodeTr.apply(this, arguments);
+  undoToast(`${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(TNAME[it.type] || 'elemento'))} eliminado. Queda 30 días en la Papelera.`, () => trashRestore(it.tid), 10);
+  return r;
+};
+function trashRestore(tid) {
+  const L = trashAll(), it = L.find(x => x.tid === tid); if (!it) return toast('Ya no está en la Papelera.');
+  const rootN = it.nodes.find(n => n.id === it.root); let moved = false;
+  if (rootN && rootN.parent && !N[rootN.parent]) { const alt = null; rootN.parent = alt; moved = true; }
+  if (rootN && !rootN.parent && rootN.type !== 'ciclo') { toast('Su lugar original ya no existe. Créalo de nuevo o restaura primero la carpeta que lo contenía.'); return; }
+  it.nodes.forEach(n => { N[n.id] = n; });
+  Object.entries(it.kv).forEach(([k, v]) => KV.put(k, v));
+  KV.put('trash', L.filter(x => x.tid !== tid)); saveNodes(); renderLib(); refreshAll();
+  toast(`Restaurado: ${esc(it.name)}${moved ? '' : ''}.`); if ($('#trashModal').classList.contains('on')) renderTrash();
+}
+const trM = mkModal('trashModal', 'imp', 'Papelera', 'trash');
+function renderTrash() {
+  const L = trashAll(), B = trM.querySelector('.modal-b');
+  B.innerHTML = `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Lo que eliminas queda aquí ${TRASH_DAYS} días (en este equipo). Tócalo para devolverlo a su lugar con su teoría, preguntas y flashcards.</p>` + (L.length ? `<div class="tr-list">${L.map(x => `<div class="tr-row"><div style="min-width:0;flex:1"><b>${esc(x.name)}</b><small>${esc(TNAME[x.type] || '')}${x.path ? ' · ' + esc(x.path) : ''} · borrado ${new Date(x.at).toLocaleString('es-PE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn sm pri" data-trres="${x.tid}">${ic('undo', 'sm')}Restaurar</button><button class="btn sm ghost" data-trdel="${x.tid}" title="Borrar para siempre">${ic('x', 'sm')}</button></div>`).join('')}</div>` : '<p class="muted" style="text-align:center;padding:22px 0">La Papelera está vacía.</p>');
+}
+function openTrash() { closeAll(); renderTrash(); trM.classList.add('on'); }
+trM.addEventListener('click', e => {
+  const r = e.target.closest('[data-trres]'); if (r) { trashRestore(r.dataset.trres); return; }
+  const d = e.target.closest('[data-trdel]'); if (d) { KV.put('trash', trashAll().filter(x => x.tid !== d.dataset.trdel)); renderTrash(); }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-trash]')) openTrash(); });
+const _renderLibTr = renderLib;
+renderLib = function () {
+  const r = _renderLibTr.apply(this, arguments);
+  try { const here = lib.at ? N[lib.at] : null, b = $('#libBody .lsec-b'); if (b && !libQ.value.trim() && !here && !b.querySelector('[data-trash]')) { const k = trashAll().length; b.insertAdjacentHTML('beforeend', `<button class="btn sm ghost" data-trash title="Recupera lo que borraste">${ic('trash', 'sm')}Papelera${k ? ' · ' + k : ''}</button>`); } } catch (_) { }
+  return r;
+};
+
+/* ---- deshacer cambios de nombre, lugar, estado o archivo ---- */
+let NODE_SNAP = null;
+menu.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const n = N[menu.dataset.id];
+  if (n && /^(ren|mov|arc|st\d)$/.test(b.dataset.act)) NODE_SNAP = { id: n.id, at: Date.now(), v: { name: n.name, parent: n.parent, order: n.order, status: n.status, archived: n.archived, autoDone: n.autoDone, doneAt: n.doneAt } };
+}, true);
+let TOAST_IN = false;
+const _toastUn = toast;
+toast = function (msg) {
+  if (TOAST_IN) return _toastUn.apply(this, arguments);
+  try {
+    const s = NODE_SNAP, n = s && N[s.id];
+    if (n && Date.now() - s.at < 120000 && Object.keys(s.v).some(k => n[k] !== s.v[k])) {
+      NODE_SNAP = null; TOAST_IN = true;
+      try { undoToast(msg, () => { const m = N[s.id]; if (!m) return; Object.assign(m, s.v); if (m.doneAt == null) delete m.doneAt; saveNodes(); renderLib(); refreshAll(); if (topic && topic.id === m.id) $('#tTitle').textContent = m.name; toast('Listo, lo dejé como estaba.'); }); } finally { TOAST_IN = false; }
+      return;
+    }
+  } catch (_) { }
+  return _toastUn.apply(this, arguments);
+};
+function undoToast(msg, fn, secs) {
+  const was = TOAST_IN; TOAST_IN = true; try { _toastUn(`${msg} <button class="tst-undo" data-tundo>Deshacer</button>`); } finally { TOAST_IN = was; } clearTimeout(tT);
+  const t = $('#toast'); UNDO_FN = fn; tT = setTimeout(() => { t.classList.remove('on'); UNDO_FN = null; }, (secs || 8) * 1000);
+}
+
+/* ---- deshacer / rehacer dentro del tema ---- */
+const HU = { id: null, st: [], i: -1, t: null, busy: false };
+const huSnap = () => { try { return cleanDoc(); } catch (_) { return doc.innerHTML; } };
+function huReset() { HU.id = topic ? topic.id : null; HU.st = topic ? [huSnap()] : []; HU.i = HU.st.length - 1; huBtns(); }
+function huPush() {
+  if (HU.busy || !topic) return; if (HU.id !== topic.id) return huReset();
+  const s = huSnap(); if (s === HU.st[HU.i]) return;
+  HU.st = HU.st.slice(0, HU.i + 1); HU.st.push(s);
+  let tot = HU.st.reduce((a, x) => a + x.length, 0); while (HU.st.length > 2 && (HU.st.length > 100 || tot > 60e6)) { tot -= HU.st.shift().length; }
+  HU.i = HU.st.length - 1; huBtns();
+}
+new MutationObserver(() => { if (docLoading || HU.busy || !topic) return; clearTimeout(HU.t); HU.t = setTimeout(huPush, 600); }).observe(doc, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['style', 'data-size', 'data-cap', 'data-note', 'src', 'class'] });
+function huGo(d) {
+  if (!topic || HU.id !== topic.id) return; clearTimeout(HU.t); huPush();
+  const j = HU.i + d; if (j < 0 || j >= HU.st.length) return toast(d < 0 ? 'No hay nada más que deshacer.' : 'No hay nada que rehacer.');
+  HU.busy = true; HU.i = j; doc.innerHTML = HU.st[j];
+  try { if (typeof simMount === 'function') simMount(doc); } catch (_) { }
+  docDirty = true; flushDoc(); setTimeout(() => { HU.busy = false; }, 0); huBtns();
+  toast(d < 0 ? 'Deshecho.' : 'Rehecho.');
+}
+function huBtns() { const u = $('#huUndo'), r = $('#huRedo'); if (u) u.disabled = HU.i <= 0; if (r) r.disabled = HU.i >= HU.st.length - 1; }
+$('#readBtn').insertAdjacentHTML('afterend', `<button class="tb" id="huUndo" title="Deshacer (Ctrl+Z)"><svg class="ic sm"><use href="#i-undo"/></svg></button><button class="tb" id="huRedo" title="Rehacer (Ctrl+Y)"><svg class="ic sm"><use href="#i-redo"/></svg></button>`);
+['huUndo', 'huRedo'].forEach(k => { $('#' + k).addEventListener('mousedown', e => e.preventDefault()); $('#' + k).onclick = () => huGo(k === 'huUndo' ? -1 : 1); });
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || !topic || !$('#v-tema').classList.contains('on')) return;
+  if (typeof dwAct !== 'undefined' && dwAct) return;
+  const t = e.target; if (t !== doc && !doc.contains(t) && t !== document.body) return;
+  const k = e.key.toLowerCase();
+  if (k === 'z' && !e.shiftKey) { e.preventDefault(); huGo(-1); }
+  else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); huGo(1); }
+}, true);
+const _openTopicHu = openTopic; openTopic = function () { const r = _openTopicHu.apply(this, arguments); try { setTimeout(huReset, 0); } catch (_) { } return r; };
+
+/* ---- versiones guardadas de la teoría (por si te das cuenta tarde) ---- */
+const _openTopicVer = openTopic; openTopic = function (id) {
+  try { const h = KV.get('doc:' + id); if (h && h.length > 200) { const L = KV.get('ver:' + id) || []; if (!L.length || L[0].h !== h) { L.unshift({ at: Date.now(), h }); KV.put('ver:' + id, L.slice(0, 8)); } } } catch (_) { }
+  return _openTopicVer.apply(this, arguments);
+};
+const verM = mkModal('verModal', 'imp', 'Versiones anteriores de la teoría', 'clock');
+function openVer() {
+  if (!topic) return; flushDoc(); const L = KV.get('ver:' + topic.id) || [], cur = KV.get('doc:' + topic.id) || '';
+  const words = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.trim().split(/\s+/).filter(Boolean).length; };
+  closeAll(); verM.querySelector('.modal-b').innerHTML = `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Guardo cómo estaba la teoría cada vez que abres el tema (las últimas 8 veces, en este equipo). Si borraste algo sin querer, vuelve a una de estas.</p><p style="font-size:13.5px;margin:0 0 8px"><b>Ahora:</b> ${words(cur)} palabras</p>` + (L.length ? `<div class="tr-list">${L.map((v, i) => `<div class="tr-row"><div style="flex:1"><b>${new Date(v.at).toLocaleString('es-PE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</b><small>${words(v.h)} palabras${v.h === cur ? ' · igual a la actual' : ''}</small></div><button class="btn sm pri" data-verres="${i}" ${v.h === cur ? 'disabled' : ''}>${ic('undo', 'sm')}Volver a esta</button></div>`).join('')}</div>` : '<p class="muted" style="text-align:center;padding:20px 0">Todavía no hay versiones guardadas.</p>');
+  verM.classList.add('on');
+}
+verM.addEventListener('click', e => {
+  const b = e.target.closest('[data-verres]'); if (!b || !topic) return; const L = KV.get('ver:' + topic.id) || [], v = L[+b.dataset.verres]; if (!v) return;
+  huPush(); HU.busy = true; doc.innerHTML = v.h; try { simMount(doc); } catch (_) { } docDirty = true; flushDoc(); setTimeout(() => { HU.busy = false; huPush(); }, 0);
+  closeAll(); toast('Listo, volví a esa versión. Si no era, toca Deshacer (↶).');
+});
+const _openMenuVer = openMenu; openMenu = function (id, anchor) {
+  const r = _openMenuVer.apply(this, arguments);
+  try { if (topic && id === topic.id && $('#v-tema').classList.contains('on') && !menu.querySelector('[data-verb]')) { const hr = menu.querySelector('hr'); const bt = document.createElement('button'); bt.dataset.verb = '1'; bt.innerHTML = ic('clock', 'sm') + 'Versiones anteriores'; bt.onclick = ev => { ev.stopPropagation(); closeMenu(); openVer(); }; hr ? hr.before(bt) : menu.append(bt); } } catch (_) { }
+  return r;
+};
+window.huDbg = { HU, huGo: d => huGo(d), trashAll: () => trashAll(), delNode: id => delNode(id), };
+/* V7.8.1 cuadros de ChatGPT con alto fijo: si tienen texto, crecen para que no se corte (p. ej. "Fase I") */
+function fixBoxH(root) {
+  let n = 0; (root || doc).querySelectorAll('[data-d-has-height]').forEach(b => {
+    const st = b.getAttribute('style') || ''; if (!/(^|;)\s*height\s*:/.test(st) || !b.textContent.trim()) return;
+    b.setAttribute('style', st.replace(/(^|;)\s*height\s*:/, '$1min-height:')); n++;
+  });
+  return n;
+}
+const _openTopicBx = openTopic; openTopic = function () { const r = _openTopicBx.apply(this, arguments); try { if (topic && doc.querySelector('[data-d-has-height]') && fixBoxH(doc)) { docDirty = true; flushDoc(); } } catch (_) { } return r; };
+const _cleanTheoryBx = cleanTheory; cleanTheory = function (roots) { const o = _cleanTheoryBx(roots); try { if (o.html.includes('data-d-has-height')) { const d = document.createElement('div'); d.innerHTML = o.html; if (fixBoxH(d)) o.html = d.innerHTML; } } catch (_) { } return o; };
+
+/* ---------- V7.9 Letra más oscura/gruesa, líneas más marcadas, color de letra y bordes de cuadros ---------- */
+Object.assign(AP_DEF, { tink: '', twt: '', tline: '' });
+['tink', 'twt', 'tline'].forEach(k => { if (AP[k] == null) AP[k] = ''; });
+const _apApplyTi = apApply;
+apApply = function () { const r = _apApplyTi.apply(this, arguments); const h = document.documentElement; [['tink', AP.tink], ['twt', AP.twt], ['tline', AP.tline]].forEach(([k, v]) => v ? h.setAttribute('data-' + k, v) : h.removeAttribute('data-' + k)); return r; };
+apApply();
+/* filas nuevas en Apariencia → Teoría */
+function tiRows() {
+  return `<div class="ap-row"><span>Intensidad de la letra</span>${apSeg('tink', [['', 'Normal'], ['osc', 'Más oscura'], ['neg', 'Negra']])}</div>
+    <div class="ap-row"><span>Grosor de la letra</span>${apSeg('twt', [['', 'Normal'], ['b', 'Más gruesa']])}</div>
+    <div class="ap-row"><span>Líneas de cuadros y tablas</span>${apSeg('tline', [['', 'Suaves'], ['m', 'Marcadas'], ['f', 'Fuertes']])}</div>`;
+}
+const _renderApTi2 = renderAp;
+renderAp = function () { const r = _renderApTi2.apply(this, arguments); try { const m = document.getElementById('apModal'); const sec = m && [...m.querySelectorAll('section')].find(x => /Teoría/.test((x.querySelector('h4') || {}).textContent || '')); if (sec && !sec.querySelector('[data-apk=tink]')) { const last = [...sec.querySelectorAll('.ap-row')].pop(); (last || sec).insertAdjacentHTML('afterend', tiRows()); } } catch (_) { } return r; };
+
+/* color de letra */
+const TI_COLORS = [['#111827', 'Negro'], ['#1E3A8A', 'Azul oscuro'], ['#C62828', 'Rojo'], ['#166534', 'Verde'], ['#6B21A8', 'Morado'], ['#B45309', 'Naranja']];
+const tiAnchor = document.querySelector('[data-hl="#E3DAFF"]');
+tiAnchor.insertAdjacentHTML('afterend', `<span class="vsep" style="height:22px;margin:0 4px"></span><span class="ti-wrap"><button class="tb" id="tiColBtn" title="Color de letra"><b class="ti-a">A</b><i class="ti-bar"></i></button><button class="tb" id="tiBoxBtn" title="Borde del cuadro o tabla donde está el cursor"><svg class="ic sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></span>`);
+const tiPop = document.createElement('div'); tiPop.className = 'ti-pop'; document.body.append(tiPop);
+let tiBox = null;
+function tiOpen(kind, anchor) {
+  if (kind === 'col') tiPop.innerHTML = `<b>Color de letra</b><div class="ti-cols">${TI_COLORS.map(([c, l]) => `<button data-ticol="${c}" title="${l}" style="--c:${c}"><span>A</span><small>${l}</small></button>`).join('')}</div><button class="ti-x" data-ticol="">Quitar color</button>`;
+  else tiPop.innerHTML = `<b>Borde del cuadro</b><div class="ti-row"><span>Grosor</span>${[['0', 'Sin borde'], ['1', 'Fino'], ['2', 'Medio'], ['3', 'Grueso']].map(([w, l]) => `<button data-tibw="${w}">${l}</button>`).join('')}</div><div class="ti-row"><span>Color</span>${[['#9AA4B5', 'Gris'], ['#111827', 'Negro'], ['#1E40AF', 'Azul'], ['#C62828', 'Rojo'], ['#15803D', 'Verde'], ['#7C3AED', 'Morado'], ['#D97706', 'Naranja']].map(([c, l]) => `<button class="ti-dot" data-tibc="${c}" title="${l}" style="--c:${c}"></button>`).join('')}</div><button class="ti-x" data-tibw="reset">Volver al original</button>`;
+  const r = anchor.getBoundingClientRect(); tiPop.classList.add('on'); tiPop.style.left = Math.max(8, Math.min(r.left, innerWidth - tiPop.offsetWidth - 8)) + 'px'; tiPop.style.top = (r.bottom + 6) + 'px';
+}
+const TI_BOX = '.callout, table, figure.bimg, .simblk, .tg, [data-d-component=card], [data-d-component=box][data-d-has-border], [data-d-component=box][style*="border"], [data-d-component=box][style*="background"]';
+function tiFindBox() { const s = getSelection(); if (!s.rangeCount) return null; let n = s.getRangeAt(0).startContainer; n = n.nodeType === 3 ? n.parentElement : n; if (!n || !doc.contains(n)) return null; const b = n.closest(TI_BOX); return b && doc.contains(b) ? b : null; }
+['tiColBtn', 'tiBoxBtn'].forEach(id => $('#' + id).addEventListener('mousedown', e => e.preventDefault()));
+$('#tiColBtn').onclick = e => { savedRange = selInDoc() || savedRange; if (!savedRange) return toast('Primero selecciona el texto que quieres pintar.'); tiOpen('col', e.currentTarget); };
+$('#tiBoxBtn').onclick = e => { tiBox = tiFindBox(); if (!tiBox) return toast('Pon el cursor dentro del cuadro o tabla al que quieres cambiarle el borde.'); doc.querySelectorAll('.ti-sel').forEach(x => x.classList.remove('ti-sel')); tiBox.classList.add('ti-sel'); tiOpen('box', e.currentTarget); };
+tiPop.addEventListener('mousedown', e => e.preventDefault());
+tiPop.addEventListener('click', e => {
+  const c = e.target.closest('[data-ticol]');
+  if (c) { const col = c.dataset.ticol; withEdit(() => { document.execCommand('styleWithCSS', false, true); if (col) document.execCommand('foreColor', false, col); else { document.execCommand('foreColor', false, 'inherit'); } }); if (!col) { try { const r = savedRange; const root = r && (r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentElement : r.commonAncestorContainer); (root ? [root, ...root.querySelectorAll('[style*="color"]')] : []).forEach(x => { if (x.style && x !== doc && r.intersectsNode(x)) x.style.removeProperty('color'); }); } catch (_) { } } tiClose(); edDirty(); return; }
+  const w = e.target.closest('[data-tibw]'), bc = e.target.closest('[data-tibc]');
+  if ((w || bc) && tiBox) {
+    if (w && w.dataset.tibw === 'reset') { tiBox.style.removeProperty('--bxc'); tiBox.style.removeProperty('--bxw'); tiBox.classList.remove('bx'); }
+    else { tiBox.classList.add('bx'); if (w) tiBox.style.setProperty('--bxw', w.dataset.tibw + 'px'); if (bc) { tiBox.style.setProperty('--bxc', bc.dataset.tibc); if (!tiBox.style.getPropertyValue('--bxw')) tiBox.style.setProperty('--bxw', '2px'); } if (!tiBox.style.getPropertyValue('--bxc')) tiBox.style.setProperty('--bxc', '#9AA4B5'); }
+    edDirty(); return;
+  }
+});
+function tiClose() { tiPop.classList.remove('on'); doc.querySelectorAll('.ti-sel').forEach(x => x.classList.remove('ti-sel')); }
+document.addEventListener('mousedown', e => { if (tiPop.classList.contains('on') && !e.target.closest('.ti-pop') && !e.target.closest('#tiColBtn,#tiBoxBtn')) tiClose(); });
+const _cleanDocTi = cleanDoc; cleanDoc = function () { const h = _cleanDocTi(); return h.includes('ti-sel') ? h.replace(/\s*\bti-sel\b/g, '') : h; };
+
+/* ---------- V8.0 Repasar una unidad entera: flashcards de la unidad, repaso libre de preguntas y simulacro ---------- */
+function uStats(uid) {
+  const ts = temasUnder(uid).map(t => t.id), set = new Set(ts), c = upOf(uid, 'curso'); let q = 0, cards = 0, due = 0;
+  ts.forEach(id => { const d = tdOf(id); q += (d.quiz.preguntas || []).filter(x => x.correcta).length; cards += (d.cards || []).length; due += (d.cards || []).filter(k => isDue(k)).length; });
+  if (c) banksOf(c.id).forEach(b => b.preguntas.forEach(x => { if (x.correcta && x.tid && set.has(x.tid)) q++; }));
+  return { q, cards, due };
+}
+function uactsHtml(uid) {
+  const s = uStats(uid); if (!s.q && !s.cards) return '';
+  return `<div class="uacts">${s.cards ? `<span role="button" class="ua" data-uact="fc:${uid}" title="Repasa todas las flashcards de la unidad">${ic('cards', 'sm')}Flashcards <small>${s.due ? s.due + ' tocan hoy' : s.cards}</small></span>` : ''}${s.q ? `<span role="button" class="ua" data-uact="rp:${uid}" title="Todas las preguntas al azar; al marcar ves la respuesta, la pepa y el tema">${ic('list', 'sm')}Repaso <small>${s.q}</small></span><span role="button" class="ua sim" data-uact="sim:${uid}" title="Simulacro con tiempo: eliges cuántas preguntas; respuestas y estadísticas al final">${ic('clock', 'sm')}Simulacro</span>` : ''}</div>`;
+}
+function uFlash(uid) {
+  const items = []; temasUnder(uid).forEach(t => { const d = tdOf(t.id), cid = (upOf(t.id, 'curso') || {}).id; (d.cards || []).forEach(c => items.push({ key: `c:${t.id}:${c.id}`, k: 'c', c, tid: t.id, cid, w: 1 })); });
+  if (!items.length) return toast('Esta unidad todavía no tiene flashcards.');
+  shuffle(items); items.sort((a, b) => (isDue(b.c) ? 1 : 0) - (isDue(a.c) ? 1 : 0));
+  go('errores'); erStart(items, 'Flashcards · ' + N[uid].name);
+}
+function uPractice(uid) {
+  const c = upOf(uid, 'curso'); if (!c) return; go('cuestionario', { course: c.id });
+  const keep = { sel: QZ.sel, timed: QZ.timed, expl: QZ.expl, failFirst: QZ.failFirst, n: QZ.n };
+  QZ.sel = new Set([uid]); QZ.timed = false; QZ.expl = true; QZ.failFirst = false; QZ.n = 99999;
+  const P = pool(c.id, QZ.sel, QZ.src, QZ.noTema); if (!P.length) { Object.assign(QZ, keep); renderQuiz(); return toast('Esta unidad todavía no tiene preguntas.'); }
+  if (QS && !QS.done) { KV.del('quiz:cur'); QS = null; }
+  startQuiz(); Object.assign(QZ, keep);
+}
+function uSim(uid) {
+  const c = upOf(uid, 'curso'); if (!c) return;
+  go('simulacro', { course: c.id }); if (SS && !SS.done) return toast('Tienes un simulacro en curso. Termínalo o sal de él para empezar otro.');
+  SM.ev = null; SM.sel = new Set([uid]); SM.n = 40; renderSim(); window.scrollTo(0, 0);
+  toast('Elige cuántas preguntas y el tiempo por pregunta, y empieza.');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-uact]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+  const [k, uid] = b.dataset.uact.split(':'); if (!N[uid]) return;
+  if (k === 'fc') uFlash(uid); else if (k === 'rp') uPractice(uid); else if (k === 'sim') uSim(uid);
+}, true);
+/* en la Biblioteca: tarjeta de cada unidad */
+const _libCardUa = libCard;
+libCard = function (n) { let h = _libCardUa(n); try { if ((n.type === 'unidad' || n.type === 'carpeta') && h.includes('<div class="foot">')) { const a = uactsHtml(n.id); if (a) h = h.replace('<div class="foot">', a + '<div class="foot">'); } } catch (_) { } return h; };
+window.uaDbg = { QS: () => QS, SM: () => SM, ER: () => ER };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
@@ -9485,7 +9908,7 @@ async function refsOf(vals) { const al = imgAl(), out = new Set(); for (const v 
 async function garFree() {
   const n = N[GAR.id]; if (!n) return; const name = n.name, b = GAR.b || makeBackup(n.id);
   const ids = new Set(subtree(n.id)), gone = Object.values(b.kv);
-  delNode(n.id);
+  TRASH_SKIP = true; try { delNode(n.id); } finally { TRASH_SKIP = false; }
   KV.keys().forEach(k => { if (/^(bank|qh):/.test(k)) { const v = KV.get(k); if (v && ids.has(v.course)) KV.del(k); } });
   closeAll(); toast(`“${name}” quedó guardado en tu archivo y se liberó su espacio.`);
   try {
