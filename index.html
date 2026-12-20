@@ -2625,6 +2625,21 @@ html.dark .ti-cols button span{filter:brightness(1.6)}
 .ua:hover{border-color:currentColor}
 .ua.sim{background:#FFF1E6;color:#C2410C}
 html.dark .ua{background:rgba(96,165,250,.14);color:#93C5FD}html.dark .ua.sim{background:rgba(251,146,60,.14);color:#FDBA74}
+.doc .chart svg{cursor:crosshair}
+.chv-tip{position:fixed;z-index:130;display:none;pointer-events:none;background:#fff;color:#1D2433;border:1px solid #E3E8F0;border-radius:12px;box-shadow:0 10px 28px rgba(16,24,40,.16);padding:8px 12px;font-size:13.5px;min-width:120px}
+.chv-tip.on{display:block}.chv-tip b{display:block;margin-bottom:4px}
+.chv-tip div{display:flex;align-items:center;gap:8px;margin:3px 0}.chv-tip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chv-tip span{flex:1}.chv-tip em{font-style:normal;font-weight:750;margin-left:auto}
+.chv-line{position:fixed;z-index:129;display:none;pointer-events:none;width:0;border-left:1px dashed #98A2B3}
+.chv-line.on{display:block}
+.tgrip,.lgrip{cursor:grab;color:var(--faint,#98A2B3);font-size:14px;letter-spacing:-3px;padding:4px 6px 4px 2px;user-select:none;touch-action:none;opacity:.35;flex:none;line-height:1}
+.trow:hover .tgrip,.lcard:hover .lgrip{opacity:1}.tgrip:hover,.lgrip:hover{color:var(--blue,#2563EB)}
+.lcard{position:relative}.lgrip{position:absolute;right:46px;top:12px;z-index:4;letter-spacing:-3px}
+@media (hover:none){.tgrip,.lgrip{opacity:.7}}
+.dr-ghost{position:fixed;z-index:200;pointer-events:none;opacity:.9;box-shadow:0 14px 34px rgba(16,24,40,.25);border-radius:12px;background:var(--card,#fff);transform:rotate(1deg)}
+.dr-src{opacity:.35}
+.dr-mark{position:fixed;z-index:199;display:none;background:var(--blue,#2563EB);border-radius:3px;pointer-events:none}.dr-mark.on{display:block}
+body.dragging-now,body.dragging-now *{cursor:grabbing!important;user-select:none!important}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -3544,7 +3559,7 @@ function renderCourse() {
       ${groups.length ? groups.map(g => { const ts = g.temas, p = ts.length ? Math.round(ts.reduce((s, t) => s + (t.status || 0), 0) / (ts.length * 2) * 100) : 0; const [tag, title] = g.node ? (g.node.type === 'unidad' ? splitTag(g.node.name) : ['Carpeta', g.node.name]) : ['', 'Temas sueltos']; return `
       <div class="unit ${g === openG ? 'open' : ''}">
         <button class="unit-h" data-toggle-unit><div style="min-width:0"><div class="eyebrow">${esc(tag || 'Unidad')}</div><div class="un">${esc(title)}</div></div><div class="bar" style="margin-left:auto"><i style="width:${p}%;background:${p === 100 ? 'var(--green)' : c.color}"></i></div><b style="font-size:12.5px;min-width:34px">${p}%</b>${g.node ? `<span class="more cmore" data-menu="${g.node.id}" role="button" aria-label="Opciones">${ic('dots', 'sm')}</span>` : ''}<svg class="ic chev"><use href="#i-right"/></svg></button>
-        <div class="unit-b">${g.node && typeof uactsHtml === 'function' ? uactsHtml(g.node.id) : ''}${ts.length ? ts.map(t => { const m = mini(t), sub = pathOf(t.id).slice(pathOf(g.node ? g.node.id : c.id).length, -1).map(x => x.name).join(' › '); return `<button class="trow" data-go="tema" data-topic="${t.id}">
+        <div class="unit-b">${g.node && typeof uactsHtml === 'function' ? uactsHtml(g.node.id) : ''}${ts.length ? ts.map(t => { const m = mini(t), sub = pathOf(t.id).slice(pathOf(g.node ? g.node.id : c.id).length, -1).map(x => x.name).join(' › '); return `<button class="trow" data-go="tema" data-topic="${t.id}" data-gid="${t.id}"><span class="tgrip" data-grip title="Arrastra para cambiar el orden">⋮⋮</span>
           <span class="st ${t.status === 2 ? 'ok' : t.status === 1 ? 'mid' : 'no'}">${t.status === 2 ? ic('check', 'sm') : t.status === 1 ? ic('bolt', 'sm') : ic('book', 'sm')}</span>
           <span class="tn">${sub ? `<span class="muted" style="font-weight:500">${esc(sub)} › </span>` : ''}${esc(t.name)}</span>
           ${planChip(t)}<span class="minis">${m.map(f => `<i class="${f || t.status === 2 ? 'f' : ''}"></i>`).join('')}</span><span class="more cmore" data-menu="${t.id}" role="button" aria-label="Opciones">${ic('dots', 'sm')}</span>${ic('right', 'sm')}</button>`; }).join('') : '<div class="muted" style="padding:10px 14px;font-size:13px">Sin temas todavía.</div>'}<button class="trow tadd" data-addtema="${g.node ? g.node.id : c.id}">${ic('plus', 'sm')}Agregar tema</button></div>
@@ -6574,13 +6589,14 @@ function cleanTheory(roots) {
     const root = src.cloneNode(true);
     // noise
     root.querySelectorAll('[aria-hidden="true"]').forEach(e => { if (e.tagName.toLowerCase() !== 'math' && !e.querySelector('math')) e.remove(); });
+    root.querySelectorAll('[data-client-defined-widget=visualization]').forEach(ch => { const ul = ch.querySelector('ul.sr-only'); if (ul) ch.setAttribute('data-rows', JSON.stringify([...ul.children].map(li => li.textContent.replace(/\s+/g, ' ').trim()).slice(0, 400))); });
     root.querySelectorAll('annotation, .katex-html, .sf-hidden, [hidden], .sr-only, [data-d-image-loading], [data-d-component=loading-block], [data-d-component=pressable]').forEach(e => e.remove());
     // charts first (they contain buttons/legends we want to keep as text)
     root.querySelectorAll('[data-client-defined-widget=visualization]').forEach(ch => {
       const svgs = [...ch.querySelectorAll('svg')], main = svgs.filter(s => s.getAttribute('role') === 'application');
       const keep = main.length ? main : svgs.slice(0, 1);
-      const leg = [...ch.querySelectorAll('li[class*=legend-item]')].map(li => { let col = null; for (const el of li.querySelectorAll('[fill],[stroke]')) { const c = el.getAttribute('fill') || el.getAttribute('stroke'); if (c && c !== 'none') { col = c; break; } } return [col || '#999', li.textContent.replace(/\s+/g, ' ').trim()]; });
-      const box = d0('div', 'chart'); keep.forEach(s => { s.removeAttribute('style'); box.append(s); });
+      const leg = [...ch.querySelectorAll('li[class*=legend-item], [class*=LegendItem]:not([class*=LegendItemMarker]):not([class*=LegendItemLabel])')].map(li => { let col = null; for (const el of li.querySelectorAll('[fill],[stroke]')) { const c = el.getAttribute('fill') || el.getAttribute('stroke'); if (c && c !== 'none') { col = c; break; } } if (!col) { const mk = li.querySelector('[class*=LegendItemMarker]'); if (mk && mk.style.backgroundColor) col = mk.style.backgroundColor; } return [col || '#999', li.textContent.replace(/\s+/g, ' ').trim()]; });
+      const box = d0('div', 'chart'); if (ch.getAttribute('data-rows')) box.setAttribute('data-d-rows', ch.getAttribute('data-rows')); keep.forEach(s => { s.removeAttribute('style'); box.append(s); });
       if (leg.length) { const lg = d0('div', 'chart-leg'); leg.forEach(([c, t]) => { const it = document.createElement('span'), i = document.createElement('i'); i.style.background = c; it.append(i, t); lg.append(it); }); box.append(lg); }
       ch.replaceWith(box);
     });
@@ -9415,6 +9431,117 @@ document.addEventListener('click', e => {
 const _libCardUa = libCard;
 libCard = function (n) { let h = _libCardUa(n); try { if ((n.type === 'unidad' || n.type === 'carpeta') && h.includes('<div class="foot">')) { const a = uactsHtml(n.id); if (a) h = h.replace('<div class="foot">', a + '<div class="foot">'); } } catch (_) { } return h; };
 window.uaDbg = { QS: () => QS, SM: () => SM, ER: () => ER };
+
+/* ---------- V8.1 Gráficos importados de ChatGPT: al pasar el mouse muestra el valor de cada punto ---------- */
+const CHV = new WeakMap();
+const chvNum = t => { const m = String(t).replace(/\s/g, '').replace(',', '.').match(/-?\d+(?:\.\d+)?/); return m ? +m[0] : NaN; };
+const chvRGB = c => { const x = document.createElement('i'); x.style.color = c; document.body.append(x); const v = getComputedStyle(x).color; x.remove(); return v; };
+function chvParse(svg) {
+  const txt = t => (t.textContent || '').trim(), num = (e, a) => parseFloat(e.getAttribute(a));
+  const yT = [...svg.querySelectorAll('text[orientation=left], text[orientation=right]')].map(t => ({ y: num(t, 'y'), v: chvNum(txt(t)), s: txt(t) })).filter(t => !isNaN(t.v) && !isNaN(t.y));
+  const xT = [...svg.querySelectorAll('text[orientation=bottom], text[orientation=top]')].map(t => ({ x: num(t, 'x'), s: txt(t) })).filter(t => !isNaN(t.x) && t.s);
+  if (yT.length < 2) return null;
+  yT.sort((a, b) => b.y - a.y);
+  const grid = [...new Set([...svg.querySelectorAll('line[stroke-dasharray]')].filter(l => l.getAttribute('y1') === l.getAttribute('y2')).map(l => num(l, 'y1')))].sort((a, b) => b - a);
+  if (grid.length === yT.length) yT.forEach((t, i) => { t.y = grid[i]; });
+  const a = yT[0], b = yT[yT.length - 1]; if (a.y === b.y) return null;
+  const k = (b.v - a.v) / (b.y - a.y), val = y => a.v + (y - a.y) * k;
+  const unit = (yT.find(t => /%/.test(t.s)) ? '%' : ''), step = Math.abs(yT.length > 1 ? (yT[1].v - yT[0].v) : 1) || 1;
+  const dec = step >= 10 ? 0 : step >= 1 ? 1 : 2;
+  const leg = [...((svg.closest('.chart') || {}).querySelectorAll ? svg.closest('.chart').querySelectorAll('.chart-leg span') : [])].map(s => { const i = s.querySelector('i'); return { c: i ? chvRGB(i.style.background) : '', n: s.textContent.trim() }; });
+  const ser = new Map(), add = (col, x, y) => { if (!col || col === 'none' || /^(#fff(fff)?|white|transparent)$/i.test(col)) return; const key = chvRGB(col); if (!ser.has(key)) ser.set(key, { c: col, pts: [] }); ser.get(key).pts.push({ x, y }); };
+  svg.querySelectorAll('circle').forEach(c => add(c.getAttribute('fill'), num(c, 'cx'), num(c, 'cy')));
+  if (!ser.size) svg.querySelectorAll('path[stroke]').forEach(p => { const col = p.getAttribute('stroke'); if (p.getAttribute('fill') && p.getAttribute('fill') !== 'none') return; (p.getAttribute('d') || '').replace(/[ML]\s*(-?[\d.]+)[ ,](-?[\d.]+)/g, (_, x, y) => { add(col, +x, +y); return ''; }); });
+  svg.querySelectorAll('rect').forEach(r => { const w = num(r, 'width'), h = num(r, 'height'), x = num(r, 'x'), y = num(r, 'y'); if (!(w > 0 && h > 0) || r.closest('clipPath')) return; if (w > 200) return; add(r.getAttribute('fill'), x + w / 2, y); });
+  if (!ser.size) return null;
+  const list = [...ser.entries()].map(([key, s], i) => { const L = leg.find(l => l.c === key); return { c: s.c, n: L ? L.n : (ser.size > 1 ? 'Serie ' + (i + 1) : ''), pts: s.pts.sort((p, q) => p.x - q.x) }; });
+  let rows = null; try { const R = JSON.parse((svg.closest('.chart') || svg).getAttribute('data-d-rows') || 'null'); if (Array.isArray(R) && R.length) rows = R.map(r => { const i = r.indexOf(': '); const lab = i > 0 ? r.slice(0, i) : ''; const parts = [...(i > 0 ? r.slice(i + 2) : r).matchAll(/\s*([^,]+?)\s+(-?\d+(?:\.\d+)?\s*%?)\s*(?:,|$)/g)].map(m => ({ n: m[1].trim(), v: m[2].trim() })); return { lab, parts }; }); } catch (_) { rows = null; }
+  const xs = xT.length ? xT.map(t => t.x) : [...new Set(list.flatMap(s => s.pts.map(p => p.x)))].sort((p, q) => p - q);
+  return { xT, xs, list, val, unit, dec, rows, leg };
+}
+const chvTip = document.createElement('div'); chvTip.className = 'chv-tip'; document.body.append(chvTip);
+const chvLine = document.createElement('div'); chvLine.className = 'chv-line'; document.body.append(chvLine);
+function chvHide() { chvTip.classList.remove('on'); chvLine.classList.remove('on'); }
+function chvShow(svg, ev) {
+  let P = CHV.get(svg); if (P === undefined) { try { P = chvParse(svg); } catch (_) { P = null; } CHV.set(svg, P); }
+  if (!P) return chvHide();
+  const m = svg.getScreenCTM(); if (!m) return; const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const sp = pt.matrixTransform(m.inverse());
+  let bx = P.xs[0], bd = Infinity; P.xs.forEach(x => { const d = Math.abs(x - sp.x); if (d < bd) { bd = d; bx = x; } });
+  const near = (pts) => { let b = null, d = Infinity; pts.forEach(p => { const q = Math.abs(p.x - bx); if (q < d) { d = q; b = p; } }); return d < 6 ? b : null; };
+  const rows = P.list.map(s => { const p = near(s.pts); return p ? { s, v: P.val(p.y), p } : null; }).filter(Boolean);
+  if (!rows.length) return chvHide();
+  const lab = (P.xT.find(t => Math.abs(t.x - bx) < 6) || {}).s || '';
+  const xi = P.xs.indexOf(bx), R = P.rows && P.rows.length === P.xs.length ? P.rows[xi] : null;
+  if (R && R.parts.length) {
+    const colOf = (n, i) => { const L = P.leg.find(l => l.n === n); return L ? L.c : (P.list[i] || {}).c || '#999'; };
+    chvTip.innerHTML = `<b>${esc(R.lab || lab)}</b>` + R.parts.map((x, i) => `<div><i style="background:${esc(colOf(x.n, i))}"></i><span>${esc(x.n)}</span><em>${esc(x.v)}</em></div>`).join('');
+    return chvPlace(svg, m, bx, ev);
+  }
+  const fmt = v => (Math.round(v * 10 ** P.dec) / 10 ** P.dec).toLocaleString('es-PE') + P.unit;
+  chvTip.innerHTML = (lab ? `<b>${esc(lab)}</b>` : '') + rows.map(r => `<div><i style="background:${esc(r.s.c)}"></i>${r.s.n ? `<span>${esc(r.s.n)}</span>` : ''}<em>${fmt(r.v)}</em></div>`).join('');
+  chvPlace(svg, m, bx, ev);
+}
+function chvPlace(svg, m, bx, ev) {
+  const top = svg.createSVGPoint(); top.x = bx; top.y = 0; const sc = top.matrixTransform(m), rect = svg.getBoundingClientRect();
+  chvLine.style.left = sc.x + 'px'; chvLine.style.top = rect.top + 'px'; chvLine.style.height = rect.height * .9 + 'px'; chvLine.classList.add('on');
+  chvTip.classList.add('on'); const tw = chvTip.offsetWidth, th = chvTip.offsetHeight;
+  let lx = ev.clientX + 16; if (lx + tw > innerWidth - 8) lx = ev.clientX - tw - 16; chvTip.style.left = Math.max(8, lx) + 'px'; chvTip.style.top = Math.max(8, Math.min(innerHeight - th - 8, ev.clientY - th / 2)) + 'px';
+}
+document.addEventListener('pointermove', e => { const s = e.target.closest && e.target.closest('.doc .chart svg'); if (s) chvShow(s, e); else if (chvTip.classList.contains('on')) chvHide(); }, { passive: true });
+document.addEventListener('pointerdown', e => { const s = e.target.closest && e.target.closest('.doc .chart svg'); if (s) chvShow(s, e); });
+addEventListener('scroll', chvHide, { passive: true, capture: true });
+window.chvDbg = { parse: s => chvParse(s) };
+
+/* ---------- V8.2 Ordenar arrastrando: temas en el panel del curso, y temas/unidades/cursos en la Biblioteca ---------- */
+const _libCardOr = libCard;
+libCard = function (n) {
+  let h = _libCardOr(n);
+  try { if (n.type !== 'ciclo' && /^<button class="lcard/.test(h)) h = h.replace('<button class="lcard', `<button data-gid="${n.id}" class="lcard`).replace('<span class="top-c"></span>', '<span class="top-c"></span><span class="lgrip" data-grip title="Arrastra para cambiar el orden">⋮⋮</span>'); } catch (_) { }
+  return h;
+};
+const DR = { on: false };
+function drRows(cont) { return [...cont.querySelectorAll('[data-gid]')].filter(x => x !== DR.el && N[x.dataset.gid]); }
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-grip]'); if (!g) return; const el = g.closest('[data-gid]'); if (!el || !N[el.dataset.gid]) return;
+  e.preventDefault(); e.stopPropagation();
+  const cont = el.closest('.unit-b') || el.closest('#libBody .lgrid, #libBody') || el.parentElement;
+  const r = el.getBoundingClientRect(), gh = el.cloneNode(true); gh.classList.add('dr-ghost'); gh.removeAttribute('data-gid'); gh.style.width = r.width + 'px'; gh.style.left = r.left + 'px'; gh.style.top = r.top + 'px'; document.body.append(gh);
+  Object.assign(DR, { on: true, el, cont, gh, dy: e.clientY - r.top, dx: e.clientX - r.left, target: null, before: true, moved: false, x0: e.clientX, y0: e.clientY });
+  el.classList.add('dr-src'); document.body.classList.add('dragging-now');
+  try { g.setPointerCapture(e.pointerId); } catch (_) { }
+}, true);
+const drMark = document.createElement('div'); drMark.className = 'dr-mark'; document.body.append(drMark);
+document.addEventListener('pointermove', e => {
+  if (!DR.on) return; e.preventDefault();
+  if (Math.abs(e.clientX - DR.x0) + Math.abs(e.clientY - DR.y0) > 4) DR.moved = true;
+  DR.gh.style.top = (e.clientY - DR.dy) + 'px'; DR.gh.style.left = (e.clientX - DR.dx) + 'px';
+  let best = null, bd = Infinity;
+  drRows(DR.cont).forEach(x => { const r = x.getBoundingClientRect(); const cx = Math.max(r.left, Math.min(e.clientX, r.right)), cy = Math.max(r.top, Math.min(e.clientY, r.bottom)); const d = Math.hypot(cx - e.clientX, cy - e.clientY); if (d < bd) { bd = d; best = x; } });
+  if (!best || bd > 120) { DR.target = null; drMark.classList.remove('on'); return; }
+  const r = best.getBoundingClientRect(), grid = r.width < DR.cont.getBoundingClientRect().width * .7;
+  const before = grid ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2;
+  DR.target = best; DR.before = before;
+  if (grid) Object.assign(drMark.style, { left: (before ? r.left - 6 : r.right + 3) + 'px', top: r.top + 'px', width: '3px', height: r.height + 'px' });
+  else Object.assign(drMark.style, { left: r.left + 'px', top: (before ? r.top - 2 : r.bottom - 1) + 'px', width: r.width + 'px', height: '3px' });
+  drMark.classList.add('on');
+  const vh = innerHeight; if (e.clientY < 70) scrollBy(0, -12); else if (e.clientY > vh - 50) scrollBy(0, 12);
+}, { passive: false });
+function drEnd() {
+  if (!DR.on) return; DR.on = false; DR.gh.remove(); drMark.classList.remove('on'); DR.el.classList.remove('dr-src'); document.body.classList.remove('dragging-now');
+  const a = N[DR.el.dataset.gid], t = DR.target && N[DR.target.dataset.gid]; DR.justDragged = DR.moved; setTimeout(() => { DR.justDragged = false; }, 50);
+  if (!a || !t || a.id === t.id || !DR.moved) return;
+  const np = t.parent, pt = np ? (N[np] || {}).type : 'root'; if (!pt || !(CAN[pt] || []).includes(a.type) || subtree(a.id).includes(np)) return toast('No se puede mover ahí.');
+  const prevParent = a.parent, sibs = kids(np).filter(x => x.id !== a.id), prev = {}; kids(np).concat(kids(prevParent)).forEach(x => { prev[x.id] = x.order; }); prev[a.id] = a.order;
+  const pool = [...new Set(kids(np).map(x => x.order).concat(a.order))].sort((p, q) => p - q);
+  let i = sibs.findIndex(x => x.id === t.id); if (!DR.before) i++; sibs.splice(i, 0, a);
+  while (pool.length < sibs.length) pool.push(nextOrder() + pool.length);
+  sibs.forEach((x, k) => { x.order = pool[k]; }); a.parent = np;
+  saveNodes(); renderLib(); refreshAll();
+  undoToast(prevParent !== np ? `Movido a ${esc(N[np] ? N[np].name : 'la Biblioteca')}.` : 'Orden cambiado.', () => { Object.entries(prev).forEach(([id, o]) => { if (N[id]) N[id].order = o; }); if (N[a.id]) N[a.id].parent = prevParent; saveNodes(); renderLib(); refreshAll(); toast('Listo, lo dejé como estaba.'); });
+}
+document.addEventListener('pointerup', drEnd, true);
+document.addEventListener('pointercancel', drEnd, true);
+document.addEventListener('click', e => { if (e.target.closest('[data-grip]') || DR.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
