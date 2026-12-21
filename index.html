@@ -2640,6 +2640,12 @@ html.dark .ua{background:rgba(96,165,250,.14);color:#93C5FD}html.dark .ua.sim{ba
 .dr-src{opacity:.35}
 .dr-mark{position:fixed;z-index:199;display:none;background:var(--blue,#2563EB);border-radius:3px;pointer-events:none}.dr-mark.on{display:block}
 body.dragging-now,body.dragging-now *{cursor:grabbing!important;user-select:none!important}
+/* V8.3 galería de fotos */
+.doc .bgal{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:18px 0;clear:both}
+.doc .bgal>figure.bimg{flex:1 1 160px;max-width:calc(33.3% - 8px);width:auto!important;margin:0}
+.doc .bgal>figure.bimg .zoomable{width:100%!important;max-width:100%!important}
+.doc .bgal>figure.bimg img{width:100%!important;height:160px!important;object-fit:cover;border-radius:10px;display:block}
+.doc .bgal>figure.bimg figcaption{font-size:12.5px;padding:6px 4px}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -9542,6 +9548,50 @@ function drEnd() {
 document.addEventListener('pointerup', drEnd, true);
 document.addEventListener('pointercancel', drEnd, true);
 document.addEventListener('click', e => { if (e.target.closest('[data-grip]') || DR.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+/* V8.3 fotos de búsqueda web de ChatGPT (galerías): no se montan sobre el texto, van en fila con su descripción */
+KEEP_CLASS.push('bgal');
+function fixPhotos(root) {
+  root = root || doc; let n = 0;
+  // 1) iconitos de la fuente (favicon) no son figuras
+  root.querySelectorAll('figure.bimg').forEach(f => {
+    const fav = f.closest('[data-d-component="favicon"]'); const im = f.querySelector('img');
+    if (fav || (im && !im.getAttribute('alt') && /width:\s*1\dpx/.test(f.parentElement?.getAttribute('style') || ''))) { (fav || f).remove(); n++; }
+  });
+  const figs = [...root.querySelectorAll('figure.bimg')]; if (!figs.length) return n;
+  // 2) quitar altos fijos / recortes de los contenedores de cada foto
+  const STRIP = /(^|;)\s*(aspect-ratio|height|max-height|overflow|overflow-x|overflow-y)\s*:[^;]*/g;
+  figs.forEach(f => {
+    for (let e = f.parentElement; e && e !== root; e = e.parentElement) {
+      const st = e.getAttribute('style'); let ch = false;
+      if (st) { let s2 = st.replace(STRIP, '').replace(/(^|;)\s*min-height\s*:\s*100%/g, ''); s2 = s2.replace(/^;+/, ''); if (s2 !== st) { s2.trim() ? e.setAttribute('style', s2) : e.removeAttribute('style'); ch = true; } }
+      if (e.hasAttribute('data-d-clip')) { e.removeAttribute('data-d-clip'); ch = true; }
+      if (e.hasAttribute('data-d-has-height')) { e.removeAttribute('data-d-has-height'); ch = true; }
+      if (ch) n++;
+    }
+  });
+  // 3) varias fotos juntas sin texto entre ellas → galería en fila
+  const BAD = '.chart, table, .simblk, .figslot, svg, h1, h2, h3, h4, .sec, .bgal';
+  const textOut = el => { let t = ''; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) { if (!x.parentElement.closest('figure.bimg')) t += x.nodeValue; } return t.trim(); };
+  const done = new Set();
+  figs.forEach(f => {
+    if (done.has(f) || !root.contains(f) || f.closest('.bgal')) return;
+    let a = null;
+    for (let e = f.parentElement; e && e !== root; e = e.parentElement) {
+      if (e.matches('li, td, th, .callout, .tg') || e.querySelector(BAD) || textOut(e)) break;
+      a = e;
+    }
+    if (!a) return;
+    const in_ = [...a.querySelectorAll('figure.bimg')]; in_.forEach(x => done.add(x));
+    if (in_.length < 2) return;
+    a.replaceChildren(...in_); a.removeAttribute('style'); a.className = 'bgal';
+    in_.forEach(x => x.setAttribute('data-size', 's')); n++;
+  });
+  return n;
+}
+const _cleanTheoryPh = cleanTheory; cleanTheory = function (roots) { const o = _cleanTheoryPh(roots); try { if (o.html.includes('figure')) { const d = document.createElement('div'); d.innerHTML = o.html; if (fixPhotos(d)) o.html = d.innerHTML; } } catch (_) { } return o; };
+const _openTopicPh = openTopic; openTopic = function () { const r = _openTopicPh.apply(this, arguments); try { if (topic && doc.querySelector('figure.bimg') && fixPhotos(doc)) { docDirty = true; flushDoc(); } } catch (_) { } return r; };
+window.phDbg = { fixPhotos: r => fixPhotos(r) };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
