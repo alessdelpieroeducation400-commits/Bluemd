@@ -1988,6 +1988,14 @@ body.editing .phl-t{display:none}
 .doc [data-d-component=row]>svg{flex:none}
 .doc [data-d-component=box] [data-d-component=caption]{margin:0}
 .doc [data-d-component=box][data-d-has-height]>[data-d-component=title]{line-height:1.15}
+/* V8.4.1 columnas (col) y tarjetas (card) de ChatGPT, con su alineación */
+.doc [data-d-component=col],.doc [data-d-component=card]{display:flex;flex-direction:column;min-width:0}
+.doc [data-d-component=col] [data-d-component=text],.doc [data-d-component=card] [data-d-component=text]{margin:0}
+.doc [data-d-component=col][data-d-align=center],.doc [data-d-component=box][data-d-align=center]{align-items:center;text-align:center}
+.doc [data-d-component=col][data-d-align=end]{align-items:flex-end;text-align:right}
+.doc [data-d-text-align=center]{text-align:center}
+.doc [data-d-text-align=end],.doc [data-d-text-align=right]{text-align:right}
+.doc [data-d-align=center]>svg.ico-in{display:block;margin:2px auto}
 
 html.dark .top{background:rgba(22,27,38,.92)}
 html.dark .pills{background:#22252C}
