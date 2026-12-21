@@ -9620,6 +9620,22 @@ function fixArrows(root) {
 const _cleanTheoryAr = cleanTheory; cleanTheory = function (roots) { const o = _cleanTheoryAr(roots); try { if (/[↓↑→←⬇⬆]/.test(o.html)) { const d = document.createElement('div'); d.innerHTML = o.html; if (fixArrows(d)) o.html = d.innerHTML; } } catch (_) { } return o; };
 const _openTopicAr = openTopic; openTopic = function () { const r = _openTopicAr.apply(this, arguments); try { if (topic && fixArrows(doc)) { docDirty = true; flushDoc(); } } catch (_) { } return r; };
 window.phDbg.fixArrows = r => fixArrows(r);
+/* V8.4.2 SingleFile guarda algunas fotos repetidas como variable CSS (content:var(--sf-img-N)) y deja un dibujo vacío en src */
+const _parseTheoryFileSf = parseTheoryFile; parseTheoryFile = function (text) {
+  const p = _parseTheoryFileSf(text);
+  try {
+    if (text.includes('--sf-img-')) {
+      const vars = {}; const re = /(--sf-img-\d+)\s*:\s*url\((["']?)(data:[^"')]+)\2\)/g; let m;
+      while ((m = re.exec(text))) vars[m[1]] = m[3];
+      p.doc.querySelectorAll('img[style*="--sf-img-"]').forEach(im => {
+        const v = (im.getAttribute('style').match(/var\((--sf-img-\d+)\)/) || [])[1];
+        if (v && vars[v]) { im.setAttribute('src', vars[v]); im.setAttribute('style', im.getAttribute('style').replace(/content\s*:\s*var\(--sf-img-\d+\)\s*(!important)?;?/g, '')); }
+      });
+    }
+  } catch (_) { }
+  return p;
+};
+window.phDbg.parse = t => parseTheoryFile(t);
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
