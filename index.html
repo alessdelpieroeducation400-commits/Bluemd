@@ -2646,6 +2646,10 @@ body.dragging-now,body.dragging-now *{cursor:grabbing!important;user-select:none
 .doc .bgal>figure.bimg .zoomable{width:100%!important;max-width:100%!important}
 .doc .bgal>figure.bimg img{width:100%!important;height:160px!important;object-fit:cover;border-radius:10px;display:block}
 .doc .bgal>figure.bimg figcaption{font-size:12.5px;padding:6px 4px}
+/* V8.4 columnas con flechas centradas */
+.doc .ctr{align-items:center!important;text-align:center!important}
+.doc .ctr *{text-align:center!important}
+.doc .ctr>*{align-self:stretch}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -9592,6 +9596,22 @@ function fixPhotos(root) {
 const _cleanTheoryPh = cleanTheory; cleanTheory = function (roots) { const o = _cleanTheoryPh(roots); try { if (o.html.includes('figure')) { const d = document.createElement('div'); d.innerHTML = o.html; if (fixPhotos(d)) o.html = d.innerHTML; } } catch (_) { } return o; };
 const _openTopicPh = openTopic; openTopic = function () { const r = _openTopicPh.apply(this, arguments); try { if (topic && doc.querySelector('figure.bimg') && fixPhotos(doc)) { docDirty = true; flushDoc(); } } catch (_) { } return r; };
 window.phDbg = { fixPhotos: r => fixPhotos(r) };
+/* V8.4 esquemas de ChatGPT con flechas (↓): centrar cada columna (flechas, proteína G, etc.) */
+KEEP_CLASS.push('ctr');
+function fixArrows(root) {
+  root = root || doc; let n = 0; const AR = /^[↓↑→←⬇⬆➜➔⟶↘↙⇣⇓|]$/;
+  root.querySelectorAll('p, span, div').forEach(e => {
+    if (e.children.length > 2 || !AR.test((e.textContent || '').trim())) return;
+    if (e.parentElement && AR.test((e.parentElement.textContent || '').trim()) && e.parentElement !== root) return; // solo el más externo
+    const col = e.parentElement && e.parentElement.closest('[data-d-direction="col"], [data-d-component="col"], [data-d-component="grid-item"], [data-d-component="box"]');
+    if (!col || col === root || !root.contains(col) || col.classList.contains('ctr') || col.textContent.length > 500 || col.querySelector('h1,h2,h3,table,.chart,.simblk,figure')) return;
+    col.classList.add('ctr'); n++;
+  });
+  return n;
+}
+const _cleanTheoryAr = cleanTheory; cleanTheory = function (roots) { const o = _cleanTheoryAr(roots); try { if (/[↓↑→←⬇⬆]/.test(o.html)) { const d = document.createElement('div'); d.innerHTML = o.html; if (fixArrows(d)) o.html = d.innerHTML; } } catch (_) { } return o; };
+const _openTopicAr = openTopic; openTopic = function () { const r = _openTopicAr.apply(this, arguments); try { if (topic && fixArrows(doc)) { docDirty = true; flushDoc(); } } catch (_) { } return r; };
+window.phDbg.fixArrows = r => fixArrows(r);
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
