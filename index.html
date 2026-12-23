@@ -1996,6 +1996,10 @@ body.editing .phl-t{display:none}
 .doc [data-d-text-align=center]{text-align:center}
 .doc [data-d-text-align=end],.doc [data-d-text-align=right]{text-align:right}
 .doc [data-d-align=center]>svg.ico-in{display:block;margin:2px auto}
+/* V8.4.3 en filas de ChatGPT, lo que tiene ancho propio (puntos de color, dibujos) no se estira */
+.doc [data-d-component=row]>[data-d-has-width]:not([style*="width:100%"]),.doc [data-d-component=row]>.zoomable,.doc [data-d-component=row]>img{flex:0 0 auto}
+.doc [data-d-component=row][data-d-align=start]{align-items:flex-start}
+.doc [data-d-component=row][data-d-align=start]>[data-d-has-width]{margin-top:.5em}
 
 html.dark .top{background:rgba(22,27,38,.92)}
 html.dark .pills{background:#22252C}
