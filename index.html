@@ -2662,6 +2662,49 @@ body.dragging-now,body.dragging-now *{cursor:grabbing!important;user-select:none
 .doc .ctr{align-items:center!important;text-align:center!important}
 .doc .ctr *{text-align:center!important}
 .doc .ctr>*{align-self:stretch}
+/* V8.5 ¿Qué estudio ahora? */
+.nowc{grid-column:span 12;border:1px solid color-mix(in srgb,var(--acc,#2563eb) 28%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#2563eb) 7%,var(--card,#fff)),var(--card,#fff) 60%)}
+.nowc .card-h{flex-wrap:wrap;margin-bottom:8px}.nowc .card-h h3{margin:2px 0 0}
+.now-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.now-s{display:flex;gap:10px;padding:12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);min-width:0}
+.now-s.ok{opacity:.75}
+.now-n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--acc,#2563eb);color:#fff}
+.now-s.ok .now-n{background:#16a34a}
+.now-b{min-width:0;flex:1}.now-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#667085)}
+.now-t{margin:6px 0 2px;display:grid;grid-template-columns:9px 1fr;column-gap:8px;align-items:start}.now-t i{width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:.45em}.now-t small{grid-column:2}
+.now-t b{font-size:15px;line-height:1.3}.now-t small{color:var(--muted,#667085);font-size:12px}
+.now-m{margin:4px 0 8px;font-size:13px;color:var(--muted,#667085);line-height:1.45}
+.now-a{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.now-a small{opacity:.8;margin-left:2px}
+.now-tip{font-size:12px;color:var(--muted,#667085);flex-basis:100%}
+.now-foot{margin:10px 0 0;font-size:12.5px;color:var(--muted,#667085)}
+@media (max-width:980px){.now-l{grid-template-columns:1fr}}
+/* V8.6 Jarvis */
+.jv-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#7dd3fc,#2563eb 55%,#0b1b4d);box-shadow:0 10px 28px rgba(37,99,235,.45),0 0 0 4px rgba(125,211,252,.18);display:grid;place-items:center;transition:transform .2s}
+.jv-fab:hover{transform:scale(1.06)}.jv-fab.on{transform:scale(.92)}
+.jv-orb{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#e0f2fe 0 22%,#38bdf8 40%,transparent 70%);box-shadow:0 0 14px #38bdf8,0 0 30px rgba(56,189,248,.6);animation:jvPulse 2.4s ease-in-out infinite}
+.jv-orb.sm{width:16px;height:16px;flex:0 0 16px}
+@keyframes jvPulse{50%{transform:scale(1.18);box-shadow:0 0 20px #38bdf8,0 0 44px rgba(56,189,248,.7)}}
+.jv-box{position:fixed;right:22px;bottom:92px;z-index:61;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 130px));display:none;flex-direction:column;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.28);overflow:hidden}
+.jv-box.on{display:flex}
+.jv-h{display:flex;align-items:center;gap:9px;padding:12px 12px 12px 16px;background:linear-gradient(135deg,#0b1b4d,#1d4ed8);color:#fff}.jv-h b{font-size:15px;letter-spacing:.02em}
+.jv-h .icon-btn{color:#fff;background:rgba(255,255,255,.12);border:0;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:14px}
+.jv-set{padding:10px 14px;display:grid;gap:8px;border-bottom:1px solid var(--line,#e5e7eb);font-size:13px}.jv-set label{display:grid;gap:4px}.jv-set .jv-ck{display:flex;align-items:center;gap:8px}
+.jv-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.jv-m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45}
+.jv-m.bot{align-self:flex-start;background:color-mix(in srgb,#2563eb 8%,var(--card,#fff));border:1px solid color-mix(in srgb,#2563eb 18%,transparent);border-bottom-left-radius:4px}
+.jv-m.me{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:4px}
+.jv-m ul{margin:6px 0;padding-left:0;list-style:none}.jv-ex li{padding:2px 0;color:var(--muted,#667085)}
+.jv-plan li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line,#e5e7eb)}.jv-plan li:last-child{border:0}.jv-plan time{font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px;min-width:86px;color:#1d4ed8}.jv-plan li.b time{color:#d92d20}
+.jv-note{margin:6px 0 0;font-size:12.5px;color:var(--muted,#667085)}
+.jv-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jv-q{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto}.jv-q .chip{white-space:nowrap;cursor:pointer;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff);border-radius:999px;padding:5px 10px;font-size:12.5px}
+.jv-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line,#e5e7eb)}.jv-in .inp{flex:1}
+.jv-bub{position:fixed;right:90px;bottom:30px;z-index:60;max-width:300px;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#0b1b4d;color:#fff;font-size:13.5px;line-height:1.4;box-shadow:0 12px 30px rgba(15,23,42,.3);opacity:0;transform:translateY(8px);transition:.35s;cursor:pointer}
+.jv-bub.on{opacity:1;transform:none}
+body.reading .jv-fab,body.reading .jv-box{display:none}
+@media (max-width:760px){.jv-fab{right:14px;bottom:78px;width:50px;height:50px}.jv-box{right:0;left:0;bottom:0;top:0;width:auto;height:auto;border-radius:0;z-index:70}.jv-bub{right:72px;bottom:86px}}
+html.dark .jv-m.bot{color:#e5e7eb}
+.jv-set[hidden]{display:none}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -9640,6 +9683,392 @@ const _parseTheoryFileSf = parseTheoryFile; parseTheoryFile = function (text) {
   return p;
 };
 window.phDbg.parse = t => parseTheoryFile(t);
+
+/* ---------- V8.5 "¿Qué estudio ahora?": BlueMD elige por ti ----------
+   1) Repaso del día (errores + flashcards que tocan hoy)
+   2) Tema ENCIB: primero la base de tu unidad de Veranito actual, luego lo que fallas, luego lo que más pesa
+   3) Unidad de Veranito que sigue (orden de la guía)
+   No guarda nada nuevo: todo se calcula con tu avance. */
+const NOW = { i: 0 };
+const verCy = () => Object.values(N).find(n => isMod(n) && n.mod === 'veranito' && !n.archived);
+function nowTemasInOrder(id) { const out = []; (function r(p) { kids(p).forEach(k => { if (k.archived) return; if (k.type === 'tema') out.push(k); else r(k.id); }); })(id); return out; }
+function nowW(t) { const c = upOf(t.id, 'curso'); return c ? (c.encibQ || EP_W[c.name] || 0) : 0; }
+function nowQs(id) { const d = tdOf(id); return ((d.quiz && d.quiz.preguntas) || []).length; }
+function nowAcc(id) { try { return epStats([N[id]]).acc; } catch (_) { return null; } }
+function nowDueCards() {
+  const out = [], now = Date.now();
+  Object.values(N).forEach(t => {
+    if (t.type !== 'tema' || !KV.has('td:' + t.id) || !erLive(t.id)) return;
+    const d = tdOf(t.id), cid = (upOf(t.id, 'curso') || {}).id;
+    (d.cards || []).forEach(c => { if (c.due && c.due <= now && !(c.fails > 0)) out.push({ key: `c:${t.id}:${c.id}`, k: 'c', c, tid: t.id, cid, w: 1 }); });
+  });
+  return out;
+}
+function nowUnit() { const v = verCy(); if (!v) return null; return nowTemasInOrder(v.id).find(t => t.status !== 2) || null; }
+function nowEncibList(unit) {
+  const enc = encibCy(); if (!enc) return [];
+  const mk = MK(), seen = new Set(), out = [];
+  const add = (t, why, tag) => { if (!t || seen.has(t.id)) return; seen.add(t.id); out.push({ t, why, tag }); };
+  const inEnc = t => t && upOf(t.id, 'ciclo') === enc;
+  if (unit && unit.links) {
+    unit.links.map(k => N[mk[k]]).filter(t => inEnc(t) && t.status !== 2 && domOf(t.id) < 2)
+      .sort((a, b) => (b.status === 1) - (a.status === 1) || nowW(b) - nowW(a))
+      .forEach(t => add(t, `Es la base de tu unidad "${unit.name}"`, 'base'));
+  }
+  const all = temasUnder(enc.id).map(t => ({ t, dm: domOf(t.id), w: nowW(t) }));
+  all.filter(x => x.dm === 0 || x.dm === 1).map(x => ({ ...x, acc: nowAcc(x.t.id) })).map(x => ({ ...x, sc: x.w * (x.dm === 0 ? 2 : 1) * (1.2 - (x.acc || 0) / 100) }))
+    .sort((a, b) => b.sc - a.sc).forEach(x => add(x.t, `Lo fallas${x.acc != null ? ` (acierto ${x.acc}%)` : ''}: refuérzalo`, 'ref'));
+  const used = epUsedBy();
+  all.filter(x => x.dm === -1 && x.t.status !== 2).map(x => ({ ...x, sc: x.w * (1 + Math.min(used[x.t.mk] || 0, 8) / 4) }))
+    .sort((a, b) => b.sc - a.sc).forEach(x => add(x.t, `Pesa ${x.w} preguntas en el ENCIB${used[x.t.mk] ? ` y lo usan ${used[x.t.mk]} unidades` : ''}`, 'new'));
+  return out;
+}
+function nowBtn(t, kind) {
+  const q = nowQs(t.id);
+  return q ? `<button class="btn sm pri" data-nowgo="banqueo:${t.id}">${ic('list', 'sm')}Empezar por las preguntas <small>${q}</small></button><button class="btn sm ghost" data-nowgo="tema:${t.id}">${ic('book', 'sm')}Teoría</button>`
+    : `<button class="btn sm pri" data-nowgo="tema:${t.id}">${ic('book', 'sm')}Abrir ${kind}</button><span class="now-tip">Aún sin preguntas: en el tema usa <b>Copiar prompt</b> y pide también las preguntas.</span>`;
+}
+function nowCardHtml() {
+  const enc = encibCy(), ver = verCy(); if (!enc && !ver) return '';
+  const T = erToday(), due = nowDueCards(), nErr = T.left.length, nDue = Math.min(due.length, 20);
+  const unit = nowUnit(), list = nowEncibList(unit); if (NOW.i >= list.length) NOW.i = 0;
+  const pick = list[NOW.i], uc = unit && upOf(unit.id, 'curso'), pc = pick && upOf(pick.t.id, 'curso');
+  const repDone = !nErr && !nDue;
+  const step = (n, cls, title, body) => `<li class="now-s ${cls}"><span class="now-n">${cls === 'ok' ? ic('check', 'sm') : n}</span><div class="now-b"><div class="now-h">${title}</div>${body}</div></li>`;
+  const s1 = step(1, repDone ? 'ok' : '', 'Repaso del día', repDone
+    ? `<p class="now-m">${T.done ? `Hecho: repasaste ${T.done} hoy.` : 'Hoy no tienes nada pendiente.'} Pasa al tema.</p>`
+    : `<p class="now-m">${[nErr ? `${nErr} error${nErr > 1 ? 'es' : ''} por corregir` : '', nDue ? `${nDue} flashcard${nDue > 1 ? 's' : ''} que tocan hoy` : ''].filter(Boolean).join(' y ')} · unos ${Math.max(5, Math.round((nErr * 1.2 + nDue * .5)))} min. Primero esto: así no se te olvida lo que ya estudiaste.</p><div class="now-a"><button class="btn sm pri" data-nowrep>${ic('bolt', 'sm')}Empezar repaso</button></div>`);
+  const s2 = enc ? step(2, '', 'Tema ENCIB', pick
+    ? `<p class="now-t" style="--c:${pc ? pc.color : 'var(--blue)'}"><i></i><b>${esc(pick.t.name)}</b><small>${esc(pc ? (MOD_TAG[pc.name] || pc.name) : '')}</small></p><p class="now-m">${esc(pick.why)}.</p><div class="now-a">${nowBtn(pick.t, 'tema')}${list.length > 1 ? `<button class="btn sm ghost" data-nowother title="Ver otra opción">${ic('repeat', 'sm')}Otro</button>` : ''}</div>`
+    : '<p class="now-m">¡Ya practicaste todos los temas ENCIB!</p>') : '';
+  const s3 = ver ? step(enc ? 3 : 2, '', 'Unidad del Veranito', unit
+    ? `<p class="now-t" style="--c:${uc ? uc.color : 'var(--teal)'}"><i></i><b>${esc(unit.name)}</b><small>${esc(uc ? uc.name : '')}</small></p><p class="now-m">${unit.status === 1 ? 'La dejaste a medias: termínala.' : 'Es la que sigue en tu guía.'}${pick && pick.tag === 'base' ? ' Hazla después del tema ENCIB.' : ''}</p><div class="now-a">${nowBtn(unit, 'unidad')}</div>`
+    : '<p class="now-m">¡Terminaste todas las unidades!</p>') : '';
+  return `<div class="card-h"><div><div class="eyebrow">BlueMD elige por ti</div><h3>${ic('target')}¿Qué estudio ahora?</h3></div><span style="flex:1"></span><button class="btn sm fs-go" data-focus title="Modo enfoque">${ic('clock', 'sm')}Enfocarme</button>${enc ? `<button class="btn sm ghost" data-encibpanel>${ic('target', 'sm')}Panel ENCIB</button>` : ''}</div>
+    <ol class="now-l">${s1}${s2}${s3}</ol>
+    <p class="now-foot">En cada tema: preguntas primero, luego solo la teoría de lo que fallas, flashcards solo de tus errores y otra ronda de preguntas. Meta: 60 a 75 min.</p>`;
+}
+function renderNow() {
+  let el = $('#nowCard'); const q = $('#qrow'); if (!q) return;
+  const h = nowCardHtml();
+  if (!h) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('section'); el.className = 'card nowc'; el.id = 'nowCard'; q.before(el); }
+  el.innerHTML = h;
+}
+const _homeQuickNow = homeQuick;
+homeQuick = function () { const r = _homeQuickNow.apply(this, arguments); try { renderNow(); } catch (err) { console.error(err); } return r; };
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-nowgo]');
+  if (g) { const [v, id] = g.dataset.nowgo.split(':'); go(v, { topic: id }); return; }
+  if (e.target.closest('[data-nowother]')) { NOW.i++; renderNow(); return; }
+  if (e.target.closest('[data-nowrep]')) {
+    const T = erToday(), due = nowDueCards(); shuffle(due);
+    const items = T.left.concat(due.slice(0, 20)); go('errores'); erStart(items, 'Repaso de hoy', 1);
+  }
+});
+window.nowDbg = { pick: () => { const u = nowUnit(); return { unit: u && u.name, list: nowEncibList(u).slice(0, 5).map(x => x.t.name + ' | ' + x.why) }; }, render: () => renderNow(), reset: () => { NOW.i = 0; } };
+
+/* ---------- V8.6 Jarvis: asistente que habla y al que le escribes ----------
+   Entiende frases comunes con reglas (sin internet, gratis): planificar el día, huecos libres,
+   exámenes nuevos o movidos, clases movidas o canceladas, rotas/turnos. Antes de cambiar algo pide confirmación.
+   Config localStorage 'bluemd-jv' {voz, hi, vname, rate, name}; chat KV 'jv:log' (local); agenda KV 'fx:jv-agenda' (se sincroniza). */
+const JV = { pend: null, open: false };
+const jvCfg = () => { try { return Object.assign({ voz: true, hi: true, vname: '', rate: 1.05, name: 'Jarvis' }, JSON.parse(localStorage.getItem('bluemd-jv') || '{}')); } catch (_) { return { voz: true, hi: true, vname: '', rate: 1.05, name: 'Jarvis' }; } };
+const jvSave = c => { try { localStorage.setItem('bluemd-jv', JSON.stringify(c)); } catch (_) { } };
+const jvAg = () => (KV.get('fx:jv-agenda') || []).filter(a => a.date >= todayKey());
+const jvHM = m => pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60);
+const jvMin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+const jvNowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const jvDay = k => { const d = new Date(k + 'T12:00'); return k === todayKey() ? 'hoy' : daysTo(d) === 1 ? 'mañana' : 'el ' + fmtLong(d); };
+const jvH12 = s => { const [h, m] = s.split(':').map(Number); return `${((h + 11) % 12) + 1}${m ? ':' + pad2(m) : ''} ${h < 12 ? 'de la mañana' : h < 19 ? 'de la tarde' : 'de la noche'}`; };
+
+/* ---- voz ---- */
+let jvVoices = [];
+function jvLoadVoices() { try { jvVoices = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); } catch (_) { } }
+try { jvLoadVoices(); speechSynthesis.onvoiceschanged = jvLoadVoices; } catch (_) { }
+function jvVoice() {
+  const c = jvCfg(); if (c.vname) { const v = jvVoices.find(v => v.name === c.vname); if (v) return v; }
+  const score = v => (/natural|online/i.test(v.name) ? 4 : 0) + (/es-(PE|MX|US|419)/i.test(v.lang) ? 2 : 0) + (/google/i.test(v.name) ? 1 : 0);
+  return jvVoices.slice().sort((a, b) => score(b) - score(a))[0] || null;
+}
+function jvSay(text) {
+  const c = jvCfg(); if (!c.voz || !window.speechSynthesis) return;
+  const t = String(text).replace(/<[^>]+>/g, ' ').replace(/[·•]/g, ',').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/\s+/g, ' ').trim(); if (!t) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.slice(0, 600)); const v = jvVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-PE'; u.rate = c.rate || 1; speechSynthesis.speak(u); } catch (_) { }
+}
+function jvChime() {
+  try { const A = new (window.AudioContext || window.webkitAudioContext)(), t = A.currentTime;
+    [[660, 0], [880, .12], [1320, .24]].forEach(([f, d]) => { const o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.12, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .35); o.connect(g).connect(A.destination); o.start(t + d); o.stop(t + d + .4); });
+    setTimeout(() => A.close(), 1200); } catch (_) { }
+}
+
+/* ---- lo que sabe de tu día ---- */
+function jvBusy(k) { // [{from,to,what}] de ese día: clases, evaluaciones con hora, agenda
+  const out = [];
+  liveCourses().forEach(c => { try { sessionsOn(c, k).forEach(x => { if (!x.cancel) out.push({ from: jvMin(x.s.from), to: jvMin(x.s.to), what: `${KINDS[x.s.kind] || 'Clase'} de ${c.name}${x.moved ? ' (movida)' : ''}` }); }); } catch (_) { } });
+  allEvents().forEach(({ c, e, at }) => { if (ymd(at) === k && e.at.length > 10 && e.status !== 'hecho' && e.status !== 'nohecho') { const f = at.getHours() * 60 + at.getMinutes(); out.push({ from: f, to: f + 90, what: `${(EVT[e.type] || EVT.otro).l}: ${e.title || c.name}`, ev: 1 }); } });
+  jvAg().filter(a => a.date === k).forEach(a => out.push({ from: jvMin(a.from || '07:00'), to: jvMin(a.to || a.from || '13:00') + (a.to ? 0 : 60), what: a.title }));
+  return out.sort((a, b) => a.from - b.from);
+}
+function jvTasks() {
+  const T = erToday(), due = nowDueCards(), rep = T.left.length + Math.min(due.length, 20), out = [];
+  if (rep) out.push({ n: 'Repaso del día', d: `${T.left.length ? T.left.length + ' errores' : ''}${T.left.length && due.length ? ' y ' : ''}${due.length ? Math.min(due.length, 20) + ' flashcards' : ''}`, min: Math.min(30, Math.max(10, Math.round(T.left.length * 1.2 + Math.min(due.length, 20) * .5))), act: 'rep' });
+  const unit = nowUnit(), pick = nowEncibList(unit)[0];
+  if (pick) out.push({ n: 'Tema ENCIB', d: pick.t.name, min: 70, act: 'tema:' + pick.t.id });
+  if (unit) out.push({ n: 'Unidad del Veranito', d: unit.name, min: 80, act: 'tema:' + unit.id });
+  out.push({ n: 'Flashcards o preguntas extra', d: 'lo que quieras reforzar', min: 20, act: 'go:errores' });
+  return out;
+}
+function jvActBtn(act, label) { return `<button class="btn sm ghost jv-act" data-jvact="${esc(act)}">${esc(label)}</button>`; }
+
+function jvPlan() {
+  const k = todayKey(), now = Math.ceil(jvNowMin() / 5) * 5, end = 23 * 60, busy = jvBusy(k);
+  const soon = allEvents().filter(({ e, at }) => at > new Date() && daysTo(at) <= 7 && e.status !== 'hecho' && e.status !== 'nohecho').slice(0, 3);
+  const lines = [], btns = [];
+  if (now >= 22 * 60 + 30) {
+    const t = jvTasks()[0];
+    return { html: `Ya es tarde. Hoy haz solo <b>${t && t.act === 'rep' ? 'el repaso del día' : '10 flashcards'}</b> (15 min) y a dormir: dormir también es estudiar.${t && t.act === 'rep' ? '<div class="jv-acts">' + jvActBtn('rep', 'Empezar repaso') + '</div>' : ''}`, say: 'Ya es tarde. Haz solo el repaso corto y descansa. Dormir también es estudiar.' };
+  }
+  let free = [], cur = now;
+  busy.filter(b => b.to > now).forEach(b => { if (b.from - cur >= 20) free.push([cur, b.from]); cur = Math.max(cur, b.to + 10); });
+  if (end - cur >= 20) free.push([cur, end]);
+  const tasks = jvTasks(), plan = [];
+  let ti = 0;
+  free.forEach(([a, b]) => {
+    let t0 = a;
+    while (ti < tasks.length && b - t0 >= 20) {
+      const t = tasks[ti], len = Math.min(t.min, b - t0);
+      plan.push({ from: t0, to: t0 + len, t, part: len < t.min }); t0 += len + (len >= 60 ? 15 : 5);
+      if (len < t.min) { t.min -= len; break; } ti++;
+    }
+  });
+  const items = [...busy.filter(b => b.to > now).map(b => ({ from: b.from, to: b.to, txt: `<b>${esc(b.what)}</b>`, busy: 1 })), ...plan.map(p => ({ from: p.from, to: p.to, txt: `${esc(p.t.n)}${p.part ? ' (empieza)' : ''} · <span class="muted">${esc(p.t.d)}</span>`, act: p.t.act }))].sort((x, y) => x.from - y.from);
+  plan.forEach(p => { if (p.t.act && !btns.some(b => b.includes(p.t.act))) btns.push(jvActBtn(p.t.act, p.t.act === 'rep' ? 'Empezar repaso' : p.t.n.startsWith('Tema') ? 'Abrir tema ENCIB' : p.t.n.startsWith('Unidad') ? 'Abrir unidad' : 'Ir a flashcards')); });
+  const head = busy.length ? `Hoy tienes ${busy.length} cosa${busy.length > 1 ? 's' : ''} fija${busy.length > 1 ? 's' : ''}. Te armé el resto:` : 'Hoy no tienes clases ni compromisos. Te armé el día:';
+  const ul = items.length ? `<ul class="jv-plan">${items.map(i => `<li class="${i.busy ? 'b' : ''}"><time>${jvHM(i.from)}–${jvHM(i.to)}</time><span>${i.txt}</span></li>`).join('')}</ul>` : '<p>No te queda tiempo libre hoy. Aprovecha los huecos con flashcards.</p>';
+  const ex = soon.length ? `<p class="jv-note">Se viene: ${soon.map(({ c, e, at }) => `${esc((EVT[e.type] || EVT.otro).l)} de ${esc(c.name)} ${whenTxt(at)}`).join('; ')}.</p>` : '';
+  const first = plan[0];
+  const say = `${head.replace(':', '.')} ${first ? `Empieza a las ${jvH12(jvHM(first.from))} con ${first.t.n === 'Repaso del día' ? 'el repaso del día' : first.t.n.toLowerCase() + ', ' + first.t.d}.` : ''} ${soon.length ? 'Ojo, ' + soon.map(({ c, e, at }) => `${(EVT[e.type] || EVT.otro).l} de ${c.name} ${whenTxt(at)}`).join(', ') + '.' : ''}`;
+  return { html: `${head}${ul}${ex}${btns.length ? `<div class="jv-acts">${btns.join('')}</div>` : ''}`, say };
+}
+function jvGap(min) {
+  const tasks = jvTasks(), rep = tasks.find(t => t.act === 'rep'), enc = tasks.find(t => t.n === 'Tema ENCIB');
+  let html, say, act;
+  if (min <= 15) { html = `Con ${min} minutos: <b>${rep ? 'parte del repaso del día' : '10 flashcards'}</b>. Rápido y sin abrir teoría.`; act = rep ? ['rep', 'Empezar repaso'] : ['go:errores', 'Ir a flashcards']; }
+  else if (min <= 40) { html = rep ? `Con ${min} minutos haz <b>el repaso del día</b> (${rep.d}, unos ${rep.min} min).` : enc ? `Con ${min} minutos haz <b>10 preguntas</b> de ${esc(enc.d)} y revisa solo lo que falles.` : 'Haz un bloque de flashcards.'; act = rep ? ['rep', 'Empezar repaso'] : enc ? [enc.act.replace('tema:', 'banq:'), 'Ir a las preguntas'] : ['go:errores', 'Flashcards']; }
+  else if (min <= 80) { html = `Con ${min} minutos te alcanza para <b>un tema ENCIB completo</b>${enc ? `: ${esc(enc.d)}` : ''}. Preguntas primero, teoría solo de lo que falles.`; act = enc ? [enc.act, 'Abrir tema'] : ['rep', 'Repaso']; }
+  else { html = `Con ${min} minutos: <b>tema ENCIB</b>${enc ? ` (${esc(enc.d)})` : ''} y luego empiezas la unidad del Veranito. Haz una pausa de 10 min entre los dos.`; act = enc ? [enc.act, 'Abrir tema'] : ['rep', 'Repaso']; }
+  say = html.replace(/<[^>]+>/g, '');
+  return { html: `${html}<div class="jv-acts">${jvActBtn(act[0], act[1])}</div>`, say };
+}
+
+/* ---- leer fechas, horas y duraciones ---- */
+const JV_N = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20, treinta: 30, cuarenta: 40, cuarentaicinco: 45, cincuenta: 50 };
+const JV_M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const JV_D = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+function jvDates(t) { // fechas en el orden en que aparecen
+  const out = [], base = new Date(); base.setHours(12, 0, 0, 0);
+  const add = (i, d) => out.push({ i, k: ymd(d) });
+  const plus = n => { const d = new Date(base); d.setDate(d.getDate() + n); return d; };
+  let m;
+  const re1 = /\bpasado manana\b/g; while ((m = re1.exec(t))) add(m.index, plus(2));
+  const re2 = /(?<!pasado |la |por la |en la |de la )\bmanana\b/g; while ((m = re2.exec(t))) { if (!/pasado $/.test(t.slice(0, m.index))) add(m.index, plus(1)); }
+  const re3 = /\bhoy\b/g; while ((m = re3.exec(t))) add(m.index, base);
+  const re4 = new RegExp(`\\b(${JV_D.join('|')})\\b`, 'g'); while ((m = re4.exec(t))) { const wd = JV_D.indexOf(m[1]), now = (base.getDay() + 6) % 7; add(m.index, plus(((wd - now + 7) % 7) || 7)); }
+  const re5 = new RegExp(`\\b(\\d{1,2})\\s*(?:de\\s+)?(${JV_M.join('|')})\\b`, 'g'); while ((m = re5.exec(t))) { const d = new Date(base.getFullYear(), JV_M.indexOf(m[2]), +m[1], 12); if (d < plus(-1)) d.setFullYear(d.getFullYear() + 1); add(m.index, d); }
+  const re6 = /\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{2,4}))?\b/g; while ((m = re6.exec(t))) { let y = m[3] ? +m[3] : base.getFullYear(); if (y < 100) y += 2000; const d = new Date(y, +m[2] - 1, +m[1], 12); if (!m[3] && d < plus(-1)) d.setFullYear(y + 1); add(m.index, d); }
+  const re7 = /\b(?:el|para el|del)\s+(\d{1,2})\b(?!\s*(?:de\s+(?:la|los)|:|h\b|hrs|am|pm|a\.|p\.|min|horas?|de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)))/g;
+  while ((m = re7.exec(t))) { if (out.some(o => Math.abs(o.i - m.index) < 12)) continue; const n = +m[1]; if (n < 1 || n > 31) continue; let d = new Date(base.getFullYear(), base.getMonth(), n, 12); if (d < plus(0)) d = new Date(base.getFullYear(), base.getMonth() + 1, n, 12); add(m.index, d); }
+  return out.sort((a, b) => a.i - b.i).map(o => o.k);
+}
+function jvHour(h, mi, suf, ctx) {
+  h = +h; mi = +(mi || 0); suf = suf || '';
+  if (/pm|p\.m|tarde|noche/.test(suf) && h < 12) h += 12;
+  else if (/am|a\.m|manana|madrugada/.test(suf)) { if (h === 12) h = 0; }
+  else if (!suf && h >= 1 && h <= 6 && ctx !== 'agenda') h += 12; // "a las 4" para clases/exámenes = 4 p. m.
+  return h < 24 && mi < 60 ? pad2(h) + ':' + pad2(mi) : null;
+}
+function jvTimes(t, ctx) {
+  const S = '(a\\.?\\s?m\\.?|p\\.?\\s?m\\.?|am|pm|de la manana|de la tarde|de la noche|de la madrugada|hrs?|h)?';
+  let m = new RegExp(`\\bde(?:sde)?\\s+(?:las\\s+)?(\\d{1,2})(?:[:.](\\d{2}))?\\s*${S}\\s*(?:a|hasta)\\s+(?:las\\s+)?(\\d{1,2})(?:[:.](\\d{2}))?\\s*${S}`).exec(t);
+  if (m) { const s2 = m[6] || m[3]; let a = jvHour(m[1], m[2], m[3] || (m[6] && +m[1] <= +m[4] ? m[6] : ''), ctx), b = jvHour(m[4], m[5], s2, ctx); if (a && b && b < a && !m[6]) b = jvHour(+m[4] + 12, m[5], 'x', ctx); return { from: a, to: b }; }
+  m = new RegExp(`\\b(?:a\\s+las?|para\\s+las?|desde\\s+las?|las)\\s+(\\d{1,2})(?:[:.](\\d{2}))?\\s*${S}`).exec(t) || new RegExp(`\\b(\\d{1,2})[:.](\\d{2})\\s*${S}`).exec(t) || /\b(\d{1,2})()\s*(am|pm|a\.m\.|p\.m\.)/.exec(t);
+  if (m) return { from: jvHour(m[1], m[2], m[3], ctx) };
+  m = /\b(?:a\s+las?|las)\s+(una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\b(?:\s+(y media|y cuarto))?\s*(de la manana|de la tarde|de la noche)?/.exec(t);
+  if (m) return { from: jvHour(JV_N[m[1]], m[2] === 'y media' ? 30 : m[2] ? 15 : 0, m[3], ctx) };
+  return {};
+}
+function jvDur(t) {
+  let m = /\bhora y media\b/.exec(t); if (m) return /\b(\d+|dos|tres)\s+horas? y media/.test(t) ? (+(t.match(/\b(\d+|dos|tres)\s+horas? y media/)[1]) || JV_N[t.match(/\b(\d+|dos|tres)\s+horas? y media/)[1]]) * 60 + 30 : 90;
+  m = /\b(\d+|media|una|un|dos|tres|cuatro|cinco|diez|quince|veinte|treinta|cuarenta|cincuenta)\s*(horas?|hrs?|h\b|minutos?|mins?|m\b)/.exec(t);
+  if (!m) return null; const n = m[1] === 'media' ? .5 : (+m[1] || JV_N[m[1]]); return /^h/.test(m[2]) ? Math.round(n * 60) : n;
+}
+function jvCourse(t) {
+  const STOP = new Set(['de', 'del', 'la', 'las', 'los', 'y', 'e', 'en', 'para', 'con', 'curso', 'clase', 'clases', 'unidad', 'ii', 'iii', 'iv', 'i', 'examen', 'tengo', 'manana', 'hora', 'horas', 'pasado', 'programo', 'reprogramaron', 'movieron', 'cambiaron']);
+  const tw = t.split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !STOP.has(w));
+  const sc = liveCourses().map(c => { const ws = fold(c.name).split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !STOP.has(w)); const hit = tw.filter(w => ws.some(ct => ct.startsWith(w.slice(0, 5)) || (w.length >= 5 && ct.includes(w)) || (ct.length >= 5 && w.startsWith(ct.slice(0, 5))))).length; return { c, hit }; }).filter(x => x.hit).sort((a, b) => b.hit - a.hit);
+  return sc.length && (sc.length === 1 || sc[0].hit > sc[1].hit) ? sc[0].c : null;
+}
+function jvEvType(t) { return /\bpre ?test|pretest\b/.test(t) ? 'pretest' : /\bpost ?test|postest|pos test\b/.test(t) ? 'postest' : /\bpractica calificada|\bpractica\b|\bpc\b/.test(t) ? 'practica' : /\bexamen|parcial|final|evaluacion\b/.test(t) ? 'examen' : 'otro'; }
+
+/* ---- entender el mensaje ---- */
+function jvUnderstand(raw) {
+  const t = fold(raw).replace(/\s+/g, ' ').trim();
+  if (JV.pend) { const r = jvFill(t); if (r) return r; }
+  if (/^(hola|holi|oye|buenas|hey|ey)\W*$/.test(t)) return { html: `Hola, ${esc(homeName())}. ¿Planifico tu día o tienes un hueco libre?`, say: `Hola, ${homeName()}. ¿Planifico tu día?` };
+  if (/\b(gracias|grax|ok|listo|dale)\b/.test(t) && t.length < 25) return { html: 'De nada. Aquí estoy.', say: 'De nada.' };
+  const dur = jvDur(t);
+  if (/\b(hueco|libre|tiempo libre|ventana)\b/.test(t) || (/\btengo\b/.test(t) && dur && !/\b(clase|examen|rota|turno|guardia)\b/.test(t))) return dur ? jvGap(dur) : (JV.pend = { k: 'gap' }, { html: '¿Cuántos minutos tienes?', say: '¿Cuántos minutos tienes?' });
+  if (/\b(rota|rotacion|guardia|turno|hospital|internado|practicas? hospitalarias?)\b/.test(t) && !/\bexamen\b/.test(t)) return jvAgendaDraft(t);
+  if (/\b(examen|parcial|final|pre ?test|post ?test|postest|practica calificada|pc|evaluacion)\b/.test(t)) return jvEventDraft(t);
+  if (/\bclases?\b/.test(t) && /\b(no hay|no habra|cancel|suspend|se cayo|no hubo)/.test(t)) return jvClassDraft(t, true);
+  if (/\bclases?\b/.test(t) && /\b(reprogram|movi|cambi|pas[oa]|corri|adelant|atras|ser[aá]|es a las|a las|para las)/.test(t)) return jvClassDraft(t, false);
+  if (/\b(planifica|planea|plan|organiza|me levante|me desperte|recien me|buenos dias|que me toca|que hago|que estudio|mi dia|agenda de hoy)\b/.test(t)) return jvPlan();
+  if (/\b(ayuda|que puedes|como te uso)\b/.test(t)) return jvHelp();
+  return Object.assign(jvHelp(), { html: 'No te entendí bien. Prueba con frases así:' + jvHelp().html.replace(/^[^<]*/, '') });
+}
+function jvHelp() {
+  return { html: `Puedo ayudarte con esto:<ul class="jv-ex"><li>"Recién me levanto, planifica mi día"</li><li>"Tengo un hueco de 30 min"</li><li>"Mi clase de Farmacología la movieron a las 4 pm"</li><li>"Hoy no hay clase de Patología"</li><li>"El examen de Inmunología es el 15 de enero a las 3 pm"</li><li>"Tengo rota mañana de 7 a 1"</li></ul>`, say: 'Dime qué pasó con tus clases o exámenes, o pídeme que planifique tu día.' };
+}
+function jvAsk(k, data, html, say) { JV.pend = { k, data }; return { html, say: say || html.replace(/<[^>]+>/g, '') }; }
+function jvCourseChips() { return `<div class="jv-acts">${liveCourses().slice(0, 12).map(c => `<button class="btn sm ghost" data-jvcourse="${c.id}">${esc(c.name)}</button>`).join('')}</div>`; }
+function jvFill(t) {
+  const P = JV.pend; JV.pend = null;
+  if (P.k === 'gap') { const d = jvDur(t) || (+(t.match(/\d+/) || [])[0]); if (d) return jvGap(d); return null; }
+  const D = P.data;
+  if (!P.need && (P.k === 'ev' || P.k === 'cls')) { const c = t.split(' ').length <= 5 && jvCourse(t); if (!c) return null; D.cid = c.id; }
+  if (P.need === 'time') { const tm = jvTimes(t, P.k === 'agenda' ? 'agenda' : ''); if (tm.from) { D.from = tm.from; if (tm.to) D.to = tm.to; } else return null; }
+  if (P.need === 'date') { const ds = jvDates(t); if (ds.length) D.date = ds[0]; else return null; }
+  return P.k === 'ev' ? jvEventDraft('', D) : P.k === 'cls' ? jvClassDraft('', D.cancel, D) : jvAgendaDraft('', D);
+}
+function jvConfirm(kind, D, html, say) { JV.draft = { kind, D }; return { html: `${html}<div class="jv-acts"><button class="btn sm pri" data-jvok>Guardar</button><button class="btn sm ghost" data-jvno>Cancelar</button></div>`, say }; }
+
+function jvEventDraft(t, D) {
+  D = D || { type: jvEvType(t), cid: (jvCourse(t) || {}).id, date: jvDates(t)[0], from: jvTimes(t).from, move: /\b(reprogram|movi|cambi|pas[oa]|corri|postterg|posterg|adelant|se program|ahora es|ahora sera)/.test(t) };
+  if (!D.cid) return jvAsk('ev', D, `¿De qué curso es el ${esc((EVT[D.type] || EVT.otro).l.toLowerCase())}?${jvCourseChips()}`, '¿De qué curso es?');
+  if (!D.date) { JV.pend = { k: 'ev', data: D, need: 'date' }; return { html: '¿Qué día es? Por ejemplo: "el 15 de enero" o "el viernes".', say: '¿Qué día es?' }; }
+  const c = N[D.cid], E = evsOf(c).filter(e => e.status !== 'hecho' && e.status !== 'nohecho' && (e.type === D.type || D.type === 'otro')).sort((a, b) => atOf(a) - atOf(b));
+  const old = D.move && E.find(e => atOf(e) >= new Date(Date.now() - 2 * DAY)) || null; D.old = old ? old.id : null;
+  const when = `${jvDay(D.date)}${D.from ? ', a las ' + jvH12(D.from) : ''}`, lab = (EVT[D.type] || EVT.otro).l;
+  return jvConfirm('ev', D, old ? `Muevo <b>${esc(old.title || lab)}</b> de ${esc(c.name)} para <b>${esc(when)}</b>. ¿Lo guardo?` : `Agrego <b>${esc(lab)}</b> de ${esc(c.name)} <b>${esc(when)}</b>. ¿Lo guardo?`, `${old ? 'Muevo' : 'Agrego'} ${lab} de ${c.name}, ${when}. ¿Lo guardo?`);
+}
+function jvClassDraft(t, cancel, D) {
+  if (!D) { const ds = jvDates(t); D = { cancel, cid: (jvCourse(t) || {}).id, date: ds[0] || null, to: ds[1] || null, from: jvTimes(t).from }; }
+  if (!D.cid) return jvAsk('cls', D, `¿Qué clase? ${jvCourseChips()}`, '¿De qué curso es la clase?');
+  const c = N[D.cid];
+  if (!slotsOf(c).length) { return { html: `${esc(c.name)} todavía no tiene horario de clases. Agrégalo en el panel del curso y luego te ayudo a moverlas.`, say: 'Ese curso aún no tiene horario.' }; }
+  let k = D.date, ses = null;
+  for (let i = 0; i < 8 && !ses; i++) { const d = new Date((k || todayKey()) + 'T12:00'); if (!k) d.setDate(d.getDate() + i); else if (i) break; const kk = ymd(d); const s = sessionsOn(c, kk).filter(x => !x.cancel && !x.moved); if (s.length) { ses = s[0]; k = kk; } }
+  if (!ses) return { html: `No encontré una clase de ${esc(c.name)} ${D.date ? 'ese día' : 'en los próximos días'}. Revisa el horario del curso.`, say: 'No encontré esa clase.' };
+  D.date = k; D.slot = ses.s.id;
+  if (cancel) return jvConfirm('cls', D, `Marco que <b>no hay clase</b> de ${esc(c.name)} ${esc(jvDay(k))} (${ses.s.from}–${ses.s.to}). ¿Lo guardo?`, `Marco que no hay clase de ${c.name} ${jvDay(k)}. ¿Lo guardo?`);
+  if (!D.from) { JV.pend = { k: 'cls', data: D, need: 'time' }; return { html: `¿A qué hora será la clase de ${esc(c.name)}?`, say: '¿A qué hora será?' }; }
+  const len = jvMin(ses.s.to) - jvMin(ses.s.from), tgt = D.to || k; D.newTo = jvHM(jvMin(D.from) + len); D.tgt = tgt;
+  return jvConfirm('cls', D, `Muevo la clase de ${esc(c.name)} de ${esc(jvDay(k))} (${ses.s.from}) a <b>${esc(jvDay(tgt))}, de ${D.from} a ${D.newTo}</b>. Solo ese día; tu horario semanal no cambia. ¿Lo guardo?`, `Muevo la clase de ${c.name} a ${jvDay(tgt)} a las ${jvH12(D.from)}. ¿Lo guardo?`);
+}
+function jvAgendaDraft(t, D) {
+  if (!D) { const tm = jvTimes(t, 'agenda'), w = (t.match(/\b(rota|rotacion|guardia|turno|internado)\b/) || [])[1] || 'rota'; D = { title: { rota: 'Rotación', rotacion: 'Rotación', guardia: 'Guardia', turno: 'Turno', internado: 'Internado' }[w] || 'Rotación', date: jvDates(t)[0] || null, from: tm.from || null, to: tm.to || null }; }
+  if (!D.date) { JV.pend = { k: 'agenda', data: D, need: 'date' }; return { html: `¿Qué día es la ${esc(D.title.toLowerCase())}?`, say: '¿Qué día?' }; }
+  if (!D.from) { JV.pend = { k: 'agenda', data: D, need: 'time' }; return { html: `¿De qué hora a qué hora? Por ejemplo: "de 7 a 1".`, say: '¿De qué hora a qué hora?' }; }
+  return jvConfirm('ag', D, `Anoto <b>${esc(D.title)}</b> ${esc(jvDay(D.date))} de ${D.from}${D.to ? ' a ' + D.to : ''}. Lo tendré en cuenta al planificar tu día. ¿Lo guardo?`, `Anoto ${D.title} ${jvDay(D.date)} desde las ${jvH12(D.from)}. ¿Lo guardo?`);
+}
+function jvCommit() {
+  const X = JV.draft; JV.draft = null; if (!X) return null; const D = X.D;
+  if (X.kind === 'ev') {
+    const c = N[D.cid]; c.evs = evsOf(c); const at = D.date + (D.from ? 'T' + D.from : '');
+    if (D.old) { const e = c.evs.find(e => e.id === D.old); if (e) e.at = at; }
+    else c.evs.push({ id: uid(), type: D.type, title: `${(EVT[D.type] || EVT.otro).l} · ${c.name}`, at, cover: [], status: 'pend', score: null, note: 'Agregado por ' + jvCfg().name });
+    saveNodes(); try { refreshAll(); } catch (_) { }
+    return { html: `Listo, guardado en tu Calendario.${D.old ? ' Si cambió lo que abarca, revísalo ahí.' : ' Puedes marcar qué temas abarca en el Calendario.'}<div class="jv-acts">${jvActBtn('go:calendario', 'Ver Calendario')}</div>`, say: 'Listo, guardado.' };
+  }
+  if (X.kind === 'cls') {
+    const c = N[D.cid]; c.slotEx = exOf(c).filter(x => !(x.slot === D.slot && x.date === D.date));
+    c.slotEx.push(D.cancel ? { id: uid(), slot: D.slot, date: D.date } : { id: uid(), slot: D.slot, date: D.date, to: { date: D.tgt, from: D.from, to: D.newTo } });
+    saveNodes(); try { refreshAll(); } catch (_) { }
+    return { html: 'Listo, ya está en tu Calendario.', say: 'Listo.' };
+  }
+  const ag = KV.get('fx:jv-agenda') || []; ag.push({ id: uid(), title: D.title, date: D.date, from: D.from, to: D.to }); KV.put('fx:jv-agenda', ag.filter(a => a.date >= ymd(new Date(Date.now() - 7 * DAY))));
+  return { html: 'Anotado. Cuando me pidas planificar ese día, lo tendré en cuenta.', say: 'Anotado.' };
+}
+
+/* ---- ventana del chat ---- */
+const jvFab = document.createElement('button'); jvFab.id = 'jvFab'; jvFab.className = 'jv-fab'; jvFab.title = 'Tu asistente'; jvFab.innerHTML = `<span class="jv-orb"></span>`;
+const jvBox = document.createElement('section'); jvBox.id = 'jvBox'; jvBox.className = 'jv-box';
+document.body.append(jvFab, jvBox);
+const jvLog = () => KV.get('jv:log') || [];
+function jvPush(who, html) { const L = jvLog(); L.push({ who, html, at: Date.now() }); KV.put('jv:log', L.slice(-60)); jvRenderMsgs(); }
+function jvRenderMsgs() {
+  const m = $('#jvMsgs'); if (!m) return;
+  m.innerHTML = jvLog().map((x, i, a) => `<div class="jv-m ${x.who}">${x.who === 'me' ? esc(x.html) : x.html}</div>`).join('');
+  m.querySelectorAll('.jv-m.bot:not(:last-child) .jv-acts [data-jvok], .jv-m.bot:not(:last-child) .jv-acts [data-jvno]').forEach(b => b.closest('.jv-acts').remove());
+  m.scrollTop = m.scrollHeight;
+}
+function jvRender() {
+  const c = jvCfg();
+  jvBox.innerHTML = `<header class="jv-h"><span class="jv-orb sm"></span><b>${esc(c.name)}</b><span style="flex:1"></span><button class="icon-btn" id="jvVoz" title="${c.voz ? 'Silenciar voz' : 'Activar voz'}">${c.voz ? '🔊' : '🔇'}</button><button class="icon-btn" id="jvSet" title="Ajustes">⚙</button><button class="icon-btn" id="jvX" title="Cerrar">✕</button></header>
+  <div class="jv-set" id="jvSetP" hidden>
+    <label>Nombre <input class="inp" id="jvName" value="${esc(c.name)}" maxlength="20"></label>
+    <label>Voz <select class="inp" id="jvVn"><option value="">Automática</option>${jvVoices.map(v => `<option ${v.name === c.vname ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>
+    <label>Velocidad <input type="range" id="jvRate" min="0.8" max="1.4" step="0.05" value="${c.rate}"></label>
+    <label class="jv-ck"><input type="checkbox" id="jvHi" ${c.hi ? 'checked' : ''}> Sonido y saludo al entrar</label>
+    <div class="jv-acts"><button class="btn sm ghost" id="jvTry">Probar voz</button><button class="btn sm ghost" id="jvClr">Borrar chat</button></div>
+  </div>
+  <div class="jv-msgs" id="jvMsgs"></div>
+  <div class="jv-q">${['Planifica mi día', 'Tengo 30 min', '¿Qué me toca?', 'Ayuda'].map(q => `<button class="chip" data-jvq="${q}">${q}</button>`).join('')}</div>
+  <form class="jv-in" id="jvForm"><input class="inp" id="jvTxt" placeholder="Escríbele a ${esc(c.name)}…" autocomplete="off"><button class="btn pri" type="submit">Enviar</button></form>`;
+  jvRenderMsgs();
+}
+function jvOpen(on) {
+  JV.open = on == null ? !JV.open : on; jvBox.classList.toggle('on', JV.open); jvFab.classList.toggle('on', JV.open);
+  if (JV.open) { jvRender(); if (!jvLog().length) jvPush('bot', `Hola, ${esc(homeName())}. Soy ${esc(jvCfg().name)}. Dime qué pasó con tus clases o exámenes, o pídeme que planifique tu día.`); setTimeout(() => { const i = $('#jvTxt'); if (i && matchMedia('(pointer:fine)').matches) i.focus(); }, 50); }
+}
+function jvSend(text) {
+  text = String(text || '').trim(); if (!text) return; jvPush('me', text);
+  let r; try { r = jvUnderstand(text); } catch (err) { console.error(err); r = { html: 'Algo falló al entender eso. Prueba de otra forma.', say: '' }; }
+  if (r) { jvPush('bot', r.html); jvSay(r.say || r.html); }
+}
+jvFab.addEventListener('click', () => jvOpen());
+jvBox.addEventListener('submit', e => { e.preventDefault(); const i = $('#jvTxt'); jvSend(i.value); i.value = ''; i.focus(); });
+jvBox.addEventListener('click', e => {
+  const q = e.target.closest('[data-jvq]'); if (q) return jvSend(q.dataset.jvq);
+  if (e.target.closest('#jvX')) return jvOpen(false);
+  if (e.target.closest('#jvVoz')) { const c = jvCfg(); c.voz = !c.voz; jvSave(c); if (!c.voz) try { speechSynthesis.cancel(); } catch (_) { } return jvRender(); }
+  if (e.target.closest('#jvSet')) { const p = $('#jvSetP'); p.hidden = !p.hidden; return; }
+  if (e.target.closest('#jvTry')) return jvSay(`Hola, ${homeName()}. Así sueno.`);
+  if (e.target.closest('#jvClr')) { KV.put('jv:log', []); return jvRenderMsgs(); }
+  const co = e.target.closest('[data-jvcourse]'); if (co && JV.pend) { const P = JV.pend; JV.pend = null; P.data.cid = co.dataset.jvcourse; jvPush('me', N[co.dataset.jvcourse].name); const r = P.k === 'ev' ? jvEventDraft('', P.data) : jvClassDraft('', P.data.cancel, P.data); jvPush('bot', r.html); jvSay(r.say); return; }
+  if (e.target.closest('[data-jvok]')) { const r = jvCommit(); if (r) { jvPush('bot', r.html); jvSay(r.say); } return; }
+  if (e.target.closest('[data-jvno]')) { JV.draft = null; jvPush('bot', 'Ok, no guardé nada.'); return; }
+  const a = e.target.closest('[data-jvact]'); if (a) {
+    const v = a.dataset.jvact;
+    if (v === 'rep') { const T = erToday(), due = nowDueCards(); shuffle(due); go('errores'); erStart(T.left.concat(due.slice(0, 20)), 'Repaso de hoy', 1); }
+    else if (v.startsWith('tema:')) { const id = v.slice(5); go(nowQs(id) ? 'banqueo' : 'tema', { topic: id }); }
+    else if (v.startsWith('banq:')) go('banqueo', { topic: v.slice(5) });
+    else if (v.startsWith('go:')) go(v.slice(3));
+    if (matchMedia('(max-width:760px)').matches) jvOpen(false);
+  }
+});
+jvBox.addEventListener('change', e => {
+  const c = jvCfg();
+  if (e.target.id === 'jvVn') c.vname = e.target.value; if (e.target.id === 'jvRate') c.rate = +e.target.value; if (e.target.id === 'jvHi') c.hi = e.target.checked;
+  if (e.target.id === 'jvName') c.name = e.target.value.trim() || 'Jarvis';
+  jvSave(c); if (e.target.id === 'jvName') jvRender();
+});
+/* sonido + saludo al entrar: tras tu primer toque (el navegador no deja sonar antes) */
+function jvGreetText() {
+  const h = new Date().getHours(), sal = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches', t = jvTasks();
+  const rep = t.find(x => x.act === 'rep'), enc = t.find(x => x.n === 'Tema ENCIB');
+  return `${sal}, ${homeName()}. ${rep ? `Primero el repaso: ${rep.d}. ` : ''}${enc ? `Luego el tema ${enc.d}.` : ''}`;
+}
+let jvHiDone = false; try { jvHiDone = sessionStorage.getItem('bluemd-jv-hi') === '1'; } catch (_) { }
+function jvHello(force) {
+  if (!force && (jvHiDone || !jvCfg().hi || /nogreet/.test(location.search))) return; jvHiDone = true; try { sessionStorage.setItem('bluemd-jv-hi', '1'); } catch (_) { }
+  const txt = jvGreetText(); jvChime(); setTimeout(() => jvSay(txt), 650);
+  const b = document.createElement('div'); b.className = 'jv-bub'; b.textContent = txt; document.body.append(b); setTimeout(() => b.classList.add('on'), 30); setTimeout(() => { b.classList.remove('on'); setTimeout(() => b.remove(), 400); }, 7000);
+  b.addEventListener('click', () => { b.remove(); jvOpen(true); });
+}
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => setTimeout(jvHello, 50), { once: true, capture: true }));
+window.jvDbg = { send: t => jvSend(t), understand: t => jvUnderstand(t), dates: t => jvDates(fold(t)), times: t => jvTimes(fold(t)), dur: t => jvDur(fold(t)), open: o => jvOpen(o), hello: () => { jvHiDone = false; jvHello(true); }, plan: () => jvPlan(), reset: () => { JV.pend = null; JV.draft = null; } };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
