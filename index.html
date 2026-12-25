@@ -2718,6 +2718,16 @@ html.dark .jv-m.bot{color:#e5e7eb}
 @media (prefers-reduced-motion:reduce){.jv-big,.jv-intro.on .jv-big{transition:none;animation:none;transform:none}}
 .jv-mustart{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px}.jv-mustart select{max-width:320px}.jv-mustart small{flex-basis:100%}
 .jv-st{font-size:16px;color:#94a3b8}.jv-st.on{color:#f59e0b}
+/* V8.8 Neón suave (solo oscuro; en claro queda liso) */
+html.dark[data-bg=neon] body{background:radial-gradient(700px 480px at 0% 0%,rgba(56,189,248,.11),transparent 70%),radial-gradient(760px 520px at 100% 100%,rgba(37,99,235,.13),transparent 70%),radial-gradient(520px 360px at 100% 0%,rgba(125,211,252,.05),transparent 70%),var(--bg);background-attachment:fixed}
+html:not(.dark)[data-bg=neon] body{background:var(--bg)}
+.ap-pre-art[data-bgk=neon]{background:radial-gradient(70px 50px at 0 0,rgba(56,189,248,.45),transparent 70%),radial-gradient(80px 60px at 100% 100%,rgba(37,99,235,.5),transparent 70%),#0b1220}
+/* V8.9 playlist enfoque */
+.mu-li.mu-fli span{font-weight:700}
+.mu-fban{display:grid;gap:6px;margin:4px 0 14px;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 12%,transparent),color-mix(in srgb,#38bdf8 6%,transparent))}
+.mu-fban>span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.mu-fba{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.jv-fr{margin-top:8px;padding:8px 12px;border-left:3px solid #38bdf8;border-radius:8px;background:color-mix(in srgb,#38bdf8 8%,transparent);font-style:italic}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -10142,6 +10152,112 @@ function jvMusic(t) {
 setTimeout(() => { if (jvHiDone || !jvCfg().hi || /nogreet/.test(location.search)) return; try { jvStartSong(); } catch (_) { } }, 1200);
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => setTimeout(jvHello, 50), { once: true, capture: true }));
 window.jvDbg = { send: t => jvSend(t), understand: t => jvUnderstand(t), dates: t => jvDates(fold(t)), times: t => jvTimes(fold(t)), dur: t => jvDur(fold(t)), open: o => jvOpen(o), hello: () => { jvHiDone = false; jvHello(true); }, plan: () => jvPlan(), reset: () => { JV.pend = null; JV.draft = null; }, clean: t => jvClean(t), cfg: () => jvCfg(), mus: () => ({ cur: mp.cur && mp.cur.title, playing: !au.paused, vol: au.volume }) };
+/* V8.8 fondo "Neón suave": resplandor azul-cian en las esquinas, solo en modo oscuro */
+AP_BG.push(['neon', 'Neón suave']);
+try { if (!localStorage.getItem('bluemd-neon-once')) { localStorage.setItem('bluemd-neon-once', '1'); const a = JSON.parse(localStorage.getItem('bluemd-ap') || '{}'); if (!a.bg) { a.bg = 'neon'; localStorage.setItem('bluemd-ap', JSON.stringify(a)); document.documentElement.dataset.bg = 'neon'; } } } catch (_) { }
+
+/* V8.9 — Playlist de enfoque: "🎯 Enfoque" fija en Mi música; en modo enfoque solo suena esa (o la elegida al empezar) */
+const FMU = 'focus';
+function fmuEnsure() {
+  const m = muCfg(); if (m.lists.some(l => l.id === FMU)) return;
+  m.lists.unshift({ id: FMU, name: '🎯 Enfoque', ids: [] }); muSave(m);
+}
+try { fmuEnsure(); } catch (_) { }
+const fmuPlayable = id => muIds(id).some(muHas);
+function fmuAllowed() {
+  const c = fsCur(); if (!c) return null;
+  const want = c.list && c.list !== 'all' ? c.list : FMU;
+  return fmuPlayable(want) ? want : null;
+}
+const _fmuStart = muStart;
+muStart = function (src, startId) {
+  const a = fmuAllowed();
+  if (a && src !== a) {
+    if (startId && !muIds(a).includes(startId)) startId = undefined;
+    toast(`Estás en modo enfoque: solo suena “${esc(muListName(a))}”.`);
+    src = a;
+  }
+  return _fmuStart(src, startId);
+};
+const _fmuNext = muNext;
+muNext = function (auto) { const a = fmuAllowed(); if (a && mp.src !== a) return _fmuStart(a); return _fmuNext(auto); };
+const _fmuBegin = fsBegin;
+fsBegin = function () {
+  const c = fsCfg();
+  if (!c.list && fmuPlayable(FMU)) { c.list = FMU; KV.put('focus:cfg', c); }
+  return _fmuBegin();
+};
+const _fmuSetup = renderFocusSetup;
+renderFocusSetup = function () {
+  try { const c = fsCfg(); if (!localStorage.getItem('bluemd-fmu-once') && fmuPlayable(FMU)) { localStorage.setItem('bluemd-fmu-once', '1'); if (!c.list) { c.list = FMU; KV.put('focus:cfg', c); } } } catch (_) { }
+  _fmuSetup();
+  const s = $('#fsList'); if (s && !fmuPlayable(FMU)) { const p = document.createElement('small'); p.className = 'muted'; p.innerHTML = 'Tip: sube tus audios de estudio a la playlist <b>🎯 Enfoque</b> en Mi música y sonarán solos aquí.'; s.after(p); }
+};
+const _fmuRender = renderMusica;
+renderMusica = function () {
+  try { fmuEnsure(); } catch (_) { }
+  _fmuRender();
+  const li = $(`[data-musel="${FMU}"]`, muEl); if (li) li.classList.add('mu-fli');
+  if (MUX.sel !== FMU) return;
+  const del = $('#muDelL', muEl); if (del) del.remove();
+  const ph = $('.mu-ph', muEl); if (!ph) return;
+  const n = muIds(FMU).length, b = document.createElement('div'); b.className = 'mu-fban';
+  b.innerHTML = `<b>Tu música para concentrarte</b><span>Cuando activas el <b>Modo enfoque</b>, suena esta playlist y solo esta: aunque des “siguiente” o le pidas a Jarvis otra canción, se queda aquí. Al terminar, vuelves a tu música normal.</span><div class="mu-fba"><button class="btn pri" data-fmuup>${ic('up', 'sm')}Subir audios aquí</button><button class="btn ghost" data-fmuyt>Pegar enlace de YouTube</button>${n ? '' : '<small class="muted">Aún está vacía.</small>'}</div>`;
+  ph.after(b);
+};
+muEl.addEventListener('click', e => {
+  if (e.target.closest('[data-fmuup]')) { MUX.sel = FMU; muFile.click(); }
+  else if (e.target.closest('[data-fmuyt]')) { MUX.sel = FMU; openYt(); }
+});
+window.fmuDbg = { ensure: fmuEnsure, allowed: fmuAllowed, start: (s, i) => muStart(s, i), next: () => muNext(), mp: () => ({ src: mp.src, cur: mp.cur && mp.cur.id }) };
+
+/* V9.0 — Jarvis dice una frase/pregunta para reflexionar al poner una canción (fuera del modo enfoque) */
+const JVF = [
+  [['deseandote'], ['Desear a alguien es fácil, señor. Lo difícil es quedarse cuando ya no hay misterio. ¿Usted se quedaría?', 'Dicen que lo que más deseamos revela lo que nos falta. ¿Qué le falta hoy?', 'Frankie Ruiz cantaba con el alma. ¿A quién le dedicaría hoy un pensamiento sin esperar nada a cambio?']],
+  [['idilio'], ['Algunos amores duran poco y enseñan mucho. ¿Qué le enseñó el suyo?', '¿Un idilio se acaba, o solo cambia de lugar dentro de uno?', 'Willie Colón al mando. Recuerde, señor: lo bonito no se pierde, se guarda.']],
+  [['yo no se manana'], ['Nadie tiene el mañana asegurado, señor. ¿Qué haría hoy si se lo tomara en serio?', 'Vivir el presente no es olvidar el futuro. Es dejar de pagarle intereses por adelantado.', 'Si el mañana es incierto, el estudio de hoy es lo único seguro que tiene.']],
+  [['1%', 'paulo londra'], ['Con un uno por ciento de probabilidad, unos se rinden y otros lo intentan. ¿Usted de cuáles es, señor?', 'Mejorar un uno por ciento cada día, durante un año, lo cambia todo. Dale con todo.', '¿Qué intentaría si supiera que hay al menos una pequeña oportunidad?']],
+  [['imitadora'], ['Se puede copiar un gesto, pero no una historia. ¿Usted busca a alguien nuevo, o a alguien igual?', 'A veces buscamos en otros el reflejo de quien ya se fue. ¿Le ha pasado?', 'Pregunta del rey de la bachata: ¿uno se enamora de la persona, o del recuerdo?']],
+  [['lluvia', 'eddie santiago', 'me haces falta'], ['La lluvia no siempre es tristeza. A veces es la tierra preparándose para algo nuevo.', '¿Lo que le hace falta es alguien, o un pedazo de usted que se quedó con esa persona?', 'Salsa romántica para el alma. Extrañar también es una forma de agradecer lo vivido.']],
+  [['hollywood', 'peso pluma'], ['Las luces de Hollywood brillan, pero la cámara no graba las madrugadas de esfuerzo. Usted sí las conoce, señor.', '¿Para quién quiere triunfar: para que lo vean, o para verse orgulloso usted mismo?', 'El éxito de mañana se escribe hoy, en esta hoja de estudio.']],
+  [['alimana', 'lavoe'], ['Juanito Alimaña siempre se salía con la suya. Pero, ¿alguien así duerme tranquilo?', 'La viveza abre puertas rápido. El esfuerzo es lo que las mantiene abiertas. ¿Usted cuál elige?', 'Héctor Lavoe, el cantante de los cantantes. Sigamos, señor, que aquí se gana limpio.']],
+  [['pirlo', 'oveja negra'], ['Pirlo jugaba como si tuviera más tiempo que todos. Esa calma también se entrena, señor.', 'No hace falta correr más que los demás. Hace falta ver la jugada antes.', 'Ser la oveja negra no es malo, cuando uno sabe hacia dónde va.']],
+  [['adivino'], ['Nadie adivina el futuro, señor. Se construye. ¿Qué ladrillo pone hoy?', 'Si pudiera ver su vida dentro de diez años, ¿qué le gustaría encontrar?', 'Dale con todo. Los que parecen adivinos solo se prepararon antes.']],
+  [['nadie sabe', 'acho pr'], ['Nadie sabe lo que va a pasar mañana. Justamente por eso, hoy importa tanto.', 'Once minutos de canción: hasta Bad Bunny se toma su tiempo para decir lo que siente. ¿Usted se da el suyo?', 'La incertidumbre asusta, pero también deja espacio para que pase algo bueno.']],
+  [['vuelvo mejor'], ['Caer no es el final, señor. Es el ensayo de la vuelta.', '¿Qué versión de usted regresa después de cada mal día?', 'Sigue soñando, señor. Los que vuelven mejor nunca dejaron de prepararse.']],
+  [['michael myers'], ['Michael Myers nunca se detiene. Esa constancia aplicada al estudio les da miedo a los exámenes.', 'No se trata de ser el más rápido, sino el que nunca deja de avanzar.', 'Modo imparable activado, señor.']],
+  [['pending'], ['¿Qué tiene pendiente desde hace tiempo, que le pesa más pensarlo que hacerlo?', 'Lo pendiente no desaparece, señor. Solo espera. Hoy puede tachar uno.', 'A veces lo que dejamos pendiente con alguien es solo una conversación.']],
+  [['back in black', 'acdc', 'ac/dc'], ['Back in Black nació después de una gran pérdida, y aun así se volvió uno de los discos más vendidos de la historia. Del dolor también sale fuerza.', 'De vuelta, señor. Mismo objetivo, más hambre.', '¿Qué cambiaría si hoy decide volver con todo?']],
+  [['excesos'], ['¿Los excesos llenan el vacío, o solo lo tapan por un rato?', 'Lo que buscamos afuera en exceso a veces es lo que nos falta adentro en calma. ¿Qué le falta a usted, señor?', 'Disfrute, señor, pero que la fiesta no le cobre el sueño de ser médico.']]
+];
+const JVF_GEN = ['Buena elección, señor. ¿Qué recuerdo le trae esta canción?', 'Dicen que la música dice lo que uno calla. ¿Qué diría la suya hoy?', 'Sigue soñando, señor. Y mientras suena, sigamos avanzando.'];
+function jvFrase(t) {
+  const s = fold((t.title || '') + ' ' + (t.artist || '')), e = JVF.find(([k]) => k.some(w => s.includes(w))), L = e ? e[1] : JVF_GEN;
+  const key = 'bluemd-jvf:' + (e ? e[0][0] : 'gen'); let i = 0; try { i = +localStorage.getItem(key) || 0; localStorage.setItem(key, (i + 1) % L.length); } catch (_) { }
+  return L[i % L.length];
+}
+const _jvfMusic = jvMusic;
+jvMusic = function (t) {
+  const r = _jvfMusic(t);
+  try {
+    if (r && /^Pongo /.test(r.html) && fmuAllowed()) return { html: `Estás en modo enfoque, así que sigo con “${esc(muListName(fmuAllowed()))}”. La dejo lista para cuando termines.`, say: 'Estás en modo enfoque. Sigo con tu música de enfoque.' };
+    if (r && /^Pongo /.test(r.html) && !fsCur() && mp.cur) {
+      const f = jvFrase(mp.cur);
+      r.html += `<div class="jv-fr">“${esc(f)}”</div>`; r.say = `${r.say} ${f}`;
+    }
+  } catch (_) { }
+  return r;
+};
+const _jvfUnd = jvUnderstand;
+jvUnderstand = function (raw) {
+  const t = fold(raw || '').replace(/[¡!¿?.,]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!JV.pend && /^(oye |jarvis )?(pon|ponme|reproduce|toca|quiero escuchar|play)\b/.test(t) && !/\b(musica|cancion|canciones|playlist)\b/.test(t)) {
+    const w = t.replace(/^(oye |jarvis )?(pon|ponme|reproduce|toca|quiero escuchar|play)\b/, '').replace(/\b(la|el|de|un|una|a)\b/g, ' ').trim().split(/\s+/).filter(x => x.length >= 3);
+    if (w.length && jvSongs().some(x => w.every(y => fold(x.title + ' ' + (x.artist || '')).includes(y)))) return jvMusic('pon cancion ' + w.join(' '));
+  }
+  return _jvfUnd(raw);
+};
+window.jvfDbg = { frase: t => jvFrase(t), n: () => JVF.length };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
