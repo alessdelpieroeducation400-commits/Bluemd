@@ -10162,7 +10162,7 @@ function fmuEnsure() {
   const m = muCfg(); if (m.lists.some(l => l.id === FMU)) return;
   m.lists.unshift({ id: FMU, name: '🎯 Enfoque', ids: [] }); muSave(m);
 }
-try { fmuEnsure(); } catch (_) { }
+/* V9.0.1: NO crear la playlist al cargar: KV aún no está leído y se guardaba una lista de canciones vacía */
 const fmuPlayable = id => muIds(id).some(muHas);
 function fmuAllowed() {
   const c = fsCur(); if (!c) return null;
@@ -10209,7 +10209,29 @@ muEl.addEventListener('click', e => {
   if (e.target.closest('[data-fmuup]')) { MUX.sel = FMU; muFile.click(); }
   else if (e.target.closest('[data-fmuyt]')) { MUX.sel = FMU; openYt(); }
 });
-window.fmuDbg = { ensure: fmuEnsure, allowed: fmuAllowed, start: (s, i) => muStart(s, i), next: () => muNext(), mp: () => ({ src: mp.src, cur: mp.cur && mp.cur.id }) };
+window.fmuDbg = { recover: () => muRecover(), tracks: () => Object.values(muCfg().tracks).map(t => (t.artist ? t.artist + ' | ' : '') + t.title), wipe: async () => { const m = muCfg(); m.tracks = {}; m.lists = []; KV.put('music', m); await KV.flush(); }, ensure: fmuEnsure, allowed: fmuAllowed, start: (s, i) => muStart(s, i), next: () => muNext(), mp: () => ({ src: mp.src, cur: mp.cur && mp.cur.id }) };
+
+/* V9.0.1 — Recuperar canciones: si hay archivos de audio guardados que ya no están en la lista, se vuelven a agregar */
+function muRecover() {
+  try {
+    if (!KV.ok) return 0;
+    const m = muCfg(), lost = KV.keys().filter(k => /^song:/.test(k) && !m.tracks[k.slice(5)]);
+    if (!lost.length) return 0;
+    lost.forEach((k, i) => {
+      const id = k.slice(5), f = KV.get(k); if (!f) return;
+      const base = String(f.name || 'Canción recuperada').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').trim(); let title = base, artist = '';
+      const sp = base.split(/\s+-\s+/); if (sp.length >= 2) { artist = sp[0]; title = sp.slice(1).join(' - '); }
+      m.tracks[id] = { id, kind: 'file', title, artist, dur: 0, size: f.size || 0, added: (f.lastModified || Date.now()) + i };
+    });
+    muSave(m); return lost.length;
+  } catch (_) { return 0; }
+}
+const _fmuRestore = muRestore;
+muRestore = function () {
+  const n = muRecover();
+  if (n) setTimeout(() => toast(`Recuperé ${n} ${n === 1 ? 'canción' : 'canciones'} que se habían perdido de tu lista.`), 1500);
+  return _fmuRestore();
+};
 
 /* V9.0 — Jarvis dice una frase/pregunta para reflexionar al poner una canción (fuera del modo enfoque) */
 const JVF = [
