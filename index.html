@@ -2705,6 +2705,17 @@ body.reading .jv-fab,body.reading .jv-box{display:none}
 @media (max-width:760px){.jv-fab{right:14px;bottom:78px;width:50px;height:50px}.jv-box{right:0;left:0;bottom:0;top:0;width:auto;height:auto;border-radius:0;z-index:70}.jv-bub{right:72px;bottom:86px}}
 html.dark .jv-m.bot{color:#e5e7eb}
 .jv-set[hidden]{display:none}
+/* V8.7 entrada de Jarvis */
+.jv-intro{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 45%,rgba(11,27,77,.55),rgba(2,6,23,.82));backdrop-filter:blur(6px);opacity:0;transition:opacity .45s;cursor:pointer;padding:24px;text-align:center}
+.jv-intro.on{opacity:1}.jv-intro.out{opacity:0}
+.jv-big{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7dd3fc,#2563eb 55%,#0b1b4d);box-shadow:0 0 60px rgba(56,189,248,.65),0 0 0 10px rgba(125,211,252,.12),0 0 0 26px rgba(125,211,252,.06);transform:scale(.2);transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+.jv-intro.on .jv-big{transform:scale(1);animation:jvBreath 2.2s ease-in-out .7s infinite}
+.jv-intro.out .jv-big{transform:translate(calc(50vw - 60px),calc(50vh - 60px)) scale(.3);transition:transform .6s ease-in}
+.jv-orb.xl{width:70px;height:70px}
+@keyframes jvBreath{50%{box-shadow:0 0 90px rgba(56,189,248,.85),0 0 0 16px rgba(125,211,252,.14),0 0 0 36px rgba(125,211,252,.06)}}
+.jv-it{color:#fff;font-size:19px;line-height:1.45;max-width:520px;margin:0;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.jv-intro small{color:rgba(255,255,255,.6);font-size:12px}
+@media (prefers-reduced-motion:reduce){.jv-big,.jv-intro.on .jv-big{transition:none;animation:none;transform:none}}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -9773,7 +9784,7 @@ window.nowDbg = { pick: () => { const u = nowUnit(); return { unit: u && u.name,
    exámenes nuevos o movidos, clases movidas o canceladas, rotas/turnos. Antes de cambiar algo pide confirmación.
    Config localStorage 'bluemd-jv' {voz, hi, vname, rate, name}; chat KV 'jv:log' (local); agenda KV 'fx:jv-agenda' (se sincroniza). */
 const JV = { pend: null, open: false };
-const jvCfg = () => { try { return Object.assign({ voz: true, hi: true, vname: '', rate: 1.05, name: 'Jarvis' }, JSON.parse(localStorage.getItem('bluemd-jv') || '{}')); } catch (_) { return { voz: true, hi: true, vname: '', rate: 1.05, name: 'Jarvis' }; } };
+const jvCfg = () => { try { return Object.assign({ voz: true, hi: true, vname: '', rate: 1, name: 'Jarvis', song: 'auto' }, JSON.parse(localStorage.getItem('bluemd-jv') || '{}')); } catch (_) { return { voz: true, hi: true, vname: '', rate: 1, name: 'Jarvis', song: 'auto' }; } };
 const jvSave = c => { try { localStorage.setItem('bluemd-jv', JSON.stringify(c)); } catch (_) { } };
 const jvAg = () => (KV.get('fx:jv-agenda') || []).filter(a => a.date >= todayKey());
 const jvHM = m => pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60);
@@ -9791,10 +9802,21 @@ function jvVoice() {
   const score = v => (/natural|online/i.test(v.name) ? 4 : 0) + (/es-(PE|MX|US|419)/i.test(v.lang) ? 2 : 0) + (/google/i.test(v.name) ? 1 : 0);
   return jvVoices.slice().sort((a, b) => score(b) - score(a))[0] || null;
 }
-function jvSay(text) {
-  const c = jvCfg(); if (!c.voz || !window.speechSynthesis) return;
-  const t = String(text).replace(/<[^>]+>/g, ' ').replace(/[·•]/g, ',').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/\s+/g, ' ').trim(); if (!t) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.slice(0, 600)); const v = jvVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-PE'; u.rate = c.rate || 1; speechSynthesis.speak(u); } catch (_) { }
+function jvClean(text) {
+  return String(text).replace(/<[^>]+>/g, ' ').replace(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/g, '$1 a $2').replace(/\s*[·•|]\s*/g, '. ').replace(/[()"“”«»]/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/\s*([.,;:!?])\s*([.,;:!?]\s*)+/g, '$1 ').replace(/\s+/g, ' ').trim();
+}
+function jvDuck(on) {
+  try { const v = muCfg().vol; if (mp.cur && mp.cur.kind === 'file') au.volume = on ? v * .25 : v; else if (mp.cur && ytP && ytP.setVolume) ytP.setVolume(Math.round(v * (on ? 25 : 100))); } catch (_) { }
+}
+function jvSay(text, done) {
+  const c = jvCfg(), t = jvClean(text);
+  if (!c.voz || !window.speechSynthesis || !t) { if (done) done(); return; }
+  try {
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.slice(0, 700)); const v = jvVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-PE'; u.rate = c.rate || 1;
+    let fin = false; const end = () => { if (fin) return; fin = true; jvDuck(false); if (done) done(); };
+    u.onend = end; u.onerror = end; setTimeout(end, 4000 + t.length * 90); jvDuck(true); speechSynthesis.speak(u);
+  } catch (_) { if (done) done(); }
 }
 function jvChime() {
   try { const A = new (window.AudioContext || window.webkitAudioContext)(), t = A.currentTime;
@@ -9917,6 +9939,7 @@ function jvUnderstand(raw) {
   if (JV.pend) { const r = jvFill(t); if (r) return r; }
   if (/^(hola|holi|oye|buenas|hey|ey)\W*$/.test(t)) return { html: `Hola, ${esc(homeName())}. ¿Planifico tu día o tienes un hueco libre?`, say: `Hola, ${homeName()}. ¿Planifico tu día?` };
   if (/\b(gracias|grax|ok|listo|dale)\b/.test(t) && t.length < 25) return { html: 'De nada. Aquí estoy.', say: 'De nada.' };
+  if (/\b(musica|cancion|canciones|playlist)\b/.test(t) || /^siguiente\b/.test(t)) return jvMusic(t);
   const dur = jvDur(t);
   if (/\b(hueco|libre|tiempo libre|ventana)\b/.test(t) || (/\btengo\b/.test(t) && dur && !/\b(clase|examen|rota|turno|guardia)\b/.test(t))) return dur ? jvGap(dur) : (JV.pend = { k: 'gap' }, { html: '¿Cuántos minutos tienes?', say: '¿Cuántos minutos tienes?' });
   if (/\b(rota|rotacion|guardia|turno|hospital|internado|practicas? hospitalarias?)\b/.test(t) && !/\bexamen\b/.test(t)) return jvAgendaDraft(t);
@@ -9928,7 +9951,7 @@ function jvUnderstand(raw) {
   return Object.assign(jvHelp(), { html: 'No te entendí bien. Prueba con frases así:' + jvHelp().html.replace(/^[^<]*/, '') });
 }
 function jvHelp() {
-  return { html: `Puedo ayudarte con esto:<ul class="jv-ex"><li>"Recién me levanto, planifica mi día"</li><li>"Tengo un hueco de 30 min"</li><li>"Mi clase de Farmacología la movieron a las 4 pm"</li><li>"Hoy no hay clase de Patología"</li><li>"El examen de Inmunología es el 15 de enero a las 3 pm"</li><li>"Tengo rota mañana de 7 a 1"</li></ul>`, say: 'Dime qué pasó con tus clases o exámenes, o pídeme que planifique tu día.' };
+  return { html: `Puedo ayudarte con esto:<ul class="jv-ex"><li>"Recién me levanto, planifica mi día"</li><li>"Tengo un hueco de 30 min"</li><li>"Mi clase de Farmacología la movieron a las 4 pm"</li><li>"Hoy no hay clase de Patología"</li><li>"El examen de Inmunología es el 15 de enero a las 3 pm"</li><li>"Tengo rota mañana de 7 a 1"</li><li>"Cambia la música" o "pausa la música"</li></ul>`, say: 'Dime qué pasó con tus clases o exámenes, o pídeme que planifique tu día.' };
 }
 function jvAsk(k, data, html, say) { JV.pend = { k, data }; return { html, say: say || html.replace(/<[^>]+>/g, '') }; }
 function jvCourseChips() { return `<div class="jv-acts">${liveCourses().slice(0, 12).map(c => `<button class="btn sm ghost" data-jvcourse="${c.id}">${esc(c.name)}</button>`).join('')}</div>`; }
@@ -10008,9 +10031,10 @@ function jvRender() {
   jvBox.innerHTML = `<header class="jv-h"><span class="jv-orb sm"></span><b>${esc(c.name)}</b><span style="flex:1"></span><button class="icon-btn" id="jvVoz" title="${c.voz ? 'Silenciar voz' : 'Activar voz'}">${c.voz ? '🔊' : '🔇'}</button><button class="icon-btn" id="jvSet" title="Ajustes">⚙</button><button class="icon-btn" id="jvX" title="Cerrar">✕</button></header>
   <div class="jv-set" id="jvSetP" hidden>
     <label>Nombre <input class="inp" id="jvName" value="${esc(c.name)}" maxlength="20"></label>
-    <label>Voz <select class="inp" id="jvVn"><option value="">Automática</option>${jvVoices.map(v => `<option ${v.name === c.vname ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>
+    <label>Voz <select class="inp" id="jvVn"><option value="">Automática</option>${jvVoices.slice().sort((a, b) => (/natural|online/i.test(b.name) ? 1 : 0) - (/natural|online/i.test(a.name) ? 1 : 0)).map(v => `<option value="${esc(v.name)}" ${v.name === c.vname ? 'selected' : ''}>${esc(v.name.replace(/^Microsoft\s+/, ''))}${/natural|online/i.test(v.name) ? ' ★' : ''}</option>`).join('')}</select></label>
     <label>Velocidad <input type="range" id="jvRate" min="0.8" max="1.4" step="0.05" value="${c.rate}"></label>
-    <label class="jv-ck"><input type="checkbox" id="jvHi" ${c.hi ? 'checked' : ''}> Sonido y saludo al entrar</label>
+    <label>Música al entrar <select class="inp" id="jvSong">${jvSongOpts(c.song)}</select></label>
+    <label class="jv-ck"><input type="checkbox" id="jvHi" ${c.hi ? 'checked' : ''}> Animación, saludo y música al entrar</label>
     <div class="jv-acts"><button class="btn sm ghost" id="jvTry">Probar voz</button><button class="btn sm ghost" id="jvClr">Borrar chat</button></div>
   </div>
   <div class="jv-msgs" id="jvMsgs"></div>
@@ -10037,6 +10061,7 @@ jvBox.addEventListener('click', e => {
   if (e.target.closest('#jvTry')) return jvSay(`Hola, ${homeName()}. Así sueno.`);
   if (e.target.closest('#jvClr')) { KV.put('jv:log', []); return jvRenderMsgs(); }
   const co = e.target.closest('[data-jvcourse]'); if (co && JV.pend) { const P = JV.pend; JV.pend = null; P.data.cid = co.dataset.jvcourse; jvPush('me', N[co.dataset.jvcourse].name); const r = P.k === 'ev' ? jvEventDraft('', P.data) : jvClassDraft('', P.data.cancel, P.data); jvPush('bot', r.html); jvSay(r.say); return; }
+  const sg = e.target.closest('[data-jvsong]'); if (sg) { const c = jvCfg(); c.song = sg.dataset.jvsong; jvSave(c); const tr = c.song.length > 4 && muCfg().tracks[c.song]; if (c.song === 'none') { jvPush('bot', 'Ok, sin música al entrar.'); } else { jvStartSong(true); jvPush('bot', tr ? `Listo: <b>${esc(tr.title)}</b> suena al entrar.` : 'Listo: al entrar sonará una al azar.'); } return; }
   if (e.target.closest('[data-jvok]')) { const r = jvCommit(); if (r) { jvPush('bot', r.html); jvSay(r.say); } return; }
   if (e.target.closest('[data-jvno]')) { JV.draft = null; jvPush('bot', 'Ok, no guardé nada.'); return; }
   const a = e.target.closest('[data-jvact]'); if (a) {
@@ -10051,7 +10076,7 @@ jvBox.addEventListener('click', e => {
 jvBox.addEventListener('change', e => {
   const c = jvCfg();
   if (e.target.id === 'jvVn') c.vname = e.target.value; if (e.target.id === 'jvRate') c.rate = +e.target.value; if (e.target.id === 'jvHi') c.hi = e.target.checked;
-  if (e.target.id === 'jvName') c.name = e.target.value.trim() || 'Jarvis';
+  if (e.target.id === 'jvName') c.name = e.target.value.trim() || 'Jarvis'; if (e.target.id === 'jvSong') c.song = e.target.value;
   jvSave(c); if (e.target.id === 'jvName') jvRender();
 });
 /* sonido + saludo al entrar: tras tu primer toque (el navegador no deja sonar antes) */
@@ -10063,12 +10088,36 @@ function jvGreetText() {
 let jvHiDone = false; try { jvHiDone = sessionStorage.getItem('bluemd-jv-hi') === '1'; } catch (_) { }
 function jvHello(force) {
   if (!force && (jvHiDone || !jvCfg().hi || /nogreet/.test(location.search))) return; jvHiDone = true; try { sessionStorage.setItem('bluemd-jv-hi', '1'); } catch (_) { }
-  const txt = jvGreetText(); jvChime(); setTimeout(() => jvSay(txt), 650);
-  const b = document.createElement('div'); b.className = 'jv-bub'; b.textContent = txt; document.body.append(b); setTimeout(() => b.classList.add('on'), 30); setTimeout(() => { b.classList.remove('on'); setTimeout(() => b.remove(), 400); }, 7000);
-  b.addEventListener('click', () => { b.remove(); jvOpen(true); });
+  const txt = jvGreetText(), I = document.createElement('div'); I.className = 'jv-intro';
+  I.innerHTML = `<div class="jv-big"><span class="jv-orb xl"></span></div><p class="jv-it">${esc(txt)}</p><small>Toca para seguir</small>`;
+  document.body.append(I); requestAnimationFrame(() => I.classList.add('on')); jvChime();
+  let closed = false; const close = () => { if (closed) return; closed = true; I.classList.add('out'); setTimeout(() => I.remove(), 650); };
+  I.addEventListener('click', close);
+  setTimeout(() => jvSay(txt, () => { close(); jvStartSong(); }), 700);
+  setTimeout(close, 9000);
+}
+/* música al entrar: usa tu biblioteca de Música */
+function jvSongs() { try { return muIds('all').filter(muHas).map(id => muCfg().tracks[id]); } catch (_) { return []; } }
+function jvSongOpts(cur) { return [['auto', 'Al azar de mis canciones'], ['none', 'Sin música'], ...jvSongs().map(t => [t.id, t.title || 'Canción'])].map(([v, l]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join(''); }
+function jvStartSong(force) {
+  const c = jvCfg(); if (!force && (c.song === 'none' || (mp.cur && mp.playing))) return;
+  const L = jvSongs(); if (!L.length) return;
+  let id = c.song !== 'auto' && c.song !== 'none' && L.some(t => t.id === c.song) ? c.song : L[Math.floor(Math.random() * L.length)].id;
+  try { muStart('all', id); } catch (_) { }
+}
+function jvMusic(t) {
+  const L = jvSongs();
+  if (/\b(pausa|para|deten|detener|quita|apaga|silencia|stop)\b.*\b(musica|cancion)/.test(t)) { try { if (mp.cur && mp.playing) muToggle(); } catch (_) { } return { html: 'Listo, pausé la música.', say: 'Listo.' }; }
+  if (/\b(siguiente|otra|salta|cambia de) cancion\b|\bsiguiente\b/.test(t) && !/\bal entrar|empieza|inicio\b/.test(t)) { try { mp.cur ? muNext() : jvStartSong(true); } catch (_) { } return { html: 'Va la siguiente.', say: '' }; }
+  if (/\bsin musica\b|\bno (pongas|quiero) musica\b/.test(t)) { const c = jvCfg(); c.song = 'none'; jvSave(c); return { html: 'Ok, ya no pondré música al entrar.', say: 'Ok, sin música al entrar.' }; }
+  if (!L.length) return { html: `Todavía no tienes canciones. Agrégalas en <b>Música</b> (el ícono ♫ de arriba): puedes subir archivos o pegar enlaces de YouTube.<div class="jv-acts">${jvActBtn('go:musica', 'Abrir Música')}</div>`, say: 'Primero agrega canciones en Música.' };
+  const words = t.replace(/\b(cambia|cambiar|pon|ponme|reproduce|toca|quiero|escuchar|la|el|una|un|de|musica|cancion|con|que|empieza|empiece|al|entrar|inicio|por|a|otra|mi|me)\b/g, ' ').trim().split(/\s+/).filter(w => w.length >= 3);
+  const hit = words.length ? L.find(x => words.every(w => fold(x.title + ' ' + (x.artist || '')).includes(w))) || L.find(x => words.some(w => fold(x.title).includes(w))) : null;
+  if (hit) { const c = jvCfg(); c.song = hit.id; jvSave(c); try { muStart('all', hit.id); } catch (_) { } return { html: `Pongo <b>${esc(hit.title)}</b>, y desde ahora suena al entrar.`, say: `Pongo ${hit.title}.` }; }
+  return { html: `¿Cuál quieres al entrar? La que elijas suena ahora y cada vez que abras BlueMD.<div class="jv-acts">${L.slice(0, 12).map(x => `<button class="btn sm ghost" data-jvsong="${esc(x.id)}">${esc(x.title || 'Canción')}</button>`).join('')}<button class="btn sm ghost" data-jvsong="auto">Al azar</button><button class="btn sm ghost" data-jvsong="none">Sin música</button></div>`, say: '¿Cuál quieres al entrar?' };
 }
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => setTimeout(jvHello, 50), { once: true, capture: true }));
-window.jvDbg = { send: t => jvSend(t), understand: t => jvUnderstand(t), dates: t => jvDates(fold(t)), times: t => jvTimes(fold(t)), dur: t => jvDur(fold(t)), open: o => jvOpen(o), hello: () => { jvHiDone = false; jvHello(true); }, plan: () => jvPlan(), reset: () => { JV.pend = null; JV.draft = null; } };
+window.jvDbg = { send: t => jvSend(t), understand: t => jvUnderstand(t), dates: t => jvDates(fold(t)), times: t => jvTimes(fold(t)), dur: t => jvDur(fold(t)), open: o => jvOpen(o), hello: () => { jvHiDone = false; jvHello(true); }, plan: () => jvPlan(), reset: () => { JV.pend = null; JV.draft = null; }, clean: t => jvClean(t), cfg: () => jvCfg() };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
