@@ -2716,6 +2716,8 @@ html.dark .jv-m.bot{color:#e5e7eb}
 .jv-it{color:#fff;font-size:19px;line-height:1.45;max-width:520px;margin:0;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.4)}
 .jv-intro small{color:rgba(255,255,255,.6);font-size:12px}
 @media (prefers-reduced-motion:reduce){.jv-big,.jv-intro.on .jv-big{transition:none;animation:none;transform:none}}
+.jv-mustart{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px}.jv-mustart select{max-width:320px}.jv-mustart small{flex-basis:100%}
+.jv-st{font-size:16px;color:#94a3b8}.jv-st.on{color:#f59e0b}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -10090,21 +10092,42 @@ function jvHello(force) {
   if (!force && (jvHiDone || !jvCfg().hi || /nogreet/.test(location.search))) return; jvHiDone = true; try { sessionStorage.setItem('bluemd-jv-hi', '1'); } catch (_) { }
   const txt = jvGreetText(), I = document.createElement('div'); I.className = 'jv-intro';
   I.innerHTML = `<div class="jv-big"><span class="jv-orb xl"></span></div><p class="jv-it">${esc(txt)}</p><small>Toca para seguir</small>`;
-  document.body.append(I); requestAnimationFrame(() => I.classList.add('on')); jvChime();
+  document.body.append(I); requestAnimationFrame(() => I.classList.add('on'));
+  if (!jvStartSong()) jvChime();
   let closed = false; const close = () => { if (closed) return; closed = true; I.classList.add('out'); setTimeout(() => I.remove(), 650); };
   I.addEventListener('click', close);
-  setTimeout(() => jvSay(txt, () => { close(); jvStartSong(); }), 700);
-  setTimeout(close, 9000);
+  setTimeout(() => jvSay(txt, close), 1600);
+  setTimeout(close, 10000);
 }
 /* música al entrar: usa tu biblioteca de Música */
 function jvSongs() { try { return muIds('all').filter(muHas).map(id => muCfg().tracks[id]); } catch (_) { return []; } }
-function jvSongOpts(cur) { return [['auto', 'Al azar de mis canciones'], ['none', 'Sin música'], ...jvSongs().map(t => [t.id, t.title || 'Canción'])].map(([v, l]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join(''); }
-function jvStartSong(force) {
-  const c = jvCfg(); if (!force && (c.song === 'none' || (mp.cur && mp.playing))) return;
-  const L = jvSongs(); if (!L.length) return;
-  let id = c.song !== 'auto' && c.song !== 'none' && L.some(t => t.id === c.song) ? c.song : L[Math.floor(Math.random() * L.length)].id;
-  try { muStart('all', id); } catch (_) { }
+function jvSongOpts(cur) {
+  let lists = []; try { lists = muCfg().lists.filter(l => muIds(l.id).some(muHas)); } catch (_) { }
+  return [['auto', 'Al azar de mis canciones'], ['none', 'Sin música'], ...lists.map(l => ['list:' + l.id, 'Playlist: ' + l.name]), ...jvSongs().map(t => [t.id, t.title || 'Canción'])].map(([v, l]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join('');
 }
+function jvStartSong(force) { // true si empezó a sonar algo
+  const c = jvCfg(); if (!force && (c.song === 'none' || (mp.cur && mp.playing))) return false;
+  try {
+    if (String(c.song).startsWith('list:')) { const lid = c.song.slice(5); if (muIds(lid).some(muHas)) { muStart(lid); return true; } }
+    const L = jvSongs(); if (!L.length) return false;
+    const id = c.song !== 'auto' && c.song !== 'none' && L.some(t => t.id === c.song) ? c.song : L[Math.floor(Math.random() * L.length)].id;
+    muStart('all', id); return true;
+  } catch (_) { return false; }
+}
+/* en Mi música: elegir con qué arrancar */
+const _muRowJv = muRow;
+muRow = function (t) {
+  const h = _muRowJv.apply(this, arguments), on = jvCfg().song === t.id;
+  return h.replace('<div class="mu-ra">', `<div class="mu-ra"><button class="icon-btn jv-st ${on ? 'on' : ''}" data-jvstart="${t.id}" title="${on ? 'Suena al abrir BlueMD (toca para quitar)' : 'Que suene al abrir BlueMD'}">${on ? '★' : '☆'}</button>`);
+};
+const _renderMusicaJv = renderMusica;
+renderMusica = function () {
+  const r = _renderMusicaJv.apply(this, arguments);
+  try { const top = muEl.querySelector('.cal-top'); if (top && !muEl.querySelector('.jv-mustart')) top.insertAdjacentHTML('afterend', `<div class="card jv-mustart"><span class="jv-orb sm"></span><b>Al abrir BlueMD suena</b><select class="inp" id="jvMuSel">${jvSongOpts(jvCfg().song)}</select><small class="muted">También puedes tocar ☆ en una canción. ${esc(jvCfg().name)} habla encima con la música más bajita.</small></div>`); } catch (_) { }
+  return r;
+};
+muEl.addEventListener('click', e => { const b = e.target.closest('[data-jvstart]'); if (!b) return; e.stopPropagation(); const c = jvCfg(); c.song = c.song === b.dataset.jvstart ? 'auto' : b.dataset.jvstart; jvSave(c); renderMusica(); toast(c.song === 'auto' ? 'Al abrir sonará una al azar.' : 'Listo: esta canción suena al abrir BlueMD.'); }, true);
+muEl.addEventListener('change', e => { if (e.target.id !== 'jvMuSel') return; const c = jvCfg(); c.song = e.target.value; jvSave(c); renderMusica(); toast('Guardado: así arranca BlueMD.'); });
 function jvMusic(t) {
   const L = jvSongs();
   if (/\b(pausa|para|deten|detener|quita|apaga|silencia|stop)\b.*\b(musica|cancion)/.test(t)) { try { if (mp.cur && mp.playing) muToggle(); } catch (_) { } return { html: 'Listo, pausé la música.', say: 'Listo.' }; }
@@ -10116,8 +10139,9 @@ function jvMusic(t) {
   if (hit) { const c = jvCfg(); c.song = hit.id; jvSave(c); try { muStart('all', hit.id); } catch (_) { } return { html: `Pongo <b>${esc(hit.title)}</b>, y desde ahora suena al entrar.`, say: `Pongo ${hit.title}.` }; }
   return { html: `¿Cuál quieres al entrar? La que elijas suena ahora y cada vez que abras BlueMD.<div class="jv-acts">${L.slice(0, 12).map(x => `<button class="btn sm ghost" data-jvsong="${esc(x.id)}">${esc(x.title || 'Canción')}</button>`).join('')}<button class="btn sm ghost" data-jvsong="auto">Al azar</button><button class="btn sm ghost" data-jvsong="none">Sin música</button></div>`, say: '¿Cuál quieres al entrar?' };
 }
+setTimeout(() => { if (jvHiDone || !jvCfg().hi || /nogreet/.test(location.search)) return; try { jvStartSong(); } catch (_) { } }, 1200);
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => setTimeout(jvHello, 50), { once: true, capture: true }));
-window.jvDbg = { send: t => jvSend(t), understand: t => jvUnderstand(t), dates: t => jvDates(fold(t)), times: t => jvTimes(fold(t)), dur: t => jvDur(fold(t)), open: o => jvOpen(o), hello: () => { jvHiDone = false; jvHello(true); }, plan: () => jvPlan(), reset: () => { JV.pend = null; JV.draft = null; }, clean: t => jvClean(t), cfg: () => jvCfg() };
+window.jvDbg = { send: t => jvSend(t), understand: t => jvUnderstand(t), dates: t => jvDates(fold(t)), times: t => jvTimes(fold(t)), dur: t => jvDur(fold(t)), open: o => jvOpen(o), hello: () => { jvHiDone = false; jvHello(true); }, plan: () => jvPlan(), reset: () => { JV.pend = null; JV.draft = null; }, clean: t => jvClean(t), cfg: () => jvCfg(), mus: () => ({ cur: mp.cur && mp.cur.title, playing: !au.paused, vol: au.volume }) };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
