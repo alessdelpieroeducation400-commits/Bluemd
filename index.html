@@ -10848,31 +10848,36 @@ const IA_SYS = 'Eres el mentor de estudio de un estudiante de medicina peruano (
 async function iaGeminiModel(c) {
   if (c.model) return c.model;
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': c.key } }), j = await r.json();
-    const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /flash/.test(m.name) && !/lite|image|tts|live|audio|thinking|exp|preview|embed/.test(m.name));
+    const r = await iaFetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': c.key } }, 20000), j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+    if ((j.models || []).some(m => m.name === 'models/gemini-flash-latest')) { c.model = 'gemini-flash-latest'; iaSave(c); return c.model; }
+    const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /flash/.test(m.name) && !/lite|image|tts|live|audio|thinking|exp|preview|embed|computer|robot|native|nano|customtools/.test(m.name));
     const v = n => (n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1] * 1;
     ok.sort((a, b) => v(b.name) - v(a.name));
     const m = ok[0] ? ok[0].name.replace(/^models\//, '') : 'gemini-flash-latest'; c.model = m; iaSave(c); return m;
-  } catch (_) { return 'gemini-flash-latest'; }
+  } catch (e) { if (/key|API_KEY|permission|401|403|400/i.test(e.message)) throw e; return 'gemini-flash-latest'; }
 }
+function iaFetch(url, opt, ms) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms || 60000); return fetch(url, { ...opt, signal: ac.signal }).catch(e => { throw new Error(e.name === 'AbortError' ? 'timeout' : (e.message || 'Failed to fetch')); }).finally(() => clearTimeout(t)); }
 async function iaCall(prompt, o = {}) {
   const c = iaCfg(); if (!c.key) throw new Error('nokey');
   if (c.prov === 'claude') {
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: c.model || 'claude-sonnet-5-6', max_tokens: o.max || 4000, system: (o.system || IA_SYS) + (o.json ? ' Responde SOLO con JSON válido, sin texto antes ni después.' : ''), messages: [{ role: 'user', content: prompt }] }) });
+    const r = await iaFetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: c.model || 'claude-sonnet-5-6', max_tokens: o.max || 4000, system: (o.system || IA_SYS) + (o.json ? ' Responde SOLO con JSON válido, sin texto antes ni después.' : ''), messages: [{ role: 'user', content: prompt }] }) }, o.ms);
     const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
     return (j.content || []).map(x => x.text || '').join('');
   }
   const model = await iaGeminiModel(c);
   const body = { systemInstruction: { parts: [{ text: o.system || IA_SYS }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: o.temp ?? 0.4, maxOutputTokens: o.max || 8000 } };
   if (o.json) body.generationConfig.responseMimeType = 'application/json';
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body: JSON.stringify(body) });
+  if (o.onModel) o.onModel(model);
+  const r = await iaFetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body: JSON.stringify(body) }, o.ms || 90000);
   const j = await r.json();
   if (!r.ok) { if (r.status === 404) { c.model = ''; iaSave(c); } throw new Error((j.error && j.error.message) || ('HTTP ' + r.status)); }
   return ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
 }
 function iaErr(e) {
   const m = String(e && e.message || e);
+  if (m === 'timeout') return 'La IA tardó demasiado en responder. Revisa tu internet e inténtalo otra vez.';
   if (m === 'nokey') return 'Aún no conectas la IA. Abre <b>🧠 Plan con IA</b> → Ajustes y pega tu clave.';
   if (/quota|429|rate|exhaust/i.test(m)) return 'Llegaste al límite gratis de la IA por ahora. Espera un minuto (o hasta mañana) y vuelve a intentar.';
   if (/api key|API_KEY|invalid|401|403|permission/i.test(m)) return 'La clave de IA no funciona. Revísala en <b>🧠 Plan con IA</b> → Ajustes.';
@@ -10990,10 +10995,11 @@ iaM.addEventListener('click', e => {
   if (e.target.closest('[data-iaaccept]')) { KV.put('fx:iaplan', IA.draft); IA.draft = null; iaRender(); toast('Plan aceptado. Jarvis ya lo usa.'); jvSay('Plan aceptado, señor. A partir de hoy lo sigo con usted.'); try { if (typeof renderNow === 'function') renderNow(); } catch (_) { } return; }
   if (e.target.closest('[data-iadiscard]')) { IA.draft = null; iaRender(); return; }
   if (e.target.closest('#iaSaveK') || e.target.closest('#iaTest')) {
-    const c = iaCfg(), p = $('#iaProv', iaM).value, k = $('#iaKey', iaM).value.trim(); if (p !== c.prov || k !== c.key) c.model = ''; c.prov = p; c.key = k; iaSave(c);
+    const c = iaCfg(), p = $('#iaProv', iaM).value, k = $('#iaKey', iaM).value.trim(); if (p !== c.prov || k !== c.key || e.target.closest('#iaTest')) c.model = ''; c.prov = p; c.key = k; iaSave(c);
     if (e.target.closest('#iaSaveK')) { toast('Clave guardada en este navegador.'); iaTab = 'plan'; iaRender(); return; }
     const R = $('#iaTestR', iaM); R.textContent = 'Probando…';
-    iaCall('Responde solo: "Conectado, señor."', { max: 50 }).then(t => { R.textContent = '✅ ' + t.trim().slice(0, 60) + (c.model ? ' (' + c.model + ')' : ''); }).catch(err => { R.innerHTML = '❌ ' + iaErr(err); });
+    R.textContent = 'Buscando el modelo de IA…';
+    iaCall('Responde solo: "Conectado, señor."', { max: 400, ms: 40000, onModel: m => { R.textContent = `Preguntando a ${m}…`; } }).then(t => { const c2 = iaCfg(); R.textContent = '✅ ' + (t.trim().slice(0, 60) || 'Conectado') + (c2.model ? ' (' + c2.model + ')' : ''); }).catch(err => { R.innerHTML = '❌ ' + iaErr(err); });
   }
 });
 iaM.addEventListener('change', e => { if (e.target.id === 'iaProv') { const c = iaCfg(); c.prov = e.target.value; c.model = ''; iaSave(c); iaRender(); } });
