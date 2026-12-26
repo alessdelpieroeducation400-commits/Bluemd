@@ -10850,6 +10850,9 @@ async function iaGeminiModel(c) {
   try {
     const r = await iaFetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': c.key } }, 20000), j = await r.json();
     if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+    const all = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /flash/.test(m.name) && !/image|tts|live|audio|embed|computer|robot|native|nano|customtools/.test(m.name)).map(m => m.name.replace(/^models\//, ''));
+    const vv = n => (n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1] * 1; all.sort((a, b) => (/lite/.test(a) - /lite/.test(b)) || (/preview|exp/.test(a) - /preview|exp/.test(b)) || vv(b) - vv(a));
+    c.alts = all.slice(0, 6);
     if ((j.models || []).some(m => m.name === 'models/gemini-flash-latest')) { c.model = 'gemini-flash-latest'; iaSave(c); return c.model; }
     const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /flash/.test(m.name) && !/lite|image|tts|live|audio|thinking|exp|preview|embed|computer|robot|native|nano|customtools/.test(m.name));
     const v = n => (n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1] * 1;
@@ -10869,14 +10872,22 @@ async function iaCall(prompt, o = {}) {
   const model = await iaGeminiModel(c);
   const body = { systemInstruction: { parts: [{ text: o.system || IA_SYS }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: o.temp ?? 0.4, maxOutputTokens: o.max || 8000 } };
   if (o.json) body.generationConfig.responseMimeType = 'application/json';
-  if (o.onModel) o.onModel(model);
-  const r = await iaFetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body: JSON.stringify(body) }, o.ms || 90000);
-  const j = await r.json();
-  if (!r.ok) { if (r.status === 404) { c.model = ''; iaSave(c); } throw new Error((j.error && j.error.message) || ('HTTP ' + r.status)); }
-  return ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
+  const tries = [model, model, ...((iaCfg().alts || []).filter(m => m !== model))].slice(0, 5); let last = null;
+  for (let i = 0; i < tries.length; i++) {
+    const m = tries[i]; if (o.onModel) o.onModel(m + (i ? ' (reintento)' : ''));
+    if (i) await new Promise(res => setTimeout(res, i === 1 ? 2500 : 1200));
+    try {
+      const r = await iaFetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body: JSON.stringify(body) }, o.ms || 90000);
+      const j = await r.json();
+      if (!r.ok) { const msg = (j.error && j.error.message) || ('HTTP ' + r.status); if (r.status === 404 && i === 0) { const c2 = iaCfg(); c2.model = ''; iaSave(c2); } if (r.status === 503 || r.status === 500 || r.status === 404 || /high demand|overload|unavailable|try again/i.test(msg)) { last = new Error(msg); continue; } throw new Error(msg); }
+      return ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
+    } catch (e) { if (e.message === 'timeout' && i < tries.length - 1) { last = e; continue; } throw e; }
+  }
+  throw last || new Error('busy');
 }
 function iaErr(e) {
   const m = String(e && e.message || e);
+  if (/high demand|overload|unavailable|busy/i.test(m)) return 'Los servidores de Google están saturados en este momento (pasa a veces con la versión gratis). Probé varias veces y con otros modelos; espera unos minutos y vuelve a tocar el botón.';
   if (m === 'timeout') return 'La IA tardó demasiado en responder. Revisa tu internet e inténtalo otra vez.';
   if (m === 'nokey') return 'Aún no conectas la IA. Abre <b>🧠 Plan con IA</b> → Ajustes y pega tu clave.';
   if (/quota|429|rate|exhaust/i.test(m)) return 'Llegaste al límite gratis de la IA por ahora. Espera un minuto (o hasta mañana) y vuelve a intentar.';
@@ -10949,6 +10960,7 @@ function iaReadGoals() {
 }
 async function iaMakePlan() {
   const G = iaReadGoals(), prev = KV.get('fx:iaplan'); iaRender(true);
+  const st = m => { const b = $('#iaMake', iaM); if (b) b.textContent = '🧠 Pensando… (' + m + ')'; };
   const done = prev ? Object.values(N).filter(n => n.type === 'tema' && n.doneAt && n.doneAt >= prev.at).map(n => n.name) : [];
   const prompt = `OBJETIVOS DEL ESTUDIANTE:
 ${G.goals.map(g => `- ${g.t}${g.d ? ' (hasta ' + g.d + ')' : ''}`).join('\n')}
@@ -10966,7 +10978,7 @@ ${G.goat !== false ? `- MODO GOAT (el estudiante quiere terminar lo antes posibl
 Responde con este JSON:
 {"diagnostico":"2-4 frases: ritmo necesario vs ritmo actual","fin_estimado":[{"objetivo":"texto","fecha":"YYYY-MM-DD"}],"dias":[{"fecha":"YYYY-MM-DD","bloques":[{"id":"id del tema","tipo":"teoria|preguntas|repaso","min":60}]}],"semanas":[{"desde":"YYYY-MM-DD","temas":["id"]}],"consejos":["máximo 4 consejos concretos"]}`;
   try {
-    const txt = await iaCall(prompt, { json: true, max: 12000 }), J = iaJson(txt);
+    const txt = await iaCall(prompt, { json: true, max: 12000, onModel: st }), J = iaJson(txt);
     const ok = id => N[id] && N[id].type === 'tema';
     J.dias = (J.dias || []).map(d => ({ fecha: d.fecha, bloques: (d.bloques || []).filter(b => ok(b.id)).map(b => ({ id: b.id, tipo: b.tipo || 'teoria', min: +b.min || 60 })) })).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.fecha || ''));
     J.fin = (J.fin_estimado || []).filter(f => f && f.fecha);
