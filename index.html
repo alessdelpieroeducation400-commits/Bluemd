@@ -2728,6 +2728,84 @@ html:not(.dark)[data-bg=neon] body{background:var(--bg)}
 .mu-fban>span{font-size:13.5px;color:var(--muted);line-height:1.45}
 .mu-fba{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .jv-fr{margin-top:8px;padding:8px 12px;border-left:3px solid #38bdf8;border-radius:8px;background:color-mix(in srgb,#38bdf8 8%,transparent);font-style:italic}
+/* V9.1 micrófono + cuenta regresiva */
+.jv-mic{padding:0 12px;display:inline-flex;align-items:center}
+.jv-mic.on{background:#ef4444;color:#fff;border-color:#ef4444;animation:jvMicP 1.2s ease-in-out infinite}
+@keyframes jvMicP{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.fs-cd{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(6,10,20,.82);backdrop-filter:blur(6px);color:#fff}
+.fs-cdn{font-size:150px;font-weight:800;line-height:1;background:linear-gradient(180deg,#7dd3fc,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(56,189,248,.45));animation:fsCdPop .9s ease-out}
+.fs-cd small{font-size:16px;opacity:.8}
+@keyframes fsCdPop{0%{transform:scale(1.5);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:1}}
+/* V9.2 sesión guiada */
+.abtn.sgb{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border-color:transparent}
+.abtn.sgb .ic{color:#fff}
+.sg-opts{display:grid;gap:10px}
+.sg-opt{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.sg-opt span{font-size:13px;color:var(--muted);line-height:1.4}
+.sg-opt.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}
+.sg-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:880;width:min(880px,calc(100vw - 150px));padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line));box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.sg-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sg-pill{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff}
+.sg-txt{flex:1;min-width:200px;font-size:13.5px;color:var(--ink)}
+.sg-idea{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.sg-idea span{flex:1 1 100%}
+.sg-idea .inp{flex:1;min-width:220px}
+.sg-why{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--blue) 8%,transparent);border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);font-size:13.5px;display:grid;gap:8px}
+.sg-wc{display:flex;gap:6px;flex-wrap:wrap}
+.sg-sum{display:grid;gap:10px}
+.sg-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sg-k>div{display:grid;justify-items:center;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.sg-k b{font-size:26px}.sg-k span{font-size:12px;color:var(--muted)}
+.sg-goal{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#22c55e 10%,transparent);font-size:13.5px}
+.sg-l{display:grid;gap:6px;font-size:13px;font-weight:600}
+#nowCard [data-sgstart]{margin-right:6px}
+@media (max-width:760px){.sg-bar{width:calc(100vw - 20px);bottom:76px}}
+/* V9.3 mentor */
+.mt-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.mt-k>div{display:grid;justify-items:center;padding:8px 4px;border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,transparent);text-align:center}
+.mt-k b{font-size:16px}.mt-k span{font-size:11px;color:var(--muted)}
+.mt-pr{margin-top:8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#f59e0b 10%,transparent)}
+.mt-pr ol{margin:4px 0 0;padding-left:20px}
+.mt-g{display:grid;grid-template-columns:1fr 90px auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.mt-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.mt-bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px}
+.mt-set{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mt-set label{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:8px;font-size:13px}
+.mt-set label.mt-why{grid-template-columns:1fr}
+/* V9.4 IA */
+.iam{max-width:760px}
+.ia-tabs{margin-bottom:12px}
+.ia-f,.ia-f2{display:grid;gap:6px;font-size:13px;font-weight:600;margin-bottom:10px}
+.ia-how{font-size:13px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.ia-how ol{margin:6px 0;padding-left:20px}
+.ia-goals{display:grid;gap:6px;margin-bottom:10px}
+.ia-g{display:grid;grid-template-columns:1fr 150px 32px;gap:6px;align-items:center}
+.ia-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ia-row label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.ia-plan{display:grid;gap:10px;margin-top:12px}
+.ia-draft{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#f59e0b 12%,transparent);font-size:13px}
+.ia-diag{margin:0;padding:10px 12px;border-left:3px solid #38bdf8;border-radius:8px;background:color-mix(in srgb,#38bdf8 8%,transparent);font-size:13.5px}
+.ia-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:340px;overflow:auto}
+.ia-day{display:grid;gap:4px;padding:10px;border-radius:12px;border:1px solid var(--line);font-size:12.5px}
+.ia-day.today{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent)}
+.ia-day small,.ia-today small{color:var(--muted)}
+.ia-tips{margin:0;padding-left:20px;font-size:13px}
+.ia-err{color:var(--red);font-size:13px}
+.ia-today{display:grid;gap:6px;margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--blue) 8%,transparent);font-size:13px}
+.ia-today>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ia-ok{color:var(--green);font-weight:800}
+.ia-x{margin-top:12px}
+.ia-btn{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:0}
+.ia-xa{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#7c3aed 9%,transparent);border:1px solid color-mix(in srgb,#7c3aed 25%,transparent);font-size:13.5px;line-height:1.55}
+@media (max-width:640px){.ia-row{grid-template-columns:1fr}.ia-g{grid-template-columns:1fr 120px 32px}}
+.iam .look-foot{position:static;margin-top:10px}
+.ia-days{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;grid-auto-rows:auto}.ia-day>b::first-letter{text-transform:uppercase}@media (max-width:640px){.ia-days{grid-template-columns:1fr}}
+.iam .ia-days{display:flex!important;flex-direction:column;gap:6px}.iam .ia-day{display:flex!important;flex-wrap:wrap;gap:4px 10px;align-items:baseline;position:static!important}.iam .ia-day>b{min-width:150px}
+.iam .ia-day{width:100%;box-sizing:border-box}
+.ia-goat{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f59e0b 10%,transparent)}
+.ia-fin{display:flex;flex-wrap:wrap;gap:6px}.ia-fin span{padding:5px 10px;border-radius:99px;background:color-mix(in srgb,#22c55e 12%,transparent);font-size:12.5px}
+.ia-up{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#f59e0b 14%,transparent)}
+.ia-up .btn{margin-left:auto}
 </style></head><body>
 <header class="top">
   <div class="logo">
@@ -10263,9 +10341,10 @@ jvMusic = function (t) {
   const r = _jvfMusic(t);
   try {
     if (r && /^Pongo /.test(r.html) && fmuAllowed()) return { html: `Estás en modo enfoque, así que sigo con “${esc(muListName(fmuAllowed()))}”. La dejo lista para cuando termines.`, say: 'Estás en modo enfoque. Sigo con tu música de enfoque.' };
-    if (r && /^Pongo /.test(r.html) && !fsCur() && mp.cur) {
+    if (r && /^Pongo /.test(r.html) && fsCur()) { r.html = '♫'; r.say = ''; }
+    else if (r && /^Pongo /.test(r.html) && mp.cur) {
       const f = jvFrase(mp.cur);
-      r.html += `<div class="jv-fr">“${esc(f)}”</div>`; r.say = `${r.say} ${f}`;
+      r.html = `<div class="jv-fr">“${esc(f)}”</div>`; r.say = f;
     }
   } catch (_) { }
   return r;
@@ -10280,6 +10359,711 @@ jvUnderstand = function (raw) {
   return _jvfUnd(raw);
 };
 window.jvfDbg = { frase: t => jvFrase(t), n: () => JVF.length };
+
+/* V9.1 — Micrófono para hablarle a Jarvis + cuenta regresiva y avisos del modo enfoque */
+const JVR = { rec: null, on: false };
+const jvRecOk = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+function jvMicBtn() {
+  const f = $('#jvForm', jvBox); if (!f || $('#jvMic', f)) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'jvMic'; b.className = 'btn jv-mic'; b.title = jvRecOk() ? 'Hablarle (toca, habla y se envía solo)' : 'Tu navegador no reconoce voz: usa Edge o Chrome';
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  f.insertBefore(b, f.querySelector('button[type=submit]'));
+}
+function jvListen() {
+  if (JVR.on) { try { JVR.rec.stop(); } catch (_) { } return; }
+  if (!jvRecOk()) { toast('Tu navegador no reconoce voz. Abre BlueMD en Edge o Chrome.'); return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R(), inp = $('#jvTxt'), btn = $('#jvMic');
+  r.lang = 'es-PE'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  let txt = '';
+  try { speechSynthesis.cancel(); } catch (_) { }
+  r.onstart = () => { JVR.on = true; btn && btn.classList.add('on'); if (inp) { inp.value = ''; inp.placeholder = 'Te escucho…'; } jvDuck(true); };
+  r.onresult = e => { txt = [...e.results].map(x => x[0].transcript).join(' ').trim(); if (inp) inp.value = txt; };
+  r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Dale permiso al micrófono (el candado junto a la dirección → Micrófono → Permitir).'); else if (e.error === 'network') toast('El reconocimiento de voz necesita internet.'); };
+  r.onend = () => {
+    JVR.on = false; btn && btn.classList.remove('on'); jvDuck(false);
+    if (inp) inp.placeholder = `Escríbele a ${jvCfg().name}…`;
+    if (txt) { jvSend(txt); if (inp) inp.value = ''; }
+  };
+  JVR.rec = r; try { r.start(); } catch (_) { JVR.on = false; }
+}
+const _jvrRender = jvRender;
+jvRender = function () { const out = _jvrRender.apply(this, arguments); try { jvMicBtn(); } catch (_) { } return out; };
+jvBox.addEventListener('click', e => { if (e.target.closest('#jvMic')) { e.preventDefault(); jvListen(); } });
+try { jvMicBtn(); } catch (_) { }
+
+/* --- modo enfoque: cuenta regresiva de 5 s --- */
+const _jvrBegin = fsBegin;
+fsBegin = function () {
+  if (document.querySelector('.fs-cd')) return;
+  closeAll(); fsAudioUnlock();
+  const o = document.createElement('div'); o.className = 'fs-cd'; o.innerHTML = '<div class="fs-cdn">5</div><small>Prepárate…</small><button class="btn ghost sm" data-fscdx>Cancelar</button>';
+  document.body.appendChild(o);
+  let n = 5, T = null; const finish = go2 => { clearInterval(T); o.remove(); if (go2) { _jvrBegin(); jvSay(`Empezamos, señor. ${fsCfg().work} minutos de concentración.`); } };
+  o.querySelector('[data-fscdx]').addEventListener('click', () => finish(false));
+  fsBeep(1);
+  T = setInterval(() => { n--; if (n <= 0) { fsBeep(2); finish(true); return; } const d = o.querySelector('.fs-cdn'); d.textContent = n; d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; fsBeep(1); }, 1000);
+};
+/* --- Jarvis avisa descansos y final --- */
+const _jvrNext = fsNext;
+fsNext = function (skip) {
+  const before = fsCur(); const r = _jvrNext.apply(this, arguments); const after = fsCur();
+  try { if (before && after && before.phase !== after.phase) jvSay(after.phase === 'work' ? `De vuelta al estudio, señor. Ronda ${after.round} de ${after.rounds}.` : 'Hora de descansar, señor. Párate, toma agua y estira un poco.'); } catch (_) { }
+  return r;
+};
+const _jvrIds = muIds;
+muIds = function (src) { if (src === 'nofocus') { const f = new Set(_jvrIds('focus')), o = _jvrIds('all').filter(i => !f.has(i)); return o.length ? o : _jvrIds('all'); } return _jvrIds(src); };
+const _jvrEnd = fsEnd;
+fsEnd = function (finished) {
+  const c = fsCur(); const r = _jvrEnd.apply(this, arguments);
+  if (c) {
+    const done = c.done || 0;
+    setTimeout(() => {
+      try { if (muIds('nofocus').some(muHas)) { muSetMode('shuffle'); muStart('nofocus'); } } catch (_) { }
+      jvSay(finished ? `Terminó tu sesión de enfoque, señor. ${done} ${done === 1 ? 'ronda' : 'rondas'} completas. Buen trabajo. Te pongo tu música para descansar.` : 'Listo, señor, terminé el enfoque. Te pongo tu música.');
+    }, 400);
+  }
+  return r;
+};
+window.jvrDbg = { mic: () => !!$('#jvMic'), ids: s => muIds(s) };
+
+/* V9.2 — Sesión guiada "Empezar a estudiar": tema nuevo (calentamiento → teoría completa → banqueo → flashcards → cierre)
+   o tema ya leído (preguntas primero → dominado o repasar falladas → flashcards → cierre).
+   Mide velocidad de lectura, avisa "avance", pregunta "¿por qué fallaste?". */
+const SGK = 'sg:cur';
+const sgGet = () => KV.get(SGK) || null;
+const sgPut = s => { if (s) KV.put(SGK, s); else KV.del(SGK); };
+const SGW = { tid: null, list: null };
+let sgT = null, sgAct = 0;
+const sgView = () => ($('.view.on') || {}).id || '';
+const sgMin = s => { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { sgAct = Date.now(); }, { passive: true, capture: true }));
+$('#theory').addEventListener('scroll', () => { sgAct = Date.now(); }, { passive: true });
+
+function sgRecMode(tid) {
+  const n = N[tid]; if (!n) return 'nuevo';
+  const rec = KV.get('fx:sgt:' + tid) || {}, td = typeof tdOf === 'function' ? null : null;
+  if (n.status === 2 || rec.read) return 'leido';
+  try { if (topic && topic.id === tid) { const S = bankStats(); if (S.n && S.ans >= S.n / 2) return 'leido'; } } catch (_) { }
+  return 'nuevo';
+}
+function sgWpmAvg(days) {
+  let w = 0, s = 0; const now = new Date();
+  for (let i = 0; i < (days || 7); i++) { const d = new Date(now - i * 864e5), k = 'fx:rd:' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), r = KV.get(k); if (r) { w += r.w || 0; s += r.s || 0; } }
+  return s >= 60 ? Math.round(w / s * 60) : 0;
+}
+/* --- palabras por parte de la teoría --- */
+function sgSections() {
+  if (!topic) return [];
+  if (SGW.tid === topic.id && SGW.list && SGW.list.length && SGW.list.every(x => doc.contains(x.el))) return SGW.list;
+  const toc = (topic.toc || []).map(([id, t, l]) => ({ id, t, l, el: document.getElementById(id) })).filter(x => x.el && doc.contains(x.el));
+  const wc = s => (s.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g) || []).length;
+  if (!toc.length) { const w = wc(doc.innerText || ''); SGW.list = w > 30 ? [{ id: '', t: 'Teoría', l: 'h2', el: doc.firstElementChild || doc, w }] : []; SGW.tid = topic.id; return SGW.list; }
+  toc.forEach((x, i) => { try { const r = document.createRange(); r.setStartBefore(x.el); if (toc[i + 1]) r.setEndBefore(toc[i + 1].el); else r.setEndAfter(doc.lastChild); x.w = wc(r.toString()); } catch (_) { x.w = 0; } });
+  try { const r = document.createRange(); r.setStart(doc, 0); r.setEndBefore(toc[0].el); toc[0].w += wc(r.toString()); } catch (_) { }
+  SGW.tid = topic.id; SGW.list = toc; return toc;
+}
+function sgCurIdx(L) {
+  const th = $('#theory'), top = th.getBoundingClientRect().top + th.clientHeight * 0.35; let k = 0;
+  L.forEach((x, i) => { if (x.el.getBoundingClientRect().top <= top) k = i; });
+  return k;
+}
+/* --- arranque --- */
+const sgM = mkModal('sgModal', 'evm sgm', 'Empezar a estudiar', 'target');
+function sgOpen(tid) {
+  tid = tid || (topic && topic.id) || (KV.get('last') || {}).t;
+  if (!tid || !N[tid]) { toast('Primero abre un tema.'); return; }
+  const rec = sgRecMode(tid), n = N[tid], avg = sgWpmAvg(7);
+  $('.modal-b', sgM).innerHTML = `<p class="muted" style="margin:0 0 12px">Tema: <b>${esc(n.name)}</b></p>
+    <div class="sg-opts">
+      <button class="sg-opt ${rec === 'nuevo' ? 'on' : ''}" data-sgmode="nuevo"><b>📖 Es nuevo para mí</b><span>3–5 preguntas de calentamiento (sin presión) → la teoría completa, en orden → banqueo → flashcards.</span></button>
+      <button class="sg-opt ${rec === 'leido' ? 'on' : ''}" data-sgmode="leido"><b>🎯 Ya lo leí</b><span>Preguntas primero. Si sacas 80% o más, lo damos por dominado; si no, repasas solo lo que fallaste.</span></button>
+    </div>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">${avg ? `Tu velocidad de lectura esta semana: <b>${avg} palabras por minuto</b>.` : 'Mientras lees, mediré tus palabras por minuto para ponerte metas.'}</p>
+    <div class="look-foot"><button class="btn ghost" data-close>Cancelar</button><button class="btn fs-go" id="sgGo" data-tid="${tid}">▶ Empezar</button></div>`;
+  sgM.classList.add('on');
+}
+sgM.addEventListener('click', e => {
+  const o = e.target.closest('[data-sgmode]'); if (o) { $$('.sg-opt', sgM).forEach(b => b.classList.toggle('on', b === o)); return; }
+  const g = e.target.closest('#sgGo'); if (g) { const m = ($('.sg-opt.on', sgM) || {}).dataset; sgStart(g.dataset.tid, m && m.sgmode || 'nuevo'); }
+});
+function sgStart(tid, mode) {
+  closeAll(); if (!topic || topic.id !== tid) openTopic(tid);
+  const S = bankStats();
+  const s = { tid, mode, t0: Date.now(), step: '', warm0: S.ans, ans0: S.ans, ok0: S.ok, rd: { secs: {}, max: -1, nudged: {}, asked: {}, done: 0 }, ideas: [], why: {} };
+  sgPut(s); sgStep(mode === 'nuevo' ? (S.n ? 'warm' : 'read') : (S.n ? 'bank' : 'read'));
+  sgLoop(); jvSay(mode === 'nuevo' ? 'Vamos, señor. Primero un calentamiento rápido, sin presión.' : 'Vamos, señor. Preguntas primero.');
+}
+function sgStep(step, noNav) {
+  const s = sgGet(); if (!s) return; s.step = step;
+  if (step === 'read') s.rd.t0 = s.rd.t0 || Date.now();
+  if (step === 'bank' && !s.b0) { s.b0 = Date.now(); try { if (topic && topic.id === s.tid) { const S = bankStats(); s.ans0 = S.ans; s.ok0 = S.ok; } } catch (_) { } }
+  sgPut(s);
+  if (!noNav) {
+    if (step === 'warm' || step === 'bank') { go('banqueo', { topic: s.tid }); if (step === 'bank' && s.mode === 'nuevo') { try { setBankMode('all'); const B = topic.bank, L = bankList(), u = L.find(i => !B.ans[i]); if (u != null) { B.i = u; renderBank(); } } catch (_) { } } }
+    else if (step === 'read') { go('tema', { topic: s.tid }); setTimeout(() => { $('#theory').scrollTo({ top: 0 }); SGW.list = null; }, 120); }
+    else if (step === 'cards') { go('tema', { topic: s.tid }); setTimeout(() => { const b = $('#fcFocusBtn'); if (b) b.click(); }, 150); }
+  }
+  if (step === 'close') { sgClose(); return; }
+  sgBar();
+}
+/* --- barra guía --- */
+const sgB = document.createElement('div'); sgB.id = 'sgBar'; sgB.className = 'sg-bar'; sgB.hidden = true; document.body.appendChild(sgB);
+const SG_LBL = { warm: 'Calentamiento', read: 'Teoría', bank: 'Banqueo', cards: 'Flashcards' };
+function sgBar() {
+  const s = sgGet(); if (!s || !N[s.tid]) { sgB.hidden = true; return; }
+  sgB.hidden = false; const v = sgView(), wantV = s.step === 'warm' || s.step === 'bank' ? 'v-banqueo' : 'v-tema';
+  let txt = '', btn = '', extra = '';
+  const S = topic && topic.id === s.tid ? bankStats() : null;
+  if (s.step === 'warm') {
+    const k = S ? S.ans - s.warm0 : 0;
+    txt = `Responde 3 a 5 preguntas, sin presión: fallar ahora te ayuda a leer mejor. <b>Llevas ${Math.max(0, k)}.</b>`;
+    btn = `<button class="btn sm ${k >= 3 ? 'pri' : 'ghost'}" data-sgnext="read">${k >= 3 ? 'Ir a la teoría' : 'Saltar a la teoría'}</button>`;
+  } else if (s.step === 'read') {
+    const L = topic && topic.id === s.tid ? sgSections() : [], r = s.rd, cur = r.cur || 0, tot = Object.values(r.secs).reduce((a, b) => a + b, 0);
+    const wpm = sgReadWpm(s, L);
+    const mains = L.filter(x => x.l === 'h2').length, useM = mains >= 2 && L.length > 8, mi = useM ? L.slice(0, cur + 1).filter(x => x.l === 'h2').length || 1 : cur + 1;
+    txt = L.length ? `Parte <b>${mi} de ${useM ? mains : L.length}</b> · ${sgMin(tot)} leyendo${wpm ? ` · <b>${wpm}</b> palabras/min` : ''}` : 'Este tema aún no tiene teoría importada.';
+    btn = `<button class="btn sm ${r.end ? 'pri' : 'ghost'}" data-sgnext="bank">${r.end ? '¡Listo! A banquear' : 'Terminé la teoría'}</button>`;
+    if (s.ask) extra = `<div class="sg-idea"><span>Antes de seguir: en una línea, ¿cuál fue la idea principal de <b>«${esc(s.ask.t.replace(/[?¿]+$/, ""))}»</b>?</span><input class="inp" id="sgIdea" placeholder="Escríbela o díctala con el 🎤 de Jarvis…" autocomplete="off"><button class="btn sm pri" data-sgidea>Guardar</button><button class="btn sm ghost" data-sgideax>Saltar</button></div>`;
+  } else if (s.step === 'bank') {
+    const ans = S ? S.ans : 0, n = S ? S.n : 0, k = S ? S.ans - s.ans0 : 0, ok = S ? S.ok - s.ok0 : 0, pct = k ? Math.round(ok / k * 100) : 0;
+    if (s.mode === 'leido' && k >= Math.min(10, n) && n) {
+      txt = pct >= 80 ? `<b>${pct}% de acierto en ${k} preguntas.</b> ¡Lo dominas! No hace falta releer.` : `<b>${pct}% de acierto en ${k}.</b> Repasa tus falladas: en cada una te llevo a la parte exacta de la teoría.`;
+      btn = pct >= 80 ? `<button class="btn sm pri" data-sgnext="cards">Pasar a flashcards</button>` : `<button class="btn sm pri" data-sgwrong>Repasar falladas</button><button class="btn sm ghost" data-sgnext="cards">Flashcards</button>`;
+    } else {
+      txt = `Respondidas <b>${ans}/${n}</b>${k ? ` · en esta sesión ${ok}/${k} (${pct}%)` : ''}${s.mode === 'leido' ? ' · meta: 10 preguntas' : ''}`;
+      btn = `<button class="btn sm ${n && ans >= n ? 'pri' : 'ghost'}" data-sgnext="cards">Pasar a flashcards</button>`;
+    }
+  } else if (s.step === 'cards') {
+    txt = 'Repasa las flashcards de hoy. Las que fallaste en el banqueo conviértelas en flashcard.';
+    btn = `<button class="btn sm pri" data-sgnext="close">Terminar sesión</button>`;
+  }
+  const away = v !== wantV ? `<button class="btn sm ghost" data-sgback>${s.step === 'bank' && v === 'v-tema' ? 'Volver a la pregunta' : 'Volver a la sesión'}</button>` : '';
+  sgB.innerHTML = `<div class="sg-row"><span class="sg-pill">${SG_LBL[s.step] || ''}</span><span class="sg-txt">${txt}</span>${away}${btn}<button class="icon-btn sm" data-sgx title="Terminar la sesión guiada">${ic('x', 'sm')}</button></div>${extra}`;
+}
+sgB.addEventListener('click', e => {
+  const s = sgGet(); if (!s) return;
+  const nx = e.target.closest('[data-sgnext]'); if (nx) { if (s.step === 'read') sgReadSave(); sgStep(nx.dataset.sgnext); if (nx.dataset.sgnext === 'bank') jvSay('Muy bien, señor. Ahora a banquear. Si fallas, te digo dónde está en la teoría.'); return; }
+  if (e.target.closest('[data-sgback]')) { sgStep(s.step); return; }
+  if (e.target.closest('[data-sgwrong]')) { go('banqueo', { topic: s.tid }); setBankMode('wrong'); return; }
+  if (e.target.closest('[data-sgidea]')) { const v = ($('#sgIdea') || {}).value || ''; if (v.trim()) s.ideas.push({ t: s.ask.t, v: v.trim() }); delete s.ask; sgPut(s); sgBar(); return; }
+  if (e.target.closest('[data-sgideax]')) { delete s.ask; sgPut(s); sgBar(); return; }
+  if (e.target.closest('[data-sgx]')) { confirmBox('Terminar la sesión guiada', 'Guardo lo que llevas y te muestro el resumen.', 'Terminar', () => { if (s.step === 'read') sgReadSave(); sgClose(); }); }
+});
+sgB.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'sgIdea') { e.preventDefault(); $('[data-sgidea]', sgB).click(); } });
+/* --- lectura --- */
+function sgReadWpm(s, L) {
+  let w = 0, t = 0; (L || []).forEach((x, i) => { const sec = s.rd.secs[i] || 0; if (i < s.rd.max && sec >= 8 && x.w) { w += x.w; t += sec; } });
+  return t >= 30 ? Math.round(w / t * 60) : 0;
+}
+function sgReadSave() {
+  const s = sgGet(); if (!s || s.rd.saved) return; const L = topic && topic.id === s.tid ? sgSections() : [];
+  if (s.rd.end) s.rd.max = L.length;
+  let w = 0, t = 0; L.forEach((x, i) => { const sec = s.rd.secs[i] || 0; if (i < s.rd.max && sec >= 8 && x.w) { w += x.w; t += sec; } });
+  s.rd.saved = 1; s.rd.w = w; s.rd.s = t; s.rd.wpm = t >= 30 ? Math.round(w / t * 60) : 0; sgPut(s);
+  if (t >= 30) { const k = 'fx:rd:' + todayKey(), r = KV.get(k) || { w: 0, s: 0 }; r.w += w; r.s += t; KV.put(k, r); }
+  const rec = KV.get('fx:sgt:' + s.tid) || {}; rec.read = Date.now(); if (s.rd.wpm) rec.wpm = s.rd.wpm; KV.put('fx:sgt:' + s.tid, rec);
+}
+function sgTick() {
+  const s = sgGet(); if (!s) { clearInterval(sgT); sgT = null; sgB.hidden = true; return; }
+  if (s.step === 'read' && sgView() === 'v-tema' && topic && topic.id === s.tid && !document.hidden && Date.now() - sgAct < 180e3) {
+    const L = sgSections(); if (!L.length) { sgBar(); return; }
+    const i = sgCurIdx(L), r = s.rd; r.secs[i] = (r.secs[i] || 0) + 1;
+    if (i > r.max) {
+      const was = r.max; r.max = i;
+      if (s.mode === 'nuevo' && was >= 0 && !s.ask) {
+        let j = -1; const mainAt = k => L.length <= 8 || L[k].l === 'h2';
+        if (mainAt(i)) for (let k = i - 1; k >= 0; k--) if (mainAt(k)) { j = k; break; }
+        if (j >= 0 && !r.asked[j]) { let t = 0; for (let k = j; k < i; k++) t += r.secs[k] || 0; if (t >= 30) { r.asked[j] = 1; s.ask = { t: L[j].t.slice(0, 70) }; } }
+      }
+    }
+    r.cur = i;
+    const th = $('#theory'); if (i === L.length - 1 && th.scrollTop + th.clientHeight >= th.scrollHeight - 120 && !r.end) { r.end = 1; jvSay('Terminó la teoría, señor. Ahora a banquear.'); }
+    const avg = sgReadWpm(s, L) || sgWpmAvg(7) || 200, target = (L[i].w || 0) / avg * 60, spent = r.secs[i];
+    if (spent > Math.max(180, target * 2.5) && !r.nudged[i]) { r.nudged[i] = 1; jvSay(`Señor, lleva ${Math.round(spent / 60)} minutos en esta parte. Avance: quédese con la idea principal y siga.`); toast('Jarvis: llevas mucho rato en esta parte. ¡Avanza! 💪'); }
+    sgPut(s);
+  }
+  if (Date.now() % 3 < 1 || true) sgBar();
+}
+function sgLoop() { clearInterval(sgT); sgT = setInterval(sgTick, 1000); sgBar(); }
+/* --- ¿por qué fallaste? --- */
+const SG_WHY = [['nosabia', 'No lo sabía'], ['confundi', 'Lo confundí con otra cosa'], ['leimal', 'Leí mal la pregunta'], ['apure', 'Me apuré']];
+const SG_TIP = {
+  nosabia: 'Normal: aún no lo tenías. Toca <b>“Ir a la parte de la teoría”</b>, lee solo esa parte y vuelve con “Volver a la pregunta”.',
+  confundi: 'Las confusiones se arreglan comparando. Lee esa parte de la teoría y luego toca <b>“Convertir en flashcard”</b>: así lo repasas hasta distinguirlos.',
+  leimal: 'Antes de mirar las opciones, lee la pregunta completa y ubica la palabra clave: <b>NO, EXCEPTO, más frecuente, primera elección</b>.',
+  apure: 'Respira. Descarta primero 2 alternativas que seguro no son, y recién elige entre las que quedan.'
+};
+const _sgRenderBank = renderBank;
+renderBank = function () {
+  const r = _sgRenderBank.apply(this, arguments);
+  try {
+    const s = sgGet(); if (!s || s.tid !== topic.id) return r;
+    const B = topic.bank, q = topic.quiz.preguntas[B.i], a = bankMode !== 'all' ? B.rt[B.i] : B.ans[B.i], ex = $('#bank .expl.on');
+    if (!q || !a || a === q.correcta || !ex) { sgBar(); return r; }
+    const box = document.createElement('div'); box.className = 'sg-why';
+    if (s.step === 'warm') box.innerHTML = '<span>Tranquilo: todavía no lees el tema. Esta pregunta te la vuelvo a poner después de la teoría.</span>';
+    else { const k = s.tid + ':' + B.i + ':' + bankMode, got = (s.whyQ || {})[k]; box.innerHTML = got ? `<span>${SG_TIP[got]}</span>` : `<b>¿Por qué fallaste?</b><div class="sg-wc">${SG_WHY.map(([id, t]) => `<button class="btn sm ghost" data-sgwhy="${id}" data-k="${k}">${t}</button>`).join('')}</div>`; }
+    ex.appendChild(box); sgBar();
+  } catch (_) { }
+  return r;
+};
+$('#bank').addEventListener('click', e => {
+  const w = e.target.closest('[data-sgwhy]'); if (!w) return; const s = sgGet(); if (!s) return;
+  s.why[w.dataset.sgwhy] = (s.why[w.dataset.sgwhy] || 0) + 1; s.whyQ = s.whyQ || {}; s.whyQ[w.dataset.k] = w.dataset.sgwhy; sgPut(s);
+  const tot = KV.get('fx:why') || {}; tot[w.dataset.sgwhy] = (tot[w.dataset.sgwhy] || 0) + 1; KV.put('fx:why', tot);
+  w.closest('.sg-why').innerHTML = `<span>${SG_TIP[w.dataset.sgwhy]}</span>`;
+});
+/* --- cierre --- */
+function sgClose() {
+  const s = sgGet(); if (!s) return; clearInterval(sgT); sgT = null; sgB.hidden = true;
+  if (s.step === 'read' && !s.rd.saved) { sgPut(s); sgReadSave(); }
+  const S2 = sgGet() || s, mins = Math.round((Date.now() - S2.t0) / 60e3), S = topic && topic.id === S2.tid ? bankStats() : { ans: S2.ans0, ok: S2.ok0 };
+  const k = S.ans - S2.ans0, ok = S.ok - S2.ok0, pct = k ? Math.round(ok / k * 100) : 0;
+  const wpm = S2.rd.wpm || 0, avg = sgWpmAvg(7), goal = Math.round(Math.max(avg, wpm, 150) * 1.1 / 5) * 5;
+  const whyTot = Object.entries(S2.why || {}).sort((a, b) => b[1] - a[1]), whyName = Object.fromEntries(SG_WHY);
+  const advice = whyTot.length && whyTot[0][0] === 'leimal' ? 'Tu error más común hoy fue <b>leer mal</b>: lee la pregunta completa antes de mirar las opciones.' : whyTot.length && whyTot[0][0] === 'apure' ? 'Hoy te <b>apuraste</b>: descarta 2 opciones antes de elegir.' : whyTot.length && whyTot[0][0] === 'confundi' ? 'Hoy hubo <b>confusiones</b>: haz flashcards comparando los conceptos que mezclaste.' : pct >= 80 ? '¡Gran sesión! Mañana vuelve con 10 preguntas de repaso para fijarlo.' : 'Mañana repasa las falladas: la segunda vuelta es la que fija.';
+  sgPut(null);
+  try { const H = KV.get('fx:sgh') || []; H.push({ d: todayKey(), tid: S2.tid, k, pct, wpm, min: mins }); KV.put('fx:sgh', H.slice(-40)); } catch (_) { }
+  $('.modal-b', sgM).innerHTML = `<div class="sg-sum">
+    <div class="sg-k"><div><b>${mins}</b><span>minutos</span></div><div><b>${k ? pct + '%' : '—'}</b><span>acierto (${ok}/${k})</span></div><div><b>${wpm || '—'}</b><span>palabras/min</span></div></div>
+    ${wpm || avg ? `<p class="sg-goal">📈 Tu promedio de la semana: <b>${avg || wpm} palabras/min</b>. <b>Meta: ${goal}</b>. Leer más rápido no es saltarse cosas: es no releer y quedarte con la idea de cada parte.</p>` : ''}
+    ${whyTot.length ? `<p class="muted" style="margin:6px 0">Por qué fallaste: ${whyTot.map(([w, n]) => `${whyName[w]} (${n})`).join(' · ')}</p>` : ''}
+    <p>${advice}</p>
+    ${S2.ideas.length ? `<details><summary>Tus ideas principales (${S2.ideas.length})</summary><ul>${S2.ideas.map(x => `<li><b>${esc(x.t)}:</b> ${esc(x.v)}</li>`).join('')}</ul></details>` : ''}
+    <label class="sg-l">Para cerrar: dime 3 cosas que aprendiste hoy<textarea class="inp" id="sg3" rows="3" placeholder="1. …&#10;2. …&#10;3. …"></textarea></label>
+    <div class="look-foot"><button class="btn ghost" data-close>Cerrar</button><button class="btn pri" id="sgSave" data-tid="${S2.tid}">Guardar y terminar</button></div></div>`;
+  $('.modal-h .mt', sgM).textContent = 'Resumen de la sesión';
+  sgM.classList.add('on');
+  jvSay(`Sesión terminada, señor. ${mins} ${mins === 1 ? "minuto" : "minutos"}${k ? `, ${pct} por ciento de acierto` : ''}${wpm ? `, ${wpm} palabras por minuto` : ''}. ${pct >= 80 ? 'Excelente trabajo.' : 'Mañana repasamos lo que falló.'}`);
+}
+sgM.addEventListener('click', e => {
+  const b = e.target.closest('#sgSave'); if (!b) return; const v = ($('#sg3') || {}).value || '';
+  if (v.trim()) { const rec = KV.get('fx:sgt:' + b.dataset.tid) || {}; rec.ideas = (rec.ideas || []).concat([{ d: todayKey(), v: v.trim() }]).slice(-10); KV.put('fx:sgt:' + b.dataset.tid, rec); }
+  closeAll(); $('.modal-h .mt', sgM).textContent = 'Empezar a estudiar'; toast('Sesión guardada. ¡Bien hecho!');
+});
+/* --- entradas --- */
+(function () { const f = document.querySelector('.acts [data-focus="topic"]'); if (f && !document.querySelector('[data-sgstart]')) f.insertAdjacentHTML('beforebegin', `<button class="abtn sgb" data-sgstart="" title="Sesión guiada: calentamiento, teoría, banqueo y flashcards"><svg class="ic"><use href="#i-target"/></svg><span>Empezar a estudiar</span></button>`); })();
+document.addEventListener('click', e => { const b = e.target.closest('[data-sgstart]'); if (!b) return; e.preventDefault(); if (sgGet()) { const s = sgGet(); if (!b.dataset.sgstart || b.dataset.sgstart === s.tid) { sgStep(s.step); return; } } sgOpen(b.dataset.sgstart || (topic && topic.id)); });
+const _sgNow = renderNow;
+renderNow = function () { const r = _sgNow.apply(this, arguments); try { $$('#nowCard [data-nowgo]').forEach(g => { const id = g.dataset.nowgo.split(':')[1], box = g.parentElement; if (box && !box.querySelector('[data-sgstart]') && N[id] && N[id].type === 'tema') box.insertAdjacentHTML('afterbegin', `<button class="btn sm fs-go" data-sgstart="${id}">▶ Empezar a estudiar</button>`); }); } catch (_) { } return r; };
+const _sgUnd = jvUnderstand;
+jvUnderstand = function (raw) {
+  const t = fold(raw || '');
+  if (/\b(empezar|empecemos|comenzar|vamos) a estudiar\b|\bempieza (la )?sesion\b|\bsesion guiada\b/.test(t)) { setTimeout(() => sgOpen(), 300); return { html: 'Vamos, señor. Elige si el tema es nuevo o ya lo leíste.', say: 'Vamos, señor.' }; }
+  return _sgUnd(raw);
+};
+const _sgFocusRestore = focusRestore;
+focusRestore = function () { const r = _sgFocusRestore.apply(this, arguments); try { if (sgGet()) sgLoop(); } catch (_) { } return r; };
+window.sgDbg = { open: id => sgOpen(id), start: (id, m) => sgStart(id, m), get: () => sgGet(), step: s => sgStep(s), secs: () => sgSections().map(x => [x.t.slice(0, 30), x.w]), wpm: () => sgWpmAvg(7), tick: () => sgTick() };
+
+/* V9.3 — Jarvis mentor: bitácora del día (buenos días, pausas con nombre, cierre de la noche), metas, "por qué" y modo rescate */
+const mtCfg = () => Object.assign({ wake: '07:00', bed: '23:00', pauseMax: 60, wT: 8, wH: 25, why: '' }, KV.get('fx:mtcfg') || {});
+const mtLogK = d => 'fx:mt:' + (d || todayKey());
+const mtLog = d => Object.assign({ pauses: [] }, KV.get(mtLogK(d)) || {});
+const mtPutLog = (L, d) => KV.put(mtLogK(d), L);
+const mtKey = dt => dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+const mtAgo = n => mtKey(new Date(Date.now() - n * 864e5));
+const mtHM = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ' ' + r + ' min' : ''}` : `${r} min`; };
+const mtSayHM = s => { const [h, m] = s.split(':').map(Number), H = h % 12 || 12; return `${H}${m ? ':' + pad2(m) : ''} ${h < 12 ? 'de la mañana' : h < 19 ? 'de la tarde' : 'de la noche'}`; };
+const MT = { pend: null };
+function mtStudyMin(d) { let s = 0; KV.keys().forEach(k => { if (k.startsWith('tm:' + d + ':')) { const v = KV.get(k) || {}; s += (v.teoria || 0) + (v.cards || 0) + (v.preg || 0); } }); return s / 60; }
+function mtParseWake(t) {
+  if (/\b(ahora|recien|ahorita|en este momento|hace un rato)\b/.test(t)) return jvHM(jvNowMin());
+  let m = /\b(\d{1,2})(?:[:.h](\d{2}))?\s*(y media|y cuarto)?\s*(am|a\.m\.|pm|p\.m\.|de la manana|de la tarde|de la noche|de la madrugada)?/.exec(t);
+  let h, mi;
+  if (m) { h = +m[1]; mi = +(m[2] || 0) || (m[3] === 'y media' ? 30 : m[3] ? 15 : 0); if (/pm|p\.m|tarde|noche/.test(m[4] || '') && h < 12) h += 12; }
+  else { m = /\b(una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\b\s*(y media|y cuarto)?\s*(de la manana|de la tarde|de la noche)?/.exec(t); if (!m) return null; h = JV_N[m[1]]; mi = m[2] === 'y media' ? 30 : m[2] ? 15 : 0; if (/tarde|noche/.test(m[3] || '') && h < 12) h += 12; }
+  if (h > 23 || mi > 59) return null; if (!m[4] && h === 12 && !/tarde/.test(t)) h = 12;
+  return pad2(h) + ':' + pad2(mi);
+}
+function mtStreak() { // días seguidos levantándose a tiempo (hasta 15 min tarde)
+  const g = jvMin(mtCfg().wake) + 15; let n = 0;
+  for (let i = 0; i < 60; i++) { const L = KV.get(mtLogK(mtAgo(i))); if (!L || !L.wake) { if (i === 0) continue; break; } if (jvMin(L.wake) <= g || L.rescue) n++; else break; }
+  return n;
+}
+/* ---------- buenos días ---------- */
+function mtMorning(force) {
+  const L = mtLog(), h = new Date().getHours();
+  if (L.wake || (!force && (h < 4 || h >= 15))) return false;
+  try { if (!force && localStorage.getItem('bluemd-mt-ask') === todayKey()) return false; localStorage.setItem('bluemd-mt-ask', todayKey()); } catch (_) { }
+  MT.pend = 'wake';
+  const html = `Buenos días, señor. ¿A qué hora te levantaste hoy?<div class="jv-acts">${['Ahora mismo', '6:00', '7:00', '8:00', '9:00', '10:00'].map(x => `<button class="btn sm ghost" data-jvq="${x === 'Ahora mismo' ? 'Recién me levanto' : 'A las ' + x}">${x}</button>`).join('')}</div>`;
+  if (!JV.open) jvOpen(true);
+  jvPush('bot', html); jvSay('Buenos días, señor. ¿A qué hora te levantaste hoy?');
+  return true;
+}
+function mtAfterSleep(L) {
+  const c = mtCfg(), w = jvMin(L.wake), g = jvMin(c.wake), late = w - g, y = KV.get(mtLogK(mtAgo(1))), st = mtStreak();
+  const yTxt = y && y.wake ? ` Ayer: ${y.wake}.` : '';
+  let msg, say;
+  if (late <= 15) { msg = `<b>${L.wake}</b>, a tiempo para tu meta de las ${c.wake}.${yTxt} ${st >= 2 ? `🔥 Racha de <b>${st} días</b> levantándote a tiempo.` : 'Así se empieza.'}`; say = `${mtSayHM(L.wake)}. A tiempo, señor.${st >= 2 ? ` Racha de ${st} días.` : ''}`; }
+  else {
+    const bed = jvHM((g - 8 * 60 + 1440) % 1440);
+    msg = `<b>${L.wake}</b>, señor: ${mtHM(late)} después de tu meta (${c.wake}).${yTxt} ¿Qué pasó anoche? Para levantarte a las ${c.wake}, hoy acuéstate antes de las <b>${bed}</b>.${late > 90 && c.why ? `<div class="jv-fr">Recuerda por qué lo haces: “${esc(c.why)}”</div>` : ''}`;
+    say = `${mtSayHM(L.wake)}. ${mtHM(late).replace('h', 'horas').replace('min', 'minutos')} tarde, señor. Hoy acuéstese antes de las ${mtSayHM(bed)}.`;
+  }
+  if (L.sleep && L.sleep <= 2) msg += ' Dormiste mal: hoy haz bloques más cortos (25 min) y no tomes café después de las 4 p. m.';
+  if (L.prios && L.prios.length) msg += `<div class="mt-pr"><b>Tus 3 prioridades de hoy</b><ol>${L.prios.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>`;
+  msg += `<div class="jv-acts"><button class="btn sm pri" data-jvq="Planifica mi día">Planifica mi día</button></div>`;
+  return { html: msg, say };
+}
+/* ---------- pausas con nombre ---------- */
+const MT_P = [
+  [/\b(cenar|almorzar|comer|lonchear|merendar)\b/, 'comer', 30, 'Buen provecho, señor.'],
+  [/\b(desayunar)\b/, 'desayunar', 20, 'Buen provecho, señor.'],
+  [/\b(al bano|ir al bano|bano)\b/, 'baño', 5, 'Aquí lo espero, señor.'],
+  [/\b(banarme|ducharme|duchar|bañarme)\b/, 'ducha', 15, 'Una ducha despeja. Aquí lo espero.'],
+  [/\b(quehacer|quehaceres|limpiar|ordenar|lavar|ayudar en casa|mandado)\b/, 'quehacer', 20, 'Entendido, señor.'],
+  [/\b(siesta|dormir un rato|echarme un rato)\b/, 'siesta', 25, 'Una siesta corta recarga. Más de 30 minutos atonta.'],
+  [/\b(descansar|descanso|estirarme|tomar aire)\b/, 'descanso', 15, 'Buen descanso, señor.'],
+  [/\b(salir|comprar|recoger)\b/, 'salida', 30, 'Cuídese, señor.']
+];
+function mtOpenPause() { const L = mtLog(); return L.pauses.find(p => !p.to) || null; }
+function mtStartPause(t) {
+  const hit = MT_P.find(([re]) => re.test(t)); if (!hit) return null;
+  const L = mtLog(); if (L.pauses.some(p => !p.to)) L.pauses.forEach(p => { if (!p.to) p.to = Date.now(); });
+  const dur = jvDur(t), exp = dur || hit[2], p = { k: hit[1], from: Date.now(), exp };
+  try { const c = fsCur(); if (c && c.phase === 'work' && !c.paused) { fsTogglePause(); p.fs = 1; } } catch (_) { }
+  L.pauses.push(p); mtPutLog(L);
+  return { html: `${hit[3]} Te doy <b>${exp} min</b>. ${p.fs ? 'Pausé tu enfoque.' : ''} Cuando vuelvas dime “ya volví”.`, say: `${hit[3]} ${exp} minutos. Cuando vuelva, dígame ya volví.` };
+}
+function mtEndPause(t) {
+  const L = mtLog(), p = L.pauses.find(x => !x.to);
+  if (!p) return { html: 'Bienvenido de vuelta, señor. ¿Seguimos?<div class="jv-acts"><button class="btn sm ghost" data-jvq="¿Qué me toca?">¿Qué me toca?</button></div>', say: 'Bienvenido de vuelta, señor.' };
+  p.to = Date.now(); mtPutLog(L);
+  try { const c = fsCur(); if (p.fs && c && c.paused) fsTogglePause(); } catch (_) { }
+  const m = Math.round((p.to - p.from) / 60e3), over = m - p.exp, tot = L.pauses.reduce((a, x) => a + ((x.to || Date.now()) - x.from) / 60e3, 0), c = mtCfg();
+  let html = over <= 3 ? `Puntual, señor: <b>${m} min</b>. Sigamos.` : `<b>${m} min</b>, señor: ${over} más de lo previsto.`;
+  let say = over <= 3 ? `Puntual, señor. ${m} minutos. Sigamos.` : `${m} minutos, señor. ${over} más de lo previsto.`;
+  if (tot > c.pauseMax) { html += ` Hoy llevas <b>${mtHM(tot)}</b> en pausas (tu máximo: ${mtHM(c.pauseMax)}).`; say += ` Ya lleva ${mtHM(tot).replace('h', 'horas').replace('min', 'minutos')} de pausas hoy.`; }
+  if (p.fs) html += ' Reanudé tu enfoque.';
+  html += `<div class="jv-acts">${over > 10 ? '<button class="btn sm pri" data-jvq="Planifica mi día">Ajusta mi plan</button>' : ''}<button class="btn sm ghost" data-jvq="¿Qué me toca?">¿Qué me toca?</button></div>`;
+  return { html, say };
+}
+setInterval(() => {
+  try {
+    if (!KV.ok) return; const L = mtLog(), p = L.pauses.find(x => !x.to);
+    if (p) {
+      const m = (Date.now() - p.from) / 60e3;
+      if (m > p.exp + 5 && !p.r1) { p.r1 = 1; mtPutLog(L); jvPush('bot', `La pausa de ${p.k} ya va ${Math.round(m)} minutos, señor. ¿Volvemos?<div class="jv-acts"><button class="btn sm pri" data-jvq="Ya volví">Ya volví</button></div>`); jvSay(`Señor, la pausa de ${p.k} ya va ${Math.round(m)} minutos. ¿Volvemos?`); }
+      else if (m > p.exp + 20 && !p.r2) { p.r2 = 1; mtPutLog(L); jvSay(`Señor, ${Math.round(m)} minutos de ${p.k}. Su meta lo está esperando.`); }
+    }
+    const c = mtCfg(), now = jvNowMin(), bed = jvMin(c.bed), d = (bed - now + 1440) % 1440;
+    if (d <= 30 && d > 0 && !L.close && !L.bedR) { L.bedR = 1; mtPutLog(L); jvPush('bot', `En ${d} minutos es tu hora de dormir (${c.bed}), señor. ¿Cerramos el día?<div class="jv-acts"><button class="btn sm pri" data-jvq="Cierro el día">Cierro el día</button></div>`); jvSay(`Señor, en ${d} minutos es su hora de dormir. ¿Cerramos el día?`); }
+  } catch (_) { }
+}, 30e3);
+/* ---------- cierre de la noche ---------- */
+function mtClose() {
+  const L = mtLog(), c = mtCfg(), st = mtStudyMin(todayKey()), fx = KV.get('fx:' + todayKey()) || { n: 0, min: 0 };
+  L.pauses.forEach(p => { if (!p.to) p.to = Date.now(); });
+  const pz = L.pauses.reduce((a, x) => a + (x.to - x.from) / 60e3, 0), extra = L.pauses.reduce((a, x) => a + Math.max(0, (x.to - x.from) / 60e3 - x.exp), 0);
+  L.close = { at: Date.now(), st: Math.round(st), pz: Math.round(pz), extra: Math.round(extra) }; mtPutLog(L);
+  const ok = [], bad = [];
+  if (L.wake) (jvMin(L.wake) <= jvMin(c.wake) + 15 ? ok : bad).push(`levantarte a las ${c.wake} (fue ${L.wake})`);
+  (pz <= c.pauseMax ? ok : bad).push(`pausas de máximo ${mtHM(c.pauseMax)} (fueron ${mtHM(pz)})`);
+  const html = `<b>Tu día en números</b><div class="mt-k"><div><b>${mtHM(st)}</b><span>estudio real</span></div><div><b>${fx.n}</b><span>rondas de enfoque</span></div><div><b>${mtHM(pz)}</b><span>pausas${extra >= 5 ? ` (${mtHM(extra)} de más)` : ''}</span></div></div>
+    ${ok.length ? `<div>✅ Cumpliste: ${ok.join(' · ')}</div>` : ''}${bad.length ? `<div>⚠️ A mejorar: ${bad.join(' · ')}</div>` : ''}
+    <div style="margin-top:8px">¿Cuáles son tus <b>3 prioridades para mañana</b>? Escríbelas separadas por comas.</div>`;
+  MT.pend = 'prios';
+  return { html, say: `Hoy estudió ${mtHM(st).replace('h', 'horas').replace('min', 'minutos')}, señor. ¿Cuáles son sus tres prioridades para mañana?` };
+}
+/* ---------- metas y reporte ---------- */
+function mtWeek() {
+  const c = mtCfg(), d = new Date(), dow = (d.getDay() + 6) % 7; let min = 0, temas = 0, wakes = [];
+  for (let i = 0; i <= dow; i++) { const k = mtAgo(i); min += mtStudyMin(k); const L = KV.get(mtLogK(k)); if (L && L.wake) wakes.push(jvMin(L.wake)); }
+  const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dow).getTime();
+  Object.values(N).forEach(n => { if (n.type === 'tema' && n.doneAt && n.doneAt >= mon) temas++; });
+  const avgW = wakes.length ? jvHM(wakes.reduce((a, b) => a + b, 0) / wakes.length) : '—', h = min / 60, st = mtStreak();
+  const bar = (v, g) => `<span class="mt-bar"><i style="width:${Math.min(100, g ? v / g * 100 : 0)}%"></i></span>`;
+  return { html: `<b>Tu semana, señor</b><div class="mt-g"><span>Horas de estudio</span>${bar(h, c.wH)}<b>${h.toFixed(1)} / ${c.wH} h</b></div><div class="mt-g"><span>Temas cumplidos</span>${bar(temas, c.wT)}<b>${temas} / ${c.wT}</b></div><div>Te levantas en promedio a las <b>${avgW}</b> (meta ${c.wake}). ${st >= 2 ? `🔥 Racha: ${st} días.` : ''}</div><div class="muted" style="font-size:12px;margin-top:6px">Cambia tus metas en ⚙️ (arriba del chat) → Mentor.</div>`, say: `Esta semana lleva ${h.toFixed(1)} horas de ${c.wH}, y ${temas} temas de ${c.wT}.` };
+}
+/* ---------- entender ---------- */
+const _mtUnd = jvUnderstand;
+jvUnderstand = function (raw) {
+  const t = fold(raw || '').replace(/[¡!¿?.,]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (MT.pend === 'wake') {
+    const w = mtParseWake(t);
+    if (w) { const L = mtLog(); L.wake = w; mtPutLog(L); MT.pend = 'sleep'; return { html: `Anotado: <b>${w}</b>. ¿Y cómo dormiste?<div class="jv-acts">${[['1', '😫 Fatal'], ['2', '😕 Mal'], ['3', '😐 Normal'], ['4', '🙂 Bien'], ['5', '😄 Excelente']].map(([n, l]) => `<button class="btn sm ghost" data-jvq="Dormí ${n}">${l}</button>`).join('')}</div>`, say: '¿Y cómo durmió?' }; }
+    MT.pend = null;
+  }
+  if (MT.pend === 'sleep') {
+    MT.pend = null; const m = /\b([1-5])\b/.exec(t), wd = /fatal|pesimo|horrible/.test(t) ? 1 : /\bmal\b/.test(t) ? 2 : /normal|mas o menos/.test(t) ? 3 : /excelente|genial|super/.test(t) ? 5 : /\bbien\b/.test(t) ? 4 : 0;
+    const L = mtLog(); L.sleep = m ? +m[1] : wd || null; mtPutLog(L); return mtAfterSleep(L);
+  }
+  if (MT.pend === 'prios') {
+    MT.pend = null;
+    if (!/^(no|nada|luego|despues)$/.test(t)) { const P = String(raw).split(/,|;|\n|\s+y\s+|\d[.)]\s*/).map(x => x.trim()).filter(x => x.length > 1).slice(0, 3); if (P.length) { const T = mtLog(mtAgo(-1)); T.prios = P; mtPutLog(T, mtAgo(-1)); } }
+    const c = mtCfg(); return { html: `Guardado. Mañana te las recuerdo al despertar. Para levantarte a las ${c.wake}, duerme antes de las <b>${c.bed}</b>. Buenas noches, señor. 🌙`, say: `Guardado. Buenas noches, señor.` };
+  }
+  if (/\b(me levante|me desperte|recien me levanto|acabo de levantarme|ya me levante)\b/.test(t) && !mtLog().wake) { const w = mtParseWake(t) || jvHM(jvNowMin()); const L = mtLog(); L.wake = w; mtPutLog(L); if (/planific|\bplan\b|organiza/.test(t)) { const r = _mtUnd(raw); if (r) r.html = `Anotado: te levantaste a las <b>${w}</b>. ` + r.html; return r; } MT.pend = 'sleep'; return { html: `Anotado: te levantaste a las <b>${w}</b>. ¿Cómo dormiste?<div class="jv-acts">${[['1', '😫'], ['2', '😕'], ['3', '😐'], ['4', '🙂'], ['5', '😄']].map(([n, l]) => `<button class="btn sm ghost" data-jvq="Dormí ${n}">${l}</button>`).join('')}</div>`, say: '¿Cómo durmió, señor?' }; }
+  if (/^(ya )?(volvi|regrese|llegue|estoy de vuelta|ya estoy|aqui estoy|de vuelta)\b|\bestuve (comiendo|cenando|almorzando|en el bano|banandome|duchandome|descansando|haciendo)/.test(t)) return mtEndPause(t);
+  if (/\b(voy a|me voy a|ire a|voy al|me voy al|tengo que ir a|tengo que)\b/.test(t) && !/\bestudiar|repasar|banquear|leer\b/.test(t)) { const r = mtStartPause(t); if (r) return r; }
+  if (/\b(buenas noches|cierro el dia|cerrar el dia|cerremos el dia|me voy a dormir|termine por hoy|acabe por hoy|ya me duermo)\b/.test(t)) return mtClose();
+  if (/\b(mis metas|como voy|como va mi semana|mi semana|mi progreso)\b/.test(t)) return mtWeek();
+  if (/\b(por que estudio|recuerdame por que|mi porque|mi por que)\b/.test(t)) { const c = mtCfg(); return c.why ? { html: `<div class="jv-fr">“${esc(c.why)}”</div>Por eso, señor. Vamos.`, say: `${c.why}. Por eso, señor. Vamos.` } : { html: 'Aún no me has dicho por qué estudias medicina. Escríbelo en ⚙️ → Mentor → “Mi por qué”.', say: 'Aún no me ha dicho por qué estudia medicina.' }; }
+  if (/\b(hoy no puedo|no tengo ganas|no quiero estudiar|estoy cansad|dia malo|me siento mal|estoy agotad|sin ganas)\b/.test(t)) {
+    const c = mtCfg(), L = mtLog(); L.rescue = 1; mtPutLog(L);
+    return { html: `Entendido, señor. Hoy no se trata de rendir al máximo, sino de <b>no romper la cadena</b>. Solo el mínimo:<ol><li>25 minutos de enfoque</li><li>10 preguntas de repaso</li></ol>${c.why ? `<div class="jv-fr">“${esc(c.why)}”</div>` : ''}<div class="jv-acts"><button class="btn sm pri" data-mtact="f25">Enfoque de 25 min</button><button class="btn sm ghost" data-mtact="err">10 preguntas</button></div>`, say: 'Entendido, señor. Hoy solo el mínimo: veinticinco minutos y diez preguntas. No rompamos la cadena.' };
+  }
+  return _mtUnd(raw);
+};
+jvBox.addEventListener('click', e => {
+  const a = e.target.closest('[data-mtact]'); if (!a) return;
+  if (a.dataset.mtact === 'f25') { const c = fsCfg(); c.work = 25; c.brk = 5; c.rounds = 1; KV.put('focus:cfg', c); openFocusSetup(); }
+  else if (a.dataset.mtact === 'err') go('errores');
+});
+/* ---------- ajustes del mentor (en ⚙️ de Jarvis) ---------- */
+const _mtRender = jvRender;
+jvRender = function () {
+  const r = _mtRender.apply(this, arguments);
+  try {
+    const P = $('#jvSetP', jvBox); if (P && !$('#mtSet', P)) { const c = mtCfg();
+      P.insertAdjacentHTML('beforeend', `<div id="mtSet" class="mt-set"><b>Mentor</b>
+        <label>Meta: me levanto a las <input class="inp" type="time" id="mtWake" value="${c.wake}"></label>
+        <label>Hora de dormir <input class="inp" type="time" id="mtBed" value="${c.bed}"></label>
+        <label>Máximo de pausas al día (min) <input class="inp" type="number" min="10" max="300" id="mtPz" value="${c.pauseMax}"></label>
+        <label>Temas por semana <input class="inp" type="number" min="1" max="60" id="mtWT" value="${c.wT}"></label>
+        <label>Horas de estudio por semana <input class="inp" type="number" min="1" max="100" id="mtWH" value="${c.wH}"></label>
+        <label class="mt-why">Mi por qué (te lo recuerdo en días flojos) <textarea class="inp" id="mtWhy" rows="2" placeholder="Ej.: Quiero ser el médico que mi familia necesita…">${esc(c.why)}</textarea></label></div>`); }
+  } catch (_) { }
+  return r;
+};
+jvBox.addEventListener('change', e => {
+  if (!e.target.closest('#mtSet')) return; const c = mtCfg();
+  c.wake = $('#mtWake').value || c.wake; c.bed = $('#mtBed').value || c.bed; c.pauseMax = +$('#mtPz').value || c.pauseMax; c.wT = +$('#mtWT').value || c.wT; c.wH = +$('#mtWH').value || c.wH; c.why = $('#mtWhy').value.trim();
+  KV.put('fx:mtcfg', c); toast('Metas guardadas.');
+});
+/* ---------- cuándo preguntar los buenos días ---------- */
+document.addEventListener('pointerdown', () => setTimeout(() => { try { if (KV.ok && !/nogreet/.test(location.search)) mtMorning(); } catch (_) { } }, 9000), { once: true, capture: true });
+const _mtOpen = jvOpen;
+jvOpen = function (on) { const r = _mtOpen.apply(this, arguments); try { if (JV.open && KV.ok && !MT.pend) mtMorning(); } catch (_) { } return r; };
+window.mtDbg = { morning: () => mtMorning(true), log: d => mtLog(d), cfg: () => mtCfg(), week: () => mtWeek(), wake: t => mtParseWake(fold(t)), pend: () => MT.pend, setPauseFrom: m => { const L = mtLog(), p = L.pauses.find(x => !x.to); if (p) { p.from = Date.now() - m * 60e3; mtPutLog(L); } } };
+
+/* V9.4 — IA solo cuando la pides: plan con objetivos (Gemini gratis o Claude), "Explícame" en preguntas y "piensa:" en Jarvis.
+   La clave se guarda SOLO en este navegador (localStorage), nunca en la nube ni en GitHub. */
+const iaCfg = () => { try { return Object.assign({ prov: 'gemini', key: '', model: '' }, JSON.parse(localStorage.getItem('bluemd-ia') || '{}')); } catch (_) { return { prov: 'gemini', key: '', model: '' }; } };
+const iaSave = c => { try { localStorage.setItem('bluemd-ia', JSON.stringify(c)); } catch (_) { } };
+const IA_SYS = 'Eres el mentor de estudio de un estudiante de medicina peruano (5to ciclo, prepara el ENCIB de octubre 2027). Respondes en español claro y directo, sin relleno. Tratas al estudiante de "usted" y a veces lo llamas "señor".';
+async function iaGeminiModel(c) {
+  if (c.model) return c.model;
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': c.key } }), j = await r.json();
+    const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /flash/.test(m.name) && !/lite|image|tts|live|audio|thinking|exp|preview|embed/.test(m.name));
+    const v = n => (n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1] * 1;
+    ok.sort((a, b) => v(b.name) - v(a.name));
+    const m = ok[0] ? ok[0].name.replace(/^models\//, '') : 'gemini-flash-latest'; c.model = m; iaSave(c); return m;
+  } catch (_) { return 'gemini-flash-latest'; }
+}
+async function iaCall(prompt, o = {}) {
+  const c = iaCfg(); if (!c.key) throw new Error('nokey');
+  if (c.prov === 'claude') {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: c.model || 'claude-sonnet-5-6', max_tokens: o.max || 4000, system: (o.system || IA_SYS) + (o.json ? ' Responde SOLO con JSON válido, sin texto antes ni después.' : ''), messages: [{ role: 'user', content: prompt }] }) });
+    const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+    return (j.content || []).map(x => x.text || '').join('');
+  }
+  const model = await iaGeminiModel(c);
+  const body = { systemInstruction: { parts: [{ text: o.system || IA_SYS }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: o.temp ?? 0.4, maxOutputTokens: o.max || 8000 } };
+  if (o.json) body.generationConfig.responseMimeType = 'application/json';
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) { if (r.status === 404) { c.model = ''; iaSave(c); } throw new Error((j.error && j.error.message) || ('HTTP ' + r.status)); }
+  return ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
+}
+function iaErr(e) {
+  const m = String(e && e.message || e);
+  if (m === 'nokey') return 'Aún no conectas la IA. Abre <b>🧠 Plan con IA</b> → Ajustes y pega tu clave.';
+  if (/quota|429|rate|exhaust/i.test(m)) return 'Llegaste al límite gratis de la IA por ahora. Espera un minuto (o hasta mañana) y vuelve a intentar.';
+  if (/api key|API_KEY|invalid|401|403|permission/i.test(m)) return 'La clave de IA no funciona. Revísala en <b>🧠 Plan con IA</b> → Ajustes.';
+  if (/Failed to fetch|NetworkError/i.test(m)) return 'No pude conectar con la IA. Revisa tu internet.';
+  return 'La IA respondió con un error: ' + esc(m.slice(0, 160));
+}
+function iaMd(t) {
+  return esc(String(t || '').trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\n)#{1,4}\s*(.+)/g, '$1<b>$2</b>').replace(/(^|\n)\s*[-*•]\s+/g, '$1• ').replace(/\n/g, '<br>');
+}
+function iaJson(t) { t = String(t || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(a >= 0 ? t.slice(a, b + 1) : t); }
+/* ---------- contexto de tu avance ---------- */
+function iaTemas() {
+  const out = [];
+  Object.values(N).forEach(n => {
+    if (n.type !== 'tema') return; const p = pathOf(n.id).slice(0, -1).map(x => x.name), cy = pathOf(n.id)[0];
+    if (cy && cy.closed) return;
+    out.push({ id: n.id, n: n.name, p: p.slice(0, 3).join(' › '), st: n.status || 0, ord: n.order || 0 });
+  });
+  return out;
+}
+function iaContext() {
+  const T = iaTemas(), groups = {};
+  T.forEach(t => { (groups[t.p] = groups[t.p] || []).push(t); });
+  let min14 = 0; for (let i = 0; i < 14; i++) min14 += mtStudyMin(mtAgo(i));
+  const ev = allEvents().filter(({ e, at }) => at > new Date() && daysTo(at) <= 90 && e.status !== 'hecho' && e.status !== 'nohecho').slice(0, 12).map(({ c, e, at }) => `${(EVT[e.type] || EVT.otro).l} de ${c.name}: ${mtKey(at)}`);
+  const lines = Object.entries(groups).map(([g, L]) => `## ${g} (${L.filter(t => t.st === 2).length}/${L.length} cumplidos)\n` + L.filter(t => t.st !== 2).map(t => `${t.id}|${t.n}${t.st === 1 ? '|en curso' : ''}`).join('\n'));
+  const wk = [0, 1, 2, 3].map(w => { const a = Date.now() - (w + 1) * 7 * 864e5, b = Date.now() - w * 7 * 864e5; return Object.values(N).filter(n => n.type === 'tema' && n.doneAt >= a && n.doneAt < b).length; });
+  const H = (KV.get('fx:sgh') || []).slice(-10), acc = H.filter(h => h.k).length ? Math.round(H.filter(h => h.k).reduce((x, h) => x + h.pct, 0) / H.filter(h => h.k).length) : null;
+  const c = mtCfg();
+  return `Temas cumplidos por semana (de la más reciente a la más antigua, últimas 4): ${wk.join(', ')}. Acierto promedio en sus últimas sesiones guiadas: ${acc == null ? 'sin datos' : acc + '%'}.
+Hoy: ${todayKey()} (${['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][new Date().getDay()]}).
+Estudio real promedio últimos 14 días: ${Math.round(min14 / 14)} min/día. Velocidad de lectura: ${sgWpmAvg(14) || 'sin datos'} palabras/min. Meta semanal: ${c.wT} temas y ${c.wH} h. Se levanta (meta) a las ${c.wake}.
+Evaluaciones próximas: ${ev.join('; ') || 'ninguna registrada'}.
+TEMAS PENDIENTES (formato id|nombre), agrupados por módulo/curso:
+${lines.join('\n').slice(0, 60000)}`;
+}
+/* ---------- pantalla "Plan con IA" ---------- */
+const iaM = mkModal('iaModal', 'evm iam', '🧠 Plan con IA', 'target');
+const IA_GOALS0 = [['Terminar el módulo Veranito', '2027-04-15'], ['ENCIB: Farmacología', '2027-04-15'], ['Semiología', '2027-04-15'], ['Fisiopatología', '2027-04-15']];
+const iaGoals = () => KV.get('fx:iagoals') || { goals: IA_GOALS0.map(([t, d]) => ({ t, d })), hrs: 5, off: '', note: '', goat: true };
+let iaTab = 'plan';
+function iaOpen(tab) {
+  iaTab = tab || (iaCfg().key ? 'plan' : 'set'); iaRender(); iaM.classList.add('on');
+}
+function iaRender(busy) {
+  const c = iaCfg(), G = iaGoals(), P = KV.get('fx:iaplan');
+  const tabs = `<div class="seg ia-tabs"><button data-iatab="plan" class="${iaTab === 'plan' ? 'on' : ''}">Objetivos y plan</button><button data-iatab="set" class="${iaTab === 'set' ? 'on' : ''}">Ajustes de IA ${c.key ? '✅' : ''}</button></div>`;
+  let body = '';
+  if (iaTab === 'set') {
+    body = `<label class="ia-f">IA <select class="inp" id="iaProv"><option value="gemini" ${c.prov === 'gemini' ? 'selected' : ''}>Gemini de Google (gratis)</option><option value="claude" ${c.prov === 'claude' ? 'selected' : ''}>Claude (de pago por uso)</option></select></label>
+      <label class="ia-f">Tu clave <input class="inp" id="iaKey" type="password" value="${esc(c.key)}" placeholder="Pega aquí tu clave" autocomplete="off"></label>
+      <div class="ia-how">${c.prov === 'claude' ? `<b>Cómo sacar tu clave de Claude:</b><ol><li>Entra a <b>console.anthropic.com</b> e inicia sesión.</li><li>En <b>Billing</b> agrega saldo (con 5 dólares te dura mucho).</li><li>En <b>API Keys</b> → <b>Create Key</b>, cópiala y pégala arriba.</li></ol>` : `<b>Cómo sacar tu clave gratis de Gemini:</b><ol><li>Entra a <b>aistudio.google.com/apikey</b> con tu cuenta de Google.</li><li>Toca <b>Crear clave de API</b> (Create API key).</li><li>Cópiala y pégala arriba.</li></ol>`}<p class="muted">🔒 La clave se guarda <b>solo en este navegador</b>: no va a la nube, ni a tus copias, ni a GitHub. En cada equipo la pegas una vez.</p></div>
+      <div class="look-foot"><span class="muted" id="iaTestR" style="margin-right:auto;font-size:13px"></span><button class="btn ghost" id="iaTest">Probar</button><button class="btn pri" id="iaSaveK">Guardar</button></div>`;
+  } else {
+    body = `<p class="muted" style="margin:0 0 8px">Escribe qué quieres lograr y hasta cuándo. La IA mira tu avance real y arma un plan tema por tema.</p>
+      <div class="ia-goals">${G.goals.map((g, i) => `<div class="ia-g"><input class="inp" data-gt="${i}" value="${esc(g.t)}" placeholder="Objetivo"><input class="inp" type="date" data-gd="${i}" value="${esc(g.d || '')}"><button class="icon-btn sm" data-gx="${i}" title="Quitar">${ic('x', 'sm')}</button></div>`).join('')}<button class="btn sm ghost" data-gadd>+ Agregar objetivo</button></div>
+      <div class="ia-row"><label>Horas que puedo estudiar al día <input class="inp" type="number" min="1" max="16" step="0.5" id="iaHrs" value="${G.hrs}"></label><label>Días libres / descanso <input class="inp" id="iaOff" value="${esc(G.off)}" placeholder="Ej.: domingos en la tarde"></label></div>
+      <label class="ia-goat"><input type="checkbox" id="iaGoat" ${G.goat !== false ? 'checked' : ''}> 🐐 <b>Modo Coveñas GOAT:</b> si avanzo rápido, súbeme el ritmo y adelanta las fechas (sin bajar la calidad).</label>
+      <label class="ia-f2">Algo más que deba saber <input class="inp" id="iaNote" value="${esc(G.note)}" placeholder="Ej.: me cuesta embrio, rinde más de mañana…"></label>
+      <div class="look-foot"><button class="btn ghost" data-close>Cerrar</button><button class="btn fs-go" id="iaMake" ${busy ? 'disabled' : ''}>${busy ? '🧠 Pensando… (hasta 1 minuto)' : P ? '🧠 Reajustar plan con IA' : '🧠 Crear plan con IA'}</button></div>
+      <div id="iaOut">${P ? iaPlanHtml(P) : ''}</div>`;
+  }
+  $('.modal-b', iaM).innerHTML = tabs + body;
+}
+function iaReadGoals() {
+  const G = iaGoals(); G.goals = $$('[data-gt]', iaM).map((x, i) => ({ t: x.value.trim(), d: ($(`[data-gd="${i}"]`, iaM) || {}).value || '' })).filter(g => g.t);
+  const h = $('#iaHrs', iaM), o = $('#iaOff', iaM), n = $('#iaNote', iaM); if (h) G.hrs = +h.value || 5; if (o) G.off = o.value.trim(); if (n) G.note = n.value.trim(); const gt = $('#iaGoat', iaM); if (gt) G.goat = gt.checked;
+  KV.put('fx:iagoals', G); return G;
+}
+async function iaMakePlan() {
+  const G = iaReadGoals(), prev = KV.get('fx:iaplan'); iaRender(true);
+  const done = prev ? Object.values(N).filter(n => n.type === 'tema' && n.doneAt && n.doneAt >= prev.at).map(n => n.name) : [];
+  const prompt = `OBJETIVOS DEL ESTUDIANTE:
+${G.goals.map(g => `- ${g.t}${g.d ? ' (hasta ' + g.d + ')' : ''}`).join('\n')}
+Horas disponibles al día: ${G.hrs}. Descanso: ${G.off || 'no indicó'}. Nota: ${G.note || '—'}.
+${prev ? `Ya tenía un plan desde ${mtKey(new Date(prev.at))}. Desde entonces cumplió: ${done.join(', ') || 'ningún tema'}. Reajusta según lo que realmente hizo.` : ''}
+
+${iaContext()}
+
+TAREA: Arma un plan realista con los temas pendientes de arriba que sirvan a esos objetivos. Reglas:
+- Usa SOLO ids de la lista. Respeta el orden de cada módulo/curso. Combina Veranito con su tema de ciencias básicas/ENCIB del mismo sistema cuando se pueda.
+- Calcula cuántos temas por semana hacen falta para llegar a cada fecha; si no alcanza, dilo y propone qué priorizar.
+- Cada día: bloques de "teoria" (tema nuevo, 50–80 min), "preguntas" (banqueo, 30–40 min) y un "repaso" corto (20 min). No pases las horas disponibles.
+- Detalla día por día los próximos 14 días. Para las semanas siguientes, solo qué temas tocan.
+${G.goat !== false ? `- MODO GOAT (el estudiante quiere terminar lo antes posible, a su máximo): calcula su mejor ritmo real (mejor semana) y planifica al 115% de ese ritmo, dentro de las horas disponibles. Si va adelantado o su ritmo da para más, ADELANTA la fecha de término. Si su acierto reciente está bajo 75% o duerme mal, no subas el ritmo: prioriza calidad. Dile en el diagnóstico su fecha estimada de término y qué hacer para lograrla antes.` : ''}
+Responde con este JSON:
+{"diagnostico":"2-4 frases: ritmo necesario vs ritmo actual","fin_estimado":[{"objetivo":"texto","fecha":"YYYY-MM-DD"}],"dias":[{"fecha":"YYYY-MM-DD","bloques":[{"id":"id del tema","tipo":"teoria|preguntas|repaso","min":60}]}],"semanas":[{"desde":"YYYY-MM-DD","temas":["id"]}],"consejos":["máximo 4 consejos concretos"]}`;
+  try {
+    const txt = await iaCall(prompt, { json: true, max: 12000 }), J = iaJson(txt);
+    const ok = id => N[id] && N[id].type === 'tema';
+    J.dias = (J.dias || []).map(d => ({ fecha: d.fecha, bloques: (d.bloques || []).filter(b => ok(b.id)).map(b => ({ id: b.id, tipo: b.tipo || 'teoria', min: +b.min || 60 })) })).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.fecha || ''));
+    J.fin = (J.fin_estimado || []).filter(f => f && f.fecha);
+    J.semanas = (J.semanas || []).map(s => ({ desde: s.desde, temas: (s.temas || []).filter(ok) }));
+    if (!J.dias.length) throw new Error('La IA no devolvió un plan con tus temas. Intenta de nuevo.');
+    IA.draft = { at: Date.now(), goals: G.goals, ...J };
+    iaRender(); $('#iaOut', iaM).innerHTML = iaPlanHtml(IA.draft, true);
+  } catch (e) { iaRender(); $('#iaOut', iaM).innerHTML = `<p class="ia-err">${iaErr(e)}</p>`; }
+}
+const IA = { draft: null };
+const IA_T = { teoria: '📖 Teoría', preguntas: '🎯 Preguntas', repaso: '🔁 Repaso' };
+function iaPlanHtml(P, draft) {
+  const tn = id => N[id] ? esc(N[id].name) : '';
+  return `<div class="ia-plan">${draft ? '<div class="ia-draft">Revisa el plan. Si te convence, acéptalo y Jarvis lo usará cada día.</div>' : `<div class="muted" style="font-size:12px">Plan creado el ${mtKey(new Date(P.at))}</div>`}
+    ${P.diagnostico ? `<p class="ia-diag">${esc(P.diagnostico)}</p>` : ''}${P.fin && P.fin.length ? `<div class="ia-fin">${P.fin.map(f => `<span>🏁 ${esc(f.objetivo || '')}: <b>${esc(f.fecha)}</b></span>`).join('')}</div>` : ''}
+    <div class="ia-days">${P.dias.slice(0, 14).map(d => `<div class="ia-day ${d.fecha === todayKey() ? 'today' : ''}"><b>${esc(jvDay(d.fecha))}</b>${d.bloques.map(b => `<span>${IA_T[b.tipo] || b.tipo} · ${tn(b.id)} <small>${b.min} min</small></span>`).join('') || '<span class="muted">Descanso</span>'}</div>`).join('')}</div>
+    ${P.semanas && P.semanas.length ? `<details><summary>Semanas siguientes (${P.semanas.length})</summary>${P.semanas.map(s => `<p><b>Desde ${esc(s.desde || '')}:</b> ${s.temas.map(tn).join(', ')}</p>`).join('')}</details>` : ''}
+    ${P.consejos && P.consejos.length ? `<ul class="ia-tips">${P.consejos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${draft ? '<div class="look-foot"><button class="btn ghost" data-iadiscard>Descartar</button><button class="btn pri" data-iaaccept>✅ Aceptar plan</button></div>' : ''}</div>`;
+}
+iaM.addEventListener('click', e => {
+  const tb = e.target.closest('[data-iatab]'); if (tb) { if (iaTab === 'plan') iaReadGoals(); iaTab = tb.dataset.iatab; iaRender(); return; }
+  if (e.target.closest('[data-gadd]')) { const G = iaReadGoals(); G.goals.push({ t: '', d: '' }); KV.put('fx:iagoals', G); iaRender(); return; }
+  const gx = e.target.closest('[data-gx]'); if (gx) { const G = iaReadGoals(); G.goals.splice(+gx.dataset.gx, 1); KV.put('fx:iagoals', G); iaRender(); return; }
+  if (e.target.closest('#iaMake')) { iaMakePlan(); return; }
+  if (e.target.closest('[data-iaaccept]')) { KV.put('fx:iaplan', IA.draft); IA.draft = null; iaRender(); toast('Plan aceptado. Jarvis ya lo usa.'); jvSay('Plan aceptado, señor. A partir de hoy lo sigo con usted.'); try { if (typeof renderNow === 'function') renderNow(); } catch (_) { } return; }
+  if (e.target.closest('[data-iadiscard]')) { IA.draft = null; iaRender(); return; }
+  if (e.target.closest('#iaSaveK') || e.target.closest('#iaTest')) {
+    const c = iaCfg(), p = $('#iaProv', iaM).value, k = $('#iaKey', iaM).value.trim(); if (p !== c.prov || k !== c.key) c.model = ''; c.prov = p; c.key = k; iaSave(c);
+    if (e.target.closest('#iaSaveK')) { toast('Clave guardada en este navegador.'); iaTab = 'plan'; iaRender(); return; }
+    const R = $('#iaTestR', iaM); R.textContent = 'Probando…';
+    iaCall('Responde solo: "Conectado, señor."', { max: 50 }).then(t => { R.textContent = '✅ ' + t.trim().slice(0, 60) + (c.model ? ' (' + c.model + ')' : ''); }).catch(err => { R.innerHTML = '❌ ' + iaErr(err); });
+  }
+});
+iaM.addEventListener('change', e => { if (e.target.id === 'iaProv') { const c = iaCfg(); c.prov = e.target.value; c.model = ''; iaSave(c); iaRender(); } });
+/* ---------- el plan de hoy en Jarvis e Inicio ---------- */
+const iaToday = () => { const P = KV.get('fx:iaplan'); return P ? (P.dias || []).find(d => d.fecha === todayKey()) || null : null; };
+function iaAhead() {
+  const P = KV.get('fx:iaplan'); if (!P || (iaGoals().goat === false)) return 0; const t = todayKey(), seen = new Set();
+  (P.dias || []).forEach(d => { if (d.fecha > t) d.bloques.forEach(b => { if (b.tipo === 'teoria' && N[b.id] && N[b.id].status === 2) seen.add(b.id); }); });
+  return seen.size;
+}
+function iaTodayHtml() {
+  const ah = iaAhead(), up = ah >= 2 ? `<div class="ia-up">🐐 Vas <b>${ah} temas adelantado</b>, señor. Tienes ritmo para más.<button class="btn sm pri" data-iagoat>Subir el ritmo</button></div>` : '';
+  const d = iaToday(); if (!d || !d.bloques.length) return up ? `<div class="ia-today">${up}</div>` : '';
+  return `<div class="ia-today">${up}<b>🧠 Hoy según tu plan</b>${d.bloques.map(b => `<div><span>${IA_T[b.tipo] || ''} · ${esc(N[b.id].name)} <small>${b.min} min</small></span>${N[b.id].status !== 2 ? `<button class="btn sm ghost" data-sgstart="${b.id}">▶</button>` : '<span class="ia-ok">✓</span>'}</div>`).join('')}</div>`;
+}
+const _iaPlan = jvPlan;
+jvPlan = function () { const r = _iaPlan.apply(this, arguments); try { const h = iaTodayHtml(); if (h && r) { r.html = h + r.html; const d = iaToday(); r.say = `Según su plan de hoy: ${d.bloques.map(b => N[b.id].name).slice(0, 3).join(', ')}. ` + (r.say || ''); } } catch (_) { } return r; };
+const _iaNow = renderNow;
+renderNow = function () {
+  const r = _iaNow.apply(this, arguments);
+  try {
+    const c = $('#nowCard'), h = iaTodayHtml(); let own = $('#iaTodayCard');
+    if (c) { if (own) own.remove(); if (h && !$('.ia-today', c)) c.insertAdjacentHTML('beforeend', h); }
+    else if (h) { const q = $('#qrow'); if (q) { if (!own) { own = document.createElement('section'); own.className = 'card'; own.id = 'iaTodayCard'; q.before(own); } own.innerHTML = h; } }
+    else if (own) own.remove();
+  } catch (_) { }
+  return r;
+};
+/* ---------- "Explícame" en el banqueo ---------- */
+const IAX = {};
+const _iaBank = renderBank;
+renderBank = function () {
+  const r = _iaBank.apply(this, arguments);
+  try {
+    const B = topic.bank, a = bankMode !== 'all' ? B.rt[B.i] : B.ans[B.i], ex = $('#bank .expl.on'); if (!a || !ex) return r;
+    const k = topic.id + ':' + B.i, got = IAX[k];
+    ex.insertAdjacentHTML('beforeend', `<div class="ia-x">${got ? `<div class="ia-xa">${got}</div>` : `<button class="btn sm ia-btn" data-iax="${B.i}">🧠 Explícame con IA</button>`}</div>`);
+  } catch (_) { }
+  return r;
+};
+$('#bank').addEventListener('click', async e => {
+  const b = e.target.closest('[data-iax]'); if (!b) return;
+  const i = +b.dataset.iax, q = topic.quiz.preguntas[i], a = (bankMode !== 'all' ? topic.bank.rt[i] : topic.bank.ans[i]), k = topic.id + ':' + i, n = i + 1;
+  const sec = topic.qmap[n] || autoSec(q, n); let theo = '';
+  try { const L = sgSections(), j = L.findIndex(x => x.id === sec); if (j >= 0) { const rg = document.createRange(); rg.setStartBefore(L[j].el); if (L[j + 1]) rg.setEndBefore(L[j + 1].el); else rg.setEndAfter(doc.lastChild); theo = rg.toString().replace(/\s+/g, ' ').slice(0, 2500); } } catch (_) { }
+  b.disabled = true; b.textContent = '🧠 Pensando…';
+  const prompt = `Pregunta: ${q.pregunta}\nAlternativas:\n${q.alternativas.join('\n')}\nCorrecta: ${q.correcta}. El estudiante marcó: ${a}.\nExplicación del banco: ${q.explicacion || '—'}\n${theo ? 'Parte de su teoría: ' + theo : ''}\n\nExplícale en máximo 8 líneas: 1) por qué la correcta es correcta (mecanismo), 2) ${a !== q.correcta ? 'por qué su respuesta es un error común y en qué se diferencia' : 'por qué las otras opciones fallan'}, 3) un truco o regla para recordarlo en el examen.`;
+  try { const t = await iaCall(prompt, { max: 1200 }); IAX[k] = iaMd(t); } catch (err) { IAX[k] = `<span class="ia-err">${iaErr(err)}</span>`; }
+  renderBank();
+});
+/* ---------- Jarvis: "piensa: …" y comandos ---------- */
+const _iaUnd = jvUnderstand;
+jvUnderstand = function (raw) {
+  const t = fold(raw || '').trim();
+  if (/^(piensa|ia|pregunta a la ia|explicame|explica)\b\s*[:,]?/.test(t) && t.replace(/^(piensa|ia|pregunta a la ia|explicame|explica)\b\s*[:,]?/, '').trim().length > 3) {
+    const q = String(raw).replace(/^\s*(piensa|ia|pregunta a la ia|expl[ií]came|expl[ií]ca)\s*[:,]?\s*/i, '');
+    const ctx = topic ? `Ahora está estudiando: ${N[topic.id].name}.` : '';
+    iaCall(`${ctx}\nPregunta del estudiante: ${q}\nResponde en máximo 10 líneas, claro y con un ejemplo clínico si sirve.`, { max: 1500 })
+      .then(a => { jvPush('bot', `<div class="ia-xa">${iaMd(a)}</div>`); jvSay(a.replace(/[*#•]/g, '').slice(0, 600)); })
+      .catch(err => jvPush('bot', iaErr(err)));
+    return { html: '🧠 Pensando…', say: '' };
+  }
+  if (/\b(plan con ia|plan ia|mis objetivos|reajusta(r)? (el |mi )?plan|crear plan)\b/.test(t)) { setTimeout(() => iaOpen('plan'), 200); return { html: 'Abro tu plan con IA, señor.', say: 'Abro su plan, señor.' }; }
+  return _iaUnd(raw);
+};
+/* ---------- entradas ---------- */
+const _iaJvRender = jvRender;
+jvRender = function () { const r = _iaJvRender.apply(this, arguments); try { const q = $('.jv-q', jvBox); if (q && !$('[data-iaopen]', q)) q.insertAdjacentHTML('afterbegin', '<button class="chip" data-iaopen>🧠 Plan con IA</button>'); } catch (_) { } return r; };
+document.addEventListener('click', e => { if (e.target.closest('[data-iagoat]')) { e.preventDefault(); closeAll(); iaOpen('plan'); setTimeout(iaMakePlan, 200); return; } if (e.target.closest('[data-iaopen]')) { e.preventDefault(); closeAll(); iaOpen(); } });
+window.iaDbg = { open: t => iaOpen(t), ctx: () => iaContext(), plan: () => KV.get('fx:iaplan'), setDraft: J => { IA.draft = J; iaRender(); $('#iaOut', iaM).innerHTML = iaPlanHtml(J, true); }, today: () => iaTodayHtml(), ahead: () => iaAhead(), doneIds: () => Object.values(N).filter(n => n.type === 'tema' && n.status === 2).map(n => n.id), md: t => iaMd(t), json: t => iaJson(t) };
 
 /* =====================================================================
    V1.4 · Copia de seguridad: descargar todo (o un curso) en un archivo
